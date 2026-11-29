@@ -320,12 +320,16 @@ summary and the aggregate figures.
 - `dioptre_1`, `dioptre_2`, and `astigmatism` are not yet tied to sphere,
   cylinder, and axis.
 - The local bundle was not byte-matched to a figshare version.
-- No split file has been written. The unified manifest does not add a dataset.
+- The image-level split assignment is written under `results/local/` and is gitignored. The unified manifest does not add a dataset.
 It only indexes PAPILA and Chákṣu: 1,833 rows, of which 1,826 are candidate
 unique image contents before leakage checks and quality filtering.
-Eligibility is not training inclusion. Image-level rows stay in
-`results/local/` and are gitignored. Aggregate counts are in
-`results/metrics/unified_manifest_eligibility.json`.
+Eligibility is not training inclusion. The seeded assignment keeps 50
+PAPILA patients locked for final test and excludes them, with the
+calibration and threshold patients, from segmentation and classifier
+fitting. Image-level rows and split assignments stay in `results/local/`
+and are gitignored. Aggregate counts are in
+`results/metrics/unified_manifest_eligibility.json` and
+`results/metrics/split_assignment_summary.json`.
 
 ### Loader and checks
 

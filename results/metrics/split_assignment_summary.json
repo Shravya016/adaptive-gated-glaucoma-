@@ -1,0 +1,47 @@
+{
+  "seed": 20261129,
+  "n_rows": 1833,
+  "rows_removed": 0,
+  "papila_patients_by_partition": {
+    "calibration": 26,
+    "classifier_development": 115,
+    "final_test": 50,
+    "segmentation_only": 27,
+    "threshold_selection": 26
+  },
+  "papila_eyes_by_partition": {
+    "calibration": {
+      "glaucoma": 11,
+      "healthy": 41
+    },
+    "classifier_development": {
+      "glaucoma": 47,
+      "healthy": 183
+    },
+    "final_test": {
+      "suspect": 14,
+      "healthy": 68,
+      "glaucoma": 18
+    },
+    "segmentation_only": {
+      "suspect": 54
+    },
+    "threshold_selection": {
+      "glaucoma": 11,
+      "healthy": 41
+    }
+  },
+  "classifier_development_patients_by_fold": {
+    "0": 24,
+    "1": 24,
+    "2": 23,
+    "3": 22,
+    "4": 22
+  },
+  "chaksu_auxiliary_images": 1331,
+  "chaksu_excluded_duplicate_images": 14,
+  "final_segmentation_fit_images": 1615,
+  "segmentation_training_images_fold_0": 1567,
+  "kaggle_plan": "Benchmark fold 0 on Kaggle before running folds 1-4.",
+  "eligibility_note": "Partition membership is not training inclusion until leakage and quality filters for that component are applied."
+}

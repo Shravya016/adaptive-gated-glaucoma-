@@ -179,6 +179,38 @@ Counts without image identifiers are in
 `results/metrics/unified_manifest_eligibility.json`. The image-level table
 is local only. Manifest tests: 3 passed in 32.536 seconds.
 
+## Realized leakage-safe partitions
+
+Date: 29 November 2026. Task 1.8. Seed `20261129`. No model was trained.
+
+The draw matched the approved quotas.
+
+| Partition | Patients | Eyes by clinical label |
+|---|---:|---|
+| Final test | 50 | 68 healthy, 18 glaucoma, 14 suspect |
+| Classifier development | 115 | 183 healthy, 47 glaucoma |
+| Calibration | 26 | 41 healthy, 11 glaucoma |
+| Threshold selection | 26 | 41 healthy, 11 glaucoma |
+| Segmentation only | 27 | 54 suspect |
+
+Classifier-development patients fall into folds of 24, 24, 23, 22, and 22.
+Fold 0 is the only fold to be timed on Kaggle before the others run.
+
+Chákṣu contributes 1,331 auxiliary segmentation images. Fourteen duplicate
+rows with conflicting measurements stay in the manifest and out of
+training. They are not used as clinical labels. The frozen segmentation
+fit, after model selection, may see the 115 classifier-development
+patients, the 27 segmentation-only patients, and those 1,331 images. It
+may not see the calibration, threshold, or final-test patients.
+`python -m unittest tests.test_splits -v` passed 5 tests in 0.024 seconds.
+Aggregate counts are in `results/metrics/split_assignment_summary.json`.
+Image-level assignments are local only.
+
+Classifier cross-validation must not use features from a segmentation
+model trained on the patients in the held-out fold. That would leak those
+patients through feature generation even if the classifier itself never
+trained on them.
+
 To recompute the PAPILA table and the three figures from the extracted
 dataset, without writing masks:
 

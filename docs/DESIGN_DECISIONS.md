@@ -153,3 +153,32 @@ one patient per image. The seven duplicate groups come from the completed
 JPEG-byte comparison. They are flagged, including the one pair whose
 patient prefixes disagree. The identifier list is not written to the
 aggregate JSON.
+
+## 2026-11-29 — Locked PAPILA patients and out-of-fold segmentation
+
+Seed `20261129` assigns each PAPILA patient once: 50 final test, 115
+classifier development, 26 calibration, 26 threshold selection, and 27
+segmentation-only. Both eyes follow the patient. Mixed-diagnosis patients
+keep both eye labels. Suspect-only patients are segmentation-only.
+
+Calibration, threshold, and final-test patients are excluded from
+segmentation training, classifier fitting, and model selection. During
+5-fold development, segmentation features for a patient come from a model
+that did not train on that patient. Segmentation-only patients and 1,331
+non-duplicate Chákṣu images may sit in every development segmentation
+fold. After selection, one frozen segmentation model may train on all 115
+classifier-development patients, all 27 segmentation-only patients, and
+those 1,331 images, then be applied without refitting. Fold 0 is the
+Kaggle timing benchmark before folds 1–4.
+
+All 14 Chákṣu duplicate rows are excluded from training because their
+measurements disagree. They remain in the manifest. Chákṣu votes are not
+merged into PAPILA clinical labels.
+
+Downstream classifier cross-validation must use the same patient folds.
+A fold's classifier may see only segmentation features produced by a
+segmentation model that did not train on that fold. Refitting segmentation
+on all 115 classifier-development patients, and then cross-validating the
+classifier on those features, would leak the held-out patients through the
+feature generator. The frozen segmentation model is fit only after that
+selection, and it is not used to choose the classifier.

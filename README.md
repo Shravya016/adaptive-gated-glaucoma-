@@ -41,6 +41,15 @@ Verified so far, on 29 November 2026:
   vertical cup-to-disc rules, and none are treated as independent patients.
   The image-level manifest stays in `results/local/` and is not committed.
   Aggregate counts are in `results/metrics/unified_manifest_eligibility.json`.
+- Seeded patient split (`20261129`): 50 final-test, 115 classifier-development,
+  26 calibration, 26 threshold-selection, and 27 segmentation-only patients.
+  Fourteen conflicting Chákṣu duplicate rows stay in the manifest and out of
+  training. Later classifier cross-validation must use features from a
+  segmentation model that did not train on the held-out fold. Meeting a
+  partition rule is not training inclusion. Image-level
+  assignments stay in `results/local/`. Counts are in
+  `results/metrics/split_assignment_summary.json`. Split tests: 5 passed
+  in 0.024 seconds.
 
 PAPILA is the dataset of Kovalyk et al., *Scientific Data* 9, 291 (2022),
 <https://doi.org/10.1038/s41597-022-01388-1>. The copy used here identifies

@@ -137,7 +137,42 @@ text and OD/OS markings; that text was not used to assign laterality.
 `python -m unittest tests.test_manifest -v`, with both dataset roots set,
 passed 3 tests in 32.536 seconds. That run reads metadata only.
 
+## 2026-11-29 — Task 1.8, leakage-safe partitions
+
+`src/data/splits.py` assigns PAPILA patients with seed `20261129`. Both
+eyes share a partition and, where used, a cross-validation fold. The
+realized assignment is 50 final-test patients, 115 classifier-development
+patients, 26 calibration patients, 26 threshold-selection patients, and 27
+segmentation-only patients. Final-test eyes are 68 healthy, 18 glaucoma,
+and 14 suspect. Calibration and threshold eyes are 41 healthy and 11
+glaucoma each. Classifier-development eyes are 183 healthy and 47
+glaucoma. Segmentation-only eyes are 54 suspect. Folds 0–4 contain 24, 24,
+23, 22, and 22 classifier-development patients.
+
+Calibration, threshold-selection, and final-test patients are excluded
+from every segmentation training fold and from classifier fitting. During
+development, a patient's segmentation features come from the other folds.
+After model selection, the frozen segmentation fit may use the 115
+classifier-development patients, the 27 segmentation-only patients, and
+1,331 Chákṣu images. It is not refit on calibration, thresholds, or the
+final test. Only fold 0 is to be benchmarked on Kaggle before folds 1–4.
+
+All 14 conflicting Chákṣu duplicate rows are excluded from training and
+remain in the manifest. Chákṣu screening labels are not clinical labels.
+Chákṣu patient independence is still not assumed.
+
+`python -m unittest tests.test_splits -v` passed 5 tests in 0.024 seconds.
+It reads the local manifest and does not decode images. The image-level
+file is `results/local/unified_splits.csv` and is gitignored. Counts only
+are in `results/metrics/split_assignment_summary.json`.
+
+Later classifier cross-validation must keep the same patient folds.
+Features for a held-out fold have to come from a segmentation model that
+did not train on that fold. Fitting segmentation on all 115 patients and
+then cross-validating the classifier would leak those patients through
+the features.
+
 ## Not started
 
-Dataset splits, preprocessing, consensus masks, U-Net, RETFound, gating,
-and calibration. No additional dataset will be added.
+Preprocessing, consensus masks, U-Net, RETFound, gating, and calibration.
+No additional dataset will be added.
