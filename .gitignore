@@ -221,3 +221,47 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# ==========================================
+# Glaucoma Research Project
+# ==========================================
+
+# Medical datasets
+data/raw/
+data/processed/
+data/downloads/
+*.zip
+*.tar.gz
+
+# Model weights and checkpoints
+checkpoints/
+pretrained_weights/
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+*.onnx
+
+# Cached embeddings and features
+cache/
+embeddings/
+features/
+
+# Experiment tracking
+wandb/
+mlruns/
+runs/
+lightning_logs/
+
+# Private medical metadata
+data/private/
+
+# API keys and credentials
+.env
+.env.*
+!.env.example
+kaggle.json
+credentials.json
+
+# Operating system files
+.DS_Store
+Thumbs.db
