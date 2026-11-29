@@ -1,0 +1,15 @@
+# Phase 1 dataset exploration. Python 3.11.5, installed in .venv.
+# Direct dependencies only; versions verified with pip show and import checks.
+numpy==2.4.6
+pandas==3.1.1
+matplotlib==3.11.2
+opencv-python==5.1.0.95
+pillow==13.0.0
+jupyter==1.1.1
+openpyxl==3.1.5
+# Publisher contour rasterizer (skimage.draw.polygon). Installed with
+# scikit-image 0.26.0, which did not change the packages above.
+# Transitive packages from that install, not direct project requirements:
+# scipy==1.17.1, networkx==3.6.1, imageio==2.38.2, tifffile==2026.3.3,
+# lazy-loader==0.6
+scikit-image==0.26.0
