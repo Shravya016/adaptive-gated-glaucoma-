@@ -13,3 +13,6 @@ openpyxl==3.1.5
 # scipy==1.17.1, networkx==3.6.1, imageio==2.38.2, tifffile==2026.3.3,
 # lazy-loader==0.6
 scikit-image==0.26.0
+# Local Parquet reader for the Chákṣu mirror. Dry run showed no other
+# package changes. pip check passed with pyarrow 26.0.1.
+pyarrow==26.0.1

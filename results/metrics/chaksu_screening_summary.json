@@ -1,0 +1,87 @@
+{
+  "n_records": 1345,
+  "unique_image_ids": 1345,
+  "decoded_images": 1345,
+  "payload_problems": [],
+  "screening_counts": {
+    "glaucoma_suspect": 188,
+    "normal": 1157
+  },
+  "camera_counts": {
+    "Forus": 126,
+    "Remidio": 1074,
+    "Bosch": 145
+  },
+  "source_split_counts": {
+    "train": 1009,
+    "test": 336
+  },
+  "majority_mismatches": 0,
+  "patient_groups": 30,
+  "records_with_patient_group": 60,
+  "laterality_known": 0,
+  "nonstandard_resolution": {
+    "count": 1,
+    "camera": "Remidio",
+    "source_split": "test",
+    "width": 1969,
+    "height": 2166
+  },
+  "duplicate_byte_groups": 7,
+  "duplicate_pixel_groups": 7,
+  "papila_byte_overlap": {
+    "papila_files": 488,
+    "overlapping_files": 0
+  },
+  "empty_masks": {
+    "staple": {
+      "disc": 0,
+      "cup": 0
+    },
+    "majority": {
+      "disc": 0,
+      "cup": 0
+    },
+    "median": {
+      "disc": 0,
+      "cup": 0
+    }
+  },
+  "cup_outside_disc": {
+    "staple": {
+      "masks": 0,
+      "pixels": 0
+    },
+    "majority": {
+      "masks": 1,
+      "pixels": 1
+    },
+    "median": {
+      "masks": 0,
+      "pixels": 0
+    }
+  },
+  "staple_versus_binary": {
+    "disc_pixels": 0,
+    "cup_pixels": 0,
+    "images": 0
+  },
+  "label_map_values_seen": {
+    "0": 1345,
+    "1": 1345,
+    "2": 1345
+  },
+  "disc_value_sets": {
+    "staple:0,255": 1345,
+    "majority:0,255": 1345,
+    "median:0,255": 1345
+  },
+  "cup_value_sets": {
+    "staple:0,255": 1345,
+    "majority:0,255": 1345,
+    "median:0,255": 1345
+  },
+  "full_validation_seconds": 734,
+  "visual_previews_accepted": 6,
+  "visual_previews_total": 6
+}

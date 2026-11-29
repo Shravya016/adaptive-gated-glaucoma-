@@ -320,7 +320,7 @@ summary and the aggregate figures.
 - `dioptre_1`, `dioptre_2`, and `astigmatism` are not yet tied to sphere,
   cylinder, and axis.
 - The local bundle was not byte-matched to a figshare version.
-- No second dataset has been added, and no split file has been written.
+- No split file has been written.
 
 ### Loader and checks
 
@@ -350,5 +350,106 @@ $env:PAPILA_ROOT = "<extracted PAPILA root>"
 ```powershell
 .\.venv\Scripts\python.exe scripts\visualize_papila_masks.py `
     --dataset-root "<extracted PAPILA root>" `
+    --output-dir "<directory outside this repository>"
+```
+
+## Chákṣu
+
+### Citation and what this copy is
+
+Kumar, J. R. H., Seelamantula, C. S., Gagan, J. H., Kamath, Y. S.,
+Kuzhuppilly, N. I. R., Vivekanand, U., Gupta, P., and Patil, S. Chákṣu: A
+glaucoma specific fundus image database. *Scientific Data* 10, 70 (2023).
+<https://doi.org/10.1038/s41597-023-01943-4>
+
+The paper's full image deposit is Figshare
+<https://doi.org/10.6084/m9.figshare.20123135>. The files used here are the
+smaller MedOtter/Chaksu Parquet mirror: nine files, 1,614,373,126 bytes.
+The public dataset card states licence CC BY 4.0. These local files do not
+contain a licence of their own. The card also says this mirror omits the
+per-expert segmentation masks. That omission matches the columns present
+in the Parquet files. The stated size of the omitted material was not
+remeasured.
+
+### Verified contents
+
+| Item | Count |
+|---|---:|
+| Images | 1,345 unique ids |
+| Train / test, as published | 1,009 / 336 |
+| Bosch, all 1920 × 1440 | 145 (train 104, test 41) |
+| Forus, all 2048 × 1536 | 126 (train 95, test 31) |
+| Remidio, 2448 × 3264 | 1,073 |
+| Remidio, 1969 × 2166 | 1 test image |
+| `normal` | 1,157 |
+| `glaucoma_suspect` | 188 |
+
+The file strings are `NORMAL` and `GLAUCOMA SUSPECT`. The loader stores
+`normal` and `glaucoma_suspect`. This is a five-expert vote about the
+photograph. It is not a PAPILA diagnosis code and not a confirmed clinical
+glaucoma label. Every stored majority matches at least three of the five
+votes. All five experts agree on 786 images. Expert 2 marks suspect on 439
+images and expert 5 on 115. That disagreement is between screening votes.
+It is not a segmentation-uncertainty score, because this copy has no
+per-expert disc or cup masks.
+
+Camera totals match the paper, including the train and test counts for
+each camera. One Remidio test image is 1969 × 2166 rather than 2448 × 3264.
+
+### Masks
+
+STAPLE, majority, and median disc and cup masks are present for every
+image, plus a STAPLE label map. On all 1,345 images the label map contains
+the values 0, 1, and 2, and every binary mask contains only 0 and 255.
+Decoded mask shapes match the photographs. No disc or cup mask is empty.
+STAPLE's binary disc matches label values greater than 0, and its binary
+cup matches label value 2, on every pixel. Majority fusion has one mask
+with one cup pixel outside the disc. Median and STAPLE have none. That
+pixel was not removed.
+
+One Bosch JPEG opened in memory was RGB, 1920 × 1440, and its masks were
+PNG files of the same size.
+
+### Patients, eyes, and duplicates
+
+Laterality is unknown for all 1,345 rows. A patient group is stored for
+60 Bosch images in 30 groups, and for nobody else. One of those groups
+has an image on each side of the published split. Forus and Remidio ids
+do not support a patient-level split. The published split is kept only
+as `source_split`.
+
+Screening labels are image votes. They are not confirmed clinical
+glaucoma and they are not PAPILA diagnosis codes. Some Remidio photographs
+contain burned-in text and eye markings (OD/OS). That is a privacy and
+metadata-leakage concern: the pixels themselves can reveal laterality or
+other identifying text even though the table has no laterality column.
+Those photographs were not altered.
+
+Seven Bosch pairs have identical JPEG bytes, and the same seven pairs
+match after decoding. They were kept. The identifier pairs are not stored
+in the aggregate JSON. None of the 488 PAPILA photographs has the same
+file bytes.
+
+### Loader
+
+`src/data/chaksu.py` reads scalar columns first and decodes image or mask
+bytes only when asked. Routine tests, with `CHAKSU_ROOT` set, check the
+index and a few decoded images. They reuse
+`results/metrics/chaksu_screening_summary.json` instead of decoding every
+file again. The full scan is:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\validate_chaksu.py `
+    --dataset-root "<Chaksu parquet directory>" `
+    --papila-root "<extracted PAPILA root>"
+```
+
+Preview figures are written outside the repository:
+
+```powershell
+$env:CHAKSU_ROOT = "<Chaksu parquet directory>"
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe scripts\visualize_chaksu_masks.py `
+    --dataset-root $env:CHAKSU_ROOT `
     --output-dir "<directory outside this repository>"
 ```

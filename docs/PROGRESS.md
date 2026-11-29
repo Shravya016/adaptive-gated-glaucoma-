@@ -72,7 +72,43 @@ JSON and the distribution figures are in `results/`. The per-eye CSV is
 kept locally and is not part of the Git history. The recompute took 88.67
 seconds.
 
+## 2026-11-29 — Task 1.6, Chákṣu loader
+
+`src/data/chaksu.py` reads the nine local Parquet files with PyArrow 26.0.1.
+Images and masks are decoded in memory. The screening strings `NORMAL` and
+`GLAUCOMA SUSPECT` become `normal` and `glaucoma_suspect`. They are not
+PAPILA codes. Five expert votes are kept. A patient group is stored only
+for Bosch ids of the form `P<number>_Image<number>` (30 groups, 60 images).
+Laterality is unknown for every row. The published train and test fields
+are kept as `source_split` and are not this project's splits.
+
+The full decode is `scripts/validate_chaksu.py`. It was run once and
+completed in 734 seconds. Every JPEG decoded. Every mask matched its
+image size. No mask was empty. STAPLE label maps use values 0, 1, and 2,
+and every binary mask uses only 0 and 255. STAPLE discs and cups matched
+the label map on every pixel. Majority fusion has one containment
+violation: one cup pixel outside the disc. It was not clipped. Seven
+Bosch JPEG pairs are byte-identical, and the same seven pairs match after
+decoding. They were not deleted. None of the 488 PAPILA files share those
+bytes. One Remidio test image is 1969 × 2166. The aggregate record, without
+image identifiers, is `results/metrics/chaksu_screening_summary.json`.
+
+All six Chákṣu preview figures were visually accepted. Some Remidio
+photographs contain burned-in text and OD/OS eye markings. That is a
+privacy and metadata-leakage concern. The table still has no laterality
+field, and those markings were not used to fill it in.
+
+Routine tests do not repeat the full scan. On 29 November 2026 the
+routine suite executed 32 tests: 30 passed and 2 were skipped, in 7.247
+seconds. The two skips are the previously completed PAPILA image-count
+and mask scans, which require `PAPILA_ROOT` and had already passed (30
+tests in 81.406 seconds). Repeating them was not needed for this Chákṣu
+check. With `CHAKSU_ROOT` set, the routine tests check the scalar index,
+decode one image from each camera plus the nonstandard-resolution image,
+and compare the index with the saved summary. The full scan is run again
+only by calling `scripts/validate_chaksu.py`.
+
 ## Not started
 
 Dataset splits, preprocessing, consensus masks, U-Net, RETFound, gating,
-calibration, and external datasets.
+and calibration.

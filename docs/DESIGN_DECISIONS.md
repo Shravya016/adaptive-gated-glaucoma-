@@ -94,3 +94,34 @@ coefficient, and the inconsistency counts, not a second copy of the
 images. Those values are recomputed from the contours when required.
 `results/metrics/` holds the measured numbers. The full arrays were not
 written into the dataset directory or this repository.
+
+## 2026-11-29 — Chákṣu screening labels stay separate from PAPILA
+
+The MedOtter Parquet mirror stores `NORMAL` and `GLAUCOMA SUSPECT`. Those
+are five-expert votes about the photograph. They are not PAPILA's
+healthy, glaucoma, and suspect codes, and they are not a clinic diagnosis
+recorded independently of the image. The loader renames them to `normal`
+and `glaucoma_suspect` and does not store them as 0, 1, or 2.
+
+PyArrow 26.0.1 reads the Parquet columns. A dry run changed no existing
+package. Rows are indexed from the scalar columns, and image or mask bytes
+are decoded only when requested, so the 1.614 GB file is not unpacked into
+a second image tree.
+
+Patient groups are taken only from Bosch ids that already contain a
+patient prefix and an image number. Other id styles are not turned into
+patient ids. There is no eye field, so laterality is unknown rather than
+guessed, including when a Remidio photograph has OD or OS burned into the
+image. Using that text would be an inference and a privacy leak into the
+table. The published train and test columns are kept as the source split.
+They are not reused as this project's splits: one Bosch patient group
+has an image on each side, and Forus and Remidio ids do not identify a
+person.
+
+STAPLE, majority, and median masks are all kept. A cup pixel outside its
+disc is reported. One majority mask has one such pixel, and the mask is
+unchanged. Seven duplicate image pairs were kept. Their identifiers are
+not written into the aggregate JSON. Individual expert segmentation masks
+are not in this mirror, so expert disagreement here is disagreement among
+screening votes, not a segmentation-uncertainty measurement and not
+confirmed clinical glaucoma.

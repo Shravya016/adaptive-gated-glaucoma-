@@ -26,6 +26,11 @@ Verified so far, on 29 November 2026:
   accepted. Inter-expert Dice in `results/metrics/` and `results/figures/`
   measures disagreement between the two human annotators. It is not a model
   score. The per-eye CSV is not stored in Git.
+- Chákṣu Parquet loader for 1,345 images. The label is an image screening
+  vote, `normal` or `glaucoma_suspect`, not a PAPILA diagnosis and not a
+  confirmed clinical glaucoma label. All six Chákṣu preview figures were
+  visually accepted. Full validation took 734 seconds. The routine suite
+  was 32 tests, 30 passed and 2 skipped, in 7.247 seconds.
 
 PAPILA is the dataset of Kovalyk et al., *Scientific Data* 9, 291 (2022),
 <https://doi.org/10.1038/s41597-022-01388-1>. The copy used here identifies

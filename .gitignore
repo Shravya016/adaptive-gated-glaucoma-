@@ -275,3 +275,6 @@ outputs/
 
 # Private dissertation documents
 /private_docs/
+
+# Per-image PAPILA metrics stay on disk and are not redistributed.
+results/metrics/papila_inter_expert_masks.csv

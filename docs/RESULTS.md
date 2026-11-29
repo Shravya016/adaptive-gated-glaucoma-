@@ -113,8 +113,47 @@ rasterizer. They are not segmentation accuracy, not a model result, and
 not evidence that one expert is correct. The six accepted mask figures
 are samples, not a review of every eye. No consensus mask was built.
 
-To recompute the table and the three figures from the extracted dataset,
-without writing masks:
+## Chákṣu screening votes and fused masks
+
+Date: 29 November 2026. Task 1.6. No model was trained.
+
+Source: Kumar et al., *Scientific Data* 10, 70 (2023),
+<https://doi.org/10.1038/s41597-023-01943-4>. The measured copy is the
+MedOtter Parquet mirror, 1,345 images, read with PyArrow 26.0.1. The
+dataset card states CC BY 4.0. This copy does not include the five
+experts' own segmentation masks.
+
+The stored decision is a majority of five image votes. Counts are 1,157
+`normal` and 188 `glaucoma_suspect`. Calling the second class glaucoma
+would mix a screening vote with a confirmed diagnosis, so that was not
+done. All five experts agree on 786 of 1,345 images. Expert 2 marks
+suspect on 439 images and expert 5 on 115. Those counts are vote
+disagreement. They are not segmentation uncertainty.
+
+The full validation completed in 734 seconds. All six of six preview
+figures were then visually accepted. STAPLE, majority, and median masks
+were decoded for every image. None is empty. STAPLE's binary masks match
+its 0/1/2 label map on every pixel. Majority fusion has one containment
+violation, a single cup pixel outside the disc. The mask was not edited.
+Seven image pairs are byte-identical and were not removed. No Chákṣu JPEG
+matches any of the 488 PAPILA files. One Remidio test image is 1969 × 2166
+rather than the usual Remidio size. The aggregate counts, without image
+identifiers, are in `results/metrics/chaksu_screening_summary.json`.
+
+The published train and test columns are not a patient-safe split. Only
+60 Bosch images carry a patient group, and one of those groups appears on
+both sides of that published split. Laterality is unknown. Some Remidio
+photographs contain burned-in text and OD/OS markings, so the pixels can
+leak eye and other metadata even though the table does not record
+laterality. Those markings were not copied into the metadata. The
+screening label remains an image vote, not confirmed clinical glaucoma.
+
+The routine suite on 29 November 2026 executed 32 tests: 30 passed and 2
+were skipped, in 7.247 seconds. The skips are the already completed PAPILA
+full scans.
+
+To recompute the PAPILA table and the three figures from the extracted
+dataset, without writing masks:
 
 ```powershell
 .\.venv\Scripts\python.exe scripts\export_papila_mask_metrics.py `
