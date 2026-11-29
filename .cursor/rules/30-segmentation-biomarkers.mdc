@@ -1,0 +1,42 @@
+---
+description: Segmentation, biomarker, and uncertainty rules
+globs: src/segmentation/**,src/biomarkers/**,src/uncertainty/**,src/models/**
+alwaysApply: false
+---
+
+# Segmentation
+- Primary model is RETFound-based; the lightweight U-Net is the comparative baseline. Do
+  not silently swap one for the other. (During early phases the U-Net is built first.)
+- If FunduSegmenter code is unavailable, an own RETFound-based adapter must be labelled as
+  such, not as an official reproduction.
+- Evaluate disc and cup separately (Dice, IoU). Use logits for losses and probabilities
+  for uncertainty.
+- Any optic-disc ROI localisation must work without ground-truth masks at inference.
+  Keep exact crop/resize/padding and inverse transforms for overlays.
+- Handle empty masks, disconnected components, missing contours, cup outside disc.
+  Report invalid-segmentation rates before and after postprocessing; do not hide failures.
+
+# RETFound loading
+Use authentic pretrained fundus weights from the official source and respect access terms.
+Verify missing/unexpected keys and parameter coverage; read the embedding size from the
+actual model. Encoder frozen, eval mode, no grad. Different outputs for different images
+do NOT prove weights loaded correctly.
+
+# Biomarkers
+- vCDR, normalised rim thickness in inferior/superior/nasal/temporal quadrants, ISNT features.
+- Use eye laterality (OD/OS) for nasal/temporal. Never guess unknown laterality; handle
+  it explicitly.
+- Invalid or unavailable biomarkers get an explicit validity flag. Never treat missing
+  as a valid zero. Handle division by zero.
+- Validate against ground-truth-mask biomarkers (MAE, bias). Synthetic geometric masks are
+  for unit tests only.
+- No millimetre values without spatial calibration.
+
+# Uncertainty
+- Per-image score in [0, 1]; higher means less reliable segmentation.
+- Start with boundary-band entropy (define formula, normalisation, band, disc/cup
+  aggregation, empty-mask handling). Avoid scores dominated by background pixels.
+- Where feasible compare with test-time-augmentation consistency.
+- Validate against disc/cup Dice error, vCDR and rim error, expert disagreement, and
+  degradation severity. Confidence is not accuracy; do not assume entropy alone is reliable.
+- Keep uncertainty separate from general image-quality assessment.

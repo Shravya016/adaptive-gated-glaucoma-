@@ -1,0 +1,20 @@
+# Credentials
+.env
+.env.*
+kaggle.json
+credentials.json
+
+# Private dissertation documents (use docs/ARCHITECTURE.md instead)
+private_docs/
+
+# Large model files
+checkpoints/
+pretrained_weights/
+*.pth
+*.pt
+*.safetensors
+
+# Locally generated feature caches
+cache/
+embeddings/
+features/

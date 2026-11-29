@@ -1,0 +1,36 @@
+---
+description: Current project phase and roadmap; update this file as phases complete
+alwaysApply: true
+---
+
+# CURRENT PHASE: 1 - Dataset acquisition and exploration
+
+Objectives:
+- Verify repo setup and the Python environment.
+- Obtain the original PAPILA dataset from its official source (check its licence).
+- Inspect the real directory structure, image formats, annotation formats.
+- Analyse labels, patient IDs, and eye laterality.
+- Write scripts that PRINT summaries (counts, columns, image sizes) so findings come from
+  script output, not from guessing.
+- Visualise sample fundus images and the disc/cup annotations.
+- Draft the initial dataset manifest and document verified findings in `docs/DATASETS.md`.
+
+Out of scope in this phase: model training, RETFound, segmentation networks, fusion,
+calibration, any frontend or deployment. Wait for my explicit instruction before
+moving to the next phase.
+
+# Roadmap (do not start a phase unless I say so)
+1. Dataset acquisition and exploration  <- current
+2. Dataset preparation, manifest, frozen splits
+3. Image preprocessing with exact inverse coordinate mapping
+4. Lightweight U-Net baseline segmentation
+5. Biomarker extraction (vCDR, 4 rim quadrants, ISNT) validated against ground-truth masks
+6. Small end-to-end milestone on 50-100 real images (checks data flow, not performance)
+7. RETFound embeddings (verified loading, cached features)
+8. RETFound-based segmentation
+9. Segmentation uncertainty and its validation against real errors
+10. Adaptive gating
+11. Hybrid fusion and classification
+12. Temperature scaling and referral policy
+13. Ablations, degradation tests, external-dataset evaluation
+14. Command-line screening script and final documentation

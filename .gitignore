@@ -272,3 +272,6 @@ Thumbs.db
 # Generated research artifacts
 artifacts/
 outputs/
+
+# Private dissertation documents
+/private_docs/

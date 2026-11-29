@@ -1,0 +1,7 @@
+# Keep large datasets out of Cursor's search index (agent can still open files when needed)
+data/raw/
+data/processed/
+data/private/
+cache/
+embeddings/
+features/

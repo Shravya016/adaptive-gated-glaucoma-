@@ -1,0 +1,38 @@
+---
+description: Gating, fusion, calibration, referral, and evaluation rules
+globs: src/fusion/**,src/calibration/**,src/evaluation/**,src/policy/**,configs/**
+alwaysApply: false
+---
+
+# Gating and fusion
+Central contribution: segmentation uncertainty controls how much the anatomical
+biomarkers contribute. Lower uncertainty -> more biomarker weight; higher -> less.
+- Project the RETFound embedding down and the biomarker vector to a comparable size,
+  with normalisation, BEFORE gating. Dimensions are hyperparameters, not assumptions.
+- Apply the gate after projection/normalisation; add no later operation that cancels it.
+- Compare: no gating, fixed weight, g(u) = 1 - u, unconstrained trainable gate, and a
+  monotonic trainable gate (e.g. sigmoid(b - softplus(a) * u)) if I approve it.
+- Check for gate collapse; run biomarker-perturbation tests to see if the classifier
+  actually uses the anatomical branch.
+- Degraded images: embedding, segmentation, biomarkers, and uncertainty must all come
+  from the SAME degraded image. Never mix clean and degraded features. Version feature
+  caches with image ID, checkpoint ID, preprocessing config, degradation parameters.
+
+# Calibration and referral
+- Temperature scaling on held-out calibration logits, strictly positive temperature.
+- Separate glaucoma probability from prediction confidence.
+- Choose class threshold, confidence threshold, and max-uncertainty threshold on
+  development data only.
+- Keep the approved policy: at most two attempts; one same-eye retake only if attempt 1
+  fails the segmentation-reliability check; otherwise INCONCLUSIVE with referral.
+  Test every branch.
+
+# Evaluation
+Fair comparisons: same data, same splits, comparable training. Required experiments:
+RETFound-only, biomarker-only, ungated fusion, fixed-weight fusion, deterministic
+weighting, proposed gate, calibration vs none, referral vs none, RETFound vs U-Net
+segmentation. Metrics: Dice, IoU, biomarker error; AUROC, AUPRC, accuracy, precision,
+sensitivity, specificity, F1; ECE, Brier, NLL, reliability diagrams; coverage, selective
+risk, referral rate, risk-coverage curves. Evaluate clean, degraded, and external data.
+Use confidence intervals and multiple seeds where feasible. Never fabricate numbers or
+hide negative findings.

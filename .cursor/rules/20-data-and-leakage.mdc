@@ -1,0 +1,48 @@
+---
+description: Dataset handling, manifest, and data-leakage rules
+globs: data/**,src/data/**,scripts/**,docs/DATASETS.md
+alwaysApply: false
+---
+
+# Datasets
+Prefer original-source datasets. Candidates: PAPILA (first, for exploration), Chaksu,
+RIM-ONE DL, Drishti-GS1, REFUGE (only if access is approved), SMDG-19 (optional
+supplement). Do not force a target image count; use what annotations and quality support.
+
+Before using any dataset: verify the original publisher, download access, licence and
+usage terms; inspect real files; verify label definitions, patient IDs, and eye laterality;
+check duplicates and overlap between datasets; document missing annotations.
+Do not assume any dataset has both masks and labels. Do not bypass restricted access.
+Never fabricate counts or annotations. Keep original datasets unmodified; write derived
+data elsewhere.
+
+# Unified manifest columns (where available)
+image_id, source_dataset, patient_id, eye_laterality, image_path, disc_mask_path,
+cup_mask_path, glaucoma_label, annotation_availability, image_width, image_height, split.
+Use a dataset-specific adapter per dataset. Document mask encodings, contour formats,
+label mappings, and how multiple annotators are combined. Keep individual expert
+annotations when available (needed for uncertainty analysis).
+
+# Labels
+Exclude "suspect" cases from binary classification until I approve an alternative.
+Never silently map suspect to healthy. Report label prevalence per source dataset to
+detect dataset-identity shortcuts.
+
+# Splits and leakage
+- Group by patient where IDs exist; keep both eyes in one split. If IDs are missing,
+  document that patient-level separation cannot be guaranteed.
+- Detect duplicates and near-duplicates across datasets.
+- Assign original images to splits BEFORE any augmentation or degradation.
+- Fit normalisation and imputation on training data only.
+- Keep separate partitions for: model training, model/hyperparameter selection,
+  probability calibration, internal testing, and independent external testing.
+- Positive (glaucoma) counts may be small. Prefer patient-grouped cross-validation with
+  confidence intervals over one fixed split, and tell me when a split leaves too few
+  positives to trust a metric.
+- Fusion-training features must come from segmentation models that did not train on those
+  images (independent data or out-of-fold predictions).
+- Report each external dataset separately; do not pool them.
+- Save split assignments to disk before training and reuse them across comparable runs.
+- Select the classification-confidence and segmentation-uncertainty referral thresholds on
+  separate development data (or a justified nested validation), never on final internal or
+  external test results.
