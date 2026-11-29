@@ -152,6 +152,33 @@ The routine suite on 29 November 2026 executed 32 tests: 30 passed and 2
 were skipped, in 7.247 seconds. The skips are the already completed PAPILA
 full scans.
 
+## Unified manifest eligibility
+
+Date: 29 November 2026. Task 1.7. No split was created and no model was
+trained. The index uses the loaders' metadata only.
+
+| Count | Rows | Meaning |
+|---|---:|---|
+| Indexed records | 1,833 | Every PAPILA eye and Chákṣu image. None removed. |
+| Candidate unique image contents | 1,826 | 1,833 minus the 7 extra copies in the 7 duplicate groups. Not yet filtered for leakage or quality. |
+| PAPILA / Chákṣu | 488 / 1,345 | Indexed rows by source. |
+| Binary clinical rule | 420 | PAPILA healthy or glaucoma only. Not a training set. |
+| Segmentation rule | 1,833 | Annotations exist. Not a training set. |
+| Vertical cup-to-disc rule | 1,833 | Disc and cup annotations exist. Not a training set. |
+| ISNT rule | 488 | Needs known laterality. |
+| Expert-mask uncertainty rule | 488 | Needs separate expert segmentations. |
+| Duplicate rows, in 7 groups | 14 | Flagged and kept. |
+| Conflicting patient identifiers | 2 | Flagged and kept. |
+| Chákṣu rows not assumed patient-independent | 1,345 | Includes rows with and without a patient prefix. |
+| Laterality unknown | 1,345 | All Chákṣu rows. |
+
+PAPILA suspect eyes (68) remain in the manifest and are outside the 420.
+Chákṣu screening votes are not clinical diagnoses. A row that meets a rule
+is only potentially eligible. It is not thereby included in training.
+Counts without image identifiers are in
+`results/metrics/unified_manifest_eligibility.json`. The image-level table
+is local only. Manifest tests: 3 passed in 32.536 seconds.
+
 To recompute the PAPILA table and the three figures from the extracted
 dataset, without writing masks:
 

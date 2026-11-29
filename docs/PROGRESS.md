@@ -108,7 +108,36 @@ decode one image from each camera plus the nonstandard-resolution image,
 and compare the index with the saved summary. The full scan is run again
 only by calling `scripts/validate_chaksu.py`.
 
+## 2026-11-29 — Task 1.7, unified manifest
+
+`src/data/manifest.py` indexes both loaders without decoding Chákṣu images
+or masks and without copying files. The image-level CSV is
+`results/local/unified_manifest.csv`, which Git ignores. The committed
+summary is `results/metrics/unified_manifest_eligibility.json`.
+
+1,833 indexed rows are kept. None were deleted. That number is the set of
+records that can be considered, not the set that will be trained on.
+Seven duplicate groups contain 14 rows and 7 extra copies, so 1,826
+candidate unique image contents remain before leakage checks and quality
+filtering. PAPILA contributes 488 eyes with a clinical diagnosis and known
+laterality. Chákṣu contributes 1,345 images with a screening vote and
+unknown laterality. Clinical diagnosis is unavailable for every Chákṣu
+row. Screening label is unavailable for every PAPILA row. 68 PAPILA
+suspect eyes do not meet the current binary clinical rule. 420 PAPILA eyes
+do. Chákṣu does not meet that rule. All 1,833 indexed rows meet the
+segmentation and vertical cup-to-disc rules. Only the 488 PAPILA eyes meet
+the ISNT rule, because nasal and temporal require laterality, and only
+those 488 meet the rule for uncertainty checks against separate expert
+masks. Meeting a rule still does not mean the row is in a training set.
+Chákṣu patient independence is not assumed for any of the 1,345 rows.
+Seven verified duplicate groups flag 14 Chákṣu rows. Two of those rows have
+conflicting patient prefixes. Some Remidio photographs contain burned-in
+text and OD/OS markings; that text was not used to assign laterality.
+
+`python -m unittest tests.test_manifest -v`, with both dataset roots set,
+passed 3 tests in 32.536 seconds. That run reads metadata only.
+
 ## Not started
 
 Dataset splits, preprocessing, consensus masks, U-Net, RETFound, gating,
-and calibration.
+and calibration. No additional dataset will be added.

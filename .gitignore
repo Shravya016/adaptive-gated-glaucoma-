@@ -278,3 +278,6 @@ outputs/
 
 # Per-image PAPILA metrics stay on disk and are not redistributed.
 results/metrics/papila_inter_expert_masks.csv
+
+# Image-level manifests stay on disk and are not redistributed.
+results/local/

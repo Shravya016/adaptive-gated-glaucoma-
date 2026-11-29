@@ -125,3 +125,31 @@ not written into the aggregate JSON. Individual expert segmentation masks
 are not in this mirror, so expert disagreement here is disagreement among
 screening votes, not a segmentation-uncertainty measurement and not
 confirmed clinical glaucoma.
+
+## 2026-11-29 — One manifest, two label fields, no copied pixels
+
+The manifest stores a locator such as `FundusImages/RET002OD.jpg` or a
+Parquet file name plus row index. It does not write image or mask files.
+PAPILA's camera is recorded as Topcon TRC-NW400 because that is the only
+instrument named for every image in Kovalyk et al. (2022), not because a
+camera column was measured. Chákṣu's camera comes from its own column.
+
+Eligibility is a flag, not a deletion:
+
+- Segmentation requires disc and cup annotations. PAPILA has two expert
+  contours. Chákṣu has fused masks only.
+- Binary clinical classification uses PAPILA healthy and glaucoma only.
+  Suspect stays in the manifest and is ineligible until a separate decision.
+  Chákṣu's screening vote is never copied into the clinical field.
+- Vertical cup-to-disc ratio needs both masks and does not need laterality.
+  ISNT needs known laterality, so every Chákṣu row is ineligible. Burned-in
+  OD/OS text is not a laterality label.
+- Uncertainty against expert masks needs more than one expert segmentation.
+  PAPILA has two. Chákṣu does not, in this mirror.
+
+Every Chákṣu row has `patient_independence = not_assumed`, including the
+60 rows with a Bosch patient prefix. Unknown identity is not treated as
+one patient per image. The seven duplicate groups come from the completed
+JPEG-byte comparison. They are flagged, including the one pair whose
+patient prefixes disagree. The identifier list is not written to the
+aggregate JSON.

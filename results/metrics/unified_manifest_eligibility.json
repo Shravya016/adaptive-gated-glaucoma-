@@ -1,0 +1,42 @@
+{
+  "n_rows": 1833,
+  "by_dataset": {
+    "chaksu": 1345,
+    "papila": 488
+  },
+  "clinical_diagnosis": {
+    "unavailable": 1345,
+    "suspect": 68,
+    "glaucoma": 87,
+    "healthy": 333
+  },
+  "screening_label": {
+    "glaucoma_suspect": 188,
+    "normal": 1157,
+    "unavailable": 488
+  },
+  "laterality": {
+    "unknown": 1345,
+    "OD": 244,
+    "OS": 244
+  },
+  "patient_identity": {
+    "unknown": 1285,
+    "known": 548
+  },
+  "patient_independence": {
+    "not_assumed": 1345,
+    "grouped_by_verified_id": 488
+  },
+  "duplicate_rows": 14,
+  "duplicate_groups": 7,
+  "conflicting_patient_identifier_rows": 2,
+  "eligible_segmentation": 1833,
+  "eligible_clinical_classification": 420,
+  "eligible_vertical_cdr": 1833,
+  "eligible_isnt": 488,
+  "eligible_uncertainty_vs_expert_masks": 488,
+  "rows_removed": 0,
+  "candidate_unique_image_contents": 1826,
+  "eligibility_note": "Eligibility counts indexed rows that meet a methodological requirement. They are not a training set. Duplicate copies are still included in n_rows. 1826 is 1833 indexed rows minus 7 extra copies in the 7 duplicate groups, before leakage checks and quality filtering."
+}

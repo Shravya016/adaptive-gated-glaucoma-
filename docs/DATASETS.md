@@ -320,7 +320,12 @@ summary and the aggregate figures.
 - `dioptre_1`, `dioptre_2`, and `astigmatism` are not yet tied to sphere,
   cylinder, and axis.
 - The local bundle was not byte-matched to a figshare version.
-- No split file has been written.
+- No split file has been written. The unified manifest does not add a dataset.
+It only indexes PAPILA and Chákṣu: 1,833 rows, of which 1,826 are candidate
+unique image contents before leakage checks and quality filtering.
+Eligibility is not training inclusion. Image-level rows stay in
+`results/local/` and are gitignored. Aggregate counts are in
+`results/metrics/unified_manifest_eligibility.json`.
 
 ### Loader and checks
 

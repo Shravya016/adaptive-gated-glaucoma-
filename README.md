@@ -10,8 +10,9 @@ is `docs/PROGRESS.md`. Dataset facts measured from files are `docs/DATASETS.md`.
 
 ## Current state
 
-Phase 1, dataset acquisition and exploration, is in progress. No model has
-been trained, and no data split has been created.
+Dataset acquisition is closed for PAPILA and Chákṣu. No further dataset
+is planned. No model has been trained, and no data split has been created.
+A local unified manifest indexes both sources without copying images.
 
 Verified so far, on 29 November 2026:
 
@@ -31,6 +32,15 @@ Verified so far, on 29 November 2026:
   confirmed clinical glaucoma label. All six Chákṣu preview figures were
   visually accepted. Full validation took 734 seconds. The routine suite
   was 32 tests, 30 passed and 2 skipped, in 7.247 seconds.
+- Unified manifest of 1,833 indexed rows. That is not a training set.
+  After counting the seven duplicate groups once each, 1,826 candidate
+  unique image contents remain, before leakage checks and quality filtering.
+  Clinical diagnosis and screening labels are separate. 420 PAPILA eyes meet
+  the current binary clinical rule. All 488 PAPILA eyes meet the ISNT and
+  two-expert-mask rules. All 1,345 Chákṣu images meet the fused-mask and
+  vertical cup-to-disc rules, and none are treated as independent patients.
+  The image-level manifest stays in `results/local/` and is not committed.
+  Aggregate counts are in `results/metrics/unified_manifest_eligibility.json`.
 
 PAPILA is the dataset of Kovalyk et al., *Scientific Data* 9, 291 (2022),
 <https://doi.org/10.1038/s41597-022-01388-1>. The copy used here identifies
