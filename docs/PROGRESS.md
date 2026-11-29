@@ -1,0 +1,78 @@
+# Progress
+
+Only completed checks are listed. Phase 1 is dataset acquisition and
+exploration. No training run exists.
+
+## 2026-11-29 — Environment
+
+Python 3.11.5 virtual environment created with `py -3.11 -m venv .venv`.
+Direct packages pinned in `requirements.txt`. `pip check` reported no
+conflicts. `.venv` is gitignored. scikit-image 0.26.0 was added later for
+mask rasterization without changing the earlier pins (NumPy 2.4.6, Pillow
+13.0.0).
+
+## 2026-11-29 — Task 1.2, PAPILA inspection
+
+Read-only inspection of the local PAPILAv1.1 tree. The directory that
+contains `FundusImages`, `ClinicalData`, and `ExpertsSegmentations` is the
+dataset root. Counts, label coding, contour format, and mismatches with
+Kovalyk et al., *Scientific Data* 9, 291 (2022), are in `docs/DATASETS.md`.
+The images were not copied into this repository.
+
+## 2026-11-29 — Task 1.3, loader and contour drawing
+
+`src/data/papila.py` loads one eye at a time. Diagnosis stays on that eye:
+0 healthy, 1 glaucoma, 2 suspect. Both experts' disc and cup polylines are
+kept. macOS ` 2.txt` contour copies are ignored. Contours are `(x, y)` in
+the original image and are not closed in storage.
+
+Command, before any mask tests existed: `python -m unittest discover -s tests -v`
+with `PAPILA_ROOT` set. Result: 19 tests OK. Those tests cover filename
+parsing, non-consecutive patient ids, eye-specific labels, duplicate
+contour exclusion, malformed contours, and the published dataset counts:
+488 eyes, 244 patients, 244 right, 244 left, 333 / 87 / 68, 1,952
+canonical contours, all 2576 × 1934.
+
+Three contour figures were inspected and accepted: `RET002OD` (suspect),
+`RET004OD` (glaucoma), `RET027OD` (healthy). That acceptance is for those
+three photographs.
+
+## 2026-11-29 — Task 1.4, contour-to-mask conversion
+
+`src/data/mask_utils.py` fills each contour with scikit-image 0.26
+`draw.polygon(y, x, shape=(height, width))`. Four binary masks per eye.
+Experts are not merged. Cup pixels outside the same expert's disc are
+counted and not removed.
+
+Synthetic rectangles matched hand-counted areas 12, 4, and 12, including
+the swapped-axis check `mask[1, 6] = 1` and `mask[6, 1] = 0`. Dice of two
+area-12 rectangles with intersection 9 was 0.75.
+
+Command after the mask tests were added: `python -m unittest discover -s tests -v`
+with `PAPILA_ROOT` set. Result: 30 tests OK in 112.136 seconds. The 30
+include the original 19 loader tests plus the geometric mask tests and the
+check that all 488 eyes yield 1,952 binary masks.
+
+All 488 eyes produced 1,952 non-empty masks in 117.58 seconds. Four
+contours self-intersect. Two expert-1 right-eye cups extend outside the
+disc (`RET044OD`, 28 pixels; `RET119OD`, 255 pixels). Disc Dice mean was
+0.9351 and cup Dice mean was 0.8231. Those Dice values measure
+disagreement between the two annotators. They are not model performance.
+Details are in `docs/DATASETS.md` and `docs/RESULTS.md`.
+
+Six mask figures, both eyes and all three classes, were inspected and
+accepted: `RET027OD`, `RET028OS`, `RET004OD`, `RET004OS`, `RET002OD`, and
+`RET002OS`. The preview files stay outside the repository. Task 1.4 is
+complete for this numerical and visual check. The sample does not replace
+a review of all 488 eyes.
+
+The per-eye areas and Dice values were recomputed with the same
+`masks_for_eye` function and matched the earlier aggregates. The aggregate
+JSON and the distribution figures are in `results/`. The per-eye CSV is
+kept locally and is not part of the Git history. The recompute took 88.67
+seconds.
+
+## Not started
+
+Dataset splits, preprocessing, consensus masks, U-Net, RETFound, gating,
+calibration, and external datasets.

@@ -94,3 +94,76 @@ clinically validated diagnostic tool.
 # Definition of done
 Implementation exists, checks were actually executed and outputs inspected, limitations
 are documented, docs are updated, and changes are ready for my review.
+
+# Research publication, documentation, and GitHub protocol
+
+This project is intended for M.Tech dissertation submission, a research conference
+paper, a possible journal article, a professional GitHub research portfolio, and
+reproducible experimental validation. Documentation and version control are part of
+implementation.
+
+The repository must describe the actual state of the research. Do not claim that a
+method is novel or superior without a verified literature analysis and experimental
+evidence. Distinguish observed findings from hypotheses and planned experiments.
+Never invent results, citations, statistical significance, novelty claims, or
+performance improvements.
+
+Do not publish private dissertation documents, restricted medical data, or
+unpublished findings without approval. Check the target journal or conference policy
+before placing unpublished manuscript text in the public repository.
+
+## GitHub workflow
+
+After every successfully implemented and verified milestone:
+
+1. Review all changed files.
+2. Execute the relevant verification tests.
+3. Update the research documentation.
+4. Update `README.md` with genuine project progress.
+5. Review `git status` and `git diff`.
+6. Confirm that no restricted dataset, medical image, private metadata, credential,
+   or unauthorized model checkpoint is included.
+7. Propose a meaningful commit message.
+8. Request approval to commit and push.
+9. After approval, commit and push to GitHub.
+10. Report the actual commit hash and push status.
+
+Do not start another implementation task until the current verified milestone is
+documented and its commit status is resolved. Never force-push or rewrite Git
+history without explicit permission.
+
+Always follow: plan, implement, test, verify, document, review, commit, push.
+
+## Research documentation
+
+Keep these current when they first have real content. Do not create empty
+placeholder documents:
+
+`README.md`, `docs/ARCHITECTURE.md`, `docs/DATASETS.md`, `docs/PROGRESS.md`,
+`docs/DESIGN_DECISIONS.md`, `docs/LITERATURE.md`, `docs/EXPERIMENTS.md`,
+`docs/RESULTS.md`, `docs/LIMITATIONS.md`, `docs/REFERENCES.bib`.
+
+For every completed implementation task, record: date and task identifier; research
+objective; scientific method; mathematical formulation where there is one; algorithms
+and libraries; dataset source and version; input and output formats; alternatives
+considered and why the chosen approach was used; verification procedure; expected
+versus actual results; observed errors and limitations; relevant references; and the
+commands needed to reproduce the check.
+
+## Experimental reproducibility
+
+For every training or evaluation experiment, record a unique experiment ID, the Git
+commit hash, dataset version and split identifiers, model architecture, pretrained
+checkpoint source, hyperparameters, random seeds, dependency versions, hardware and
+GPU configuration, training duration, actual metrics, graphs and tables, failed runs,
+unexpected observations, and the interpretation. Save numerical results as CSV or
+JSON as well as in the prose. Figures must come from those outputs.
+
+## Evidence for a future manuscript
+
+Keep enough verified material to support, when the work actually exists: abstract,
+introduction, related work, research gap, proposed method, mathematical formulation,
+dataset description, experimental setup, baselines, ablations, robustness,
+cross-dataset evaluation, results and discussion, limitations, conclusion, and
+references. Track which evidence supports each proposed contribution. Planned
+sections are not results.

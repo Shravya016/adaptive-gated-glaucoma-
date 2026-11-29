@@ -1,0 +1,96 @@
+# Design decisions
+
+Decisions recorded here were approved for the work already done. Later
+pipeline choices in `docs/ARCHITECTURE.md` are still open.
+
+## 2026-11-29 — Python 3.11 for the local environment
+
+Python 3.11.5 is the project interpreter. Python 3.12 and 3.14 are
+installed on the machine but are not used. The reason is compatibility
+with current medical-imaging and deep-learning packages. No deep-learning
+framework is installed yet.
+
+## 2026-11-29 — PAPILA labels stay per eye, and suspect stays suspect
+
+The clinical sheets store a diagnosis for each eye. Seven patients have
+different codes in the two eyes. A patient-level label would hide that.
+Suspect remains code 2. It is not mapped to healthy or glaucoma. This
+matches the project data rule and Table 4 of Kovalyk et al. (2022), which
+counts eyes rather than patients.
+
+## 2026-11-29 — Contours stay expert-specific polylines until rasterized
+
+PAPILA stores open `(x, y)` polylines, not masks. Column 0 is x and column
+1 is y, which is the order in the publisher's `HelpCode/utils.py`. Both
+experts are loaded. The eleven ` 2.txt` files are Finder copies and are
+not a third expert. Closing a polyline is only for drawing. The three
+accepted contour figures support this coordinate order for those samples.
+
+## 2026-11-29 — Masks use scikit-image's polygon fill
+
+The first proposal was to reimplement scikit-image's point-in-polygon test
+in NumPy, to avoid a new dependency. That alternative was rejected. The
+approved method is the publisher's rasterizer:
+
+```text
+rows, columns = skimage.draw.polygon(points[:, 1], points[:, 0], shape=(height, width))
+mask[rows, columns] = 1
+```
+
+scikit-image 0.26.0 was installed into the existing Python 3.11 environment
+after a dry run showed that NumPy 2.4.6 and Pillow 13.0.0 would not change.
+`shape` is passed so the result cannot index outside the image. The
+publisher's helper omits `shape`; with these in-bounds contours the tested
+sample matched the direct call.
+
+Vertices are not rounded. A pixel is filled when the integer coordinate
+lies inside or on the boundary under scikit-image's even-odd test.
+OpenCV `fillPoly` was not used, because it rounds coordinates first and is
+a different rule.
+
+Expert masks are not averaged, and a cup is not clipped to the disc.
+Consensus masks are a separate decision and have not been made.
+
+### Why the publisher's scikit-image method was selected
+
+PAPILA's own `HelpCode/utils.py` fills a contour with
+`skimage.draw.polygon` on column 1 as y and column 0 as x. Using that
+function makes the masks comparable with the code released with the
+dataset. A NumPy reimplementation of the same point-in-polygon test was
+considered, so that no new package would be required. It was not used.
+Two rasterizers can disagree on boundary pixels even when both claim to
+implement the same test, and those pixels would then be baked into every
+later Dice and biomarker number. OpenCV `fillPoly` was also rejected
+because it rounds vertices to integers before filling, which is a
+different rule from scikit-image 0.26. The installed version is
+scikit-image 0.26.0. `shape=(height, width)` is passed so the write stays
+inside the original 2576 × 1934 image. The publisher's helper does not
+pass `shape`; these contours already lie inside the image.
+
+### Why each expert is kept
+
+The two annotators are not interchangeable. The paper reports lower
+agreement for the cup than for the disc, and a later uncertainty analysis
+needs that disagreement as an observation rather than as something already
+removed. Averaging the masks, or keeping only expert 1, would hide the
+quantity the uncertainty work is supposed to study. Each eye therefore
+has four masks: disc and cup for expert 1, and disc and cup for expert 2.
+
+### Why a cup outside the disc is reported and not repaired
+
+A cup that is not contained in the same expert's disc is an annotation
+inconsistency, not a licence to edit the ground truth. Clipping the cup
+would shrink its area, raise Dice, and make the masks look cleaner than
+the contours that were drawn. The rasterizer leaves those pixels set in
+the cup mask and records the count. On this copy the only such masks are
+expert 1 for `RET044OD` (28 pixels) and `RET119OD` (255 pixels).
+
+### Why the 1,952 masks are not stored
+
+One uint8 mask at 2576 × 1934 is 4,981,984 bytes. Four masks for each of
+488 eyes are 9,724,832,768 bytes, about 9.06 GiB, before any compressed
+copy. The scientific record needed from this step is the area, the Dice
+coefficient, and the inconsistency counts, not a second copy of the
+images. Those values are recomputed from the contours when required.
+`results/metrics/` holds the measured numbers. The full arrays were not
+written into the dataset directory or this repository.

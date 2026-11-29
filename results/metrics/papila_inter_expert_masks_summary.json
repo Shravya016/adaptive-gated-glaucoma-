@@ -1,0 +1,102 @@
+{
+  "dataset": "PAPILA",
+  "dataset_citation": "Kovalyk et al., Scientific Data 9, 291 (2022)",
+  "dataset_doi": "10.1038/s41597-022-01388-1",
+  "local_readme_version": "PAPILAv1.1",
+  "rasterizer": "skimage.draw.polygon",
+  "scikit_image_version": "0.26.0",
+  "mask_shape": [
+    1934,
+    2576
+  ],
+  "n_eyes": 488,
+  "n_masks": 1952,
+  "empty_masks": 0,
+  "seconds": 88.66995430000316,
+  "uncompressed_uint8_bytes_if_saved": 9724832768,
+  "area_pixels": {
+    "disc_exp1": {
+      "min": 81942,
+      "median": 170529.0,
+      "mean": 172901.73155737706,
+      "max": 308074
+    },
+    "disc_exp2": {
+      "min": 73124,
+      "median": 156440.0,
+      "mean": 157270.256147541,
+      "max": 262315
+    },
+    "cup_exp1": {
+      "min": 1348,
+      "median": 22348.0,
+      "mean": 26660.41393442623,
+      "max": 135933
+    },
+    "cup_exp2": {
+      "min": 1387,
+      "median": 19328.0,
+      "mean": 25188.036885245903,
+      "max": 132826
+    }
+  },
+  "dice": {
+    "disc": {
+      "n": 488,
+      "undefined": 0,
+      "min": 0.7797091930942781,
+      "median": 0.9423172633157136,
+      "mean": 0.935102436769747,
+      "max": 0.9868417530767707,
+      "n_below_threshold": 1,
+      "threshold": 0.8
+    },
+    "cup": {
+      "n": 488,
+      "undefined": 0,
+      "min": 0.19280442804428044,
+      "median": 0.8361962182037321,
+      "mean": 0.8230568843967617,
+      "max": 0.9710152404734143,
+      "n_below_threshold": 25,
+      "threshold": 0.7
+    },
+    "formula": "2|A intersect B| / (|A| + |B|)",
+    "source": "Kovalyk et al., Scientific Data 9, 291 (2022), equation (1)"
+  },
+  "cup_outside_disc": [
+    {
+      "image_id": "RET044OD",
+      "expert": "exp1",
+      "pixels": 28
+    },
+    {
+      "image_id": "RET119OD",
+      "expert": "exp1",
+      "pixels": 255
+    }
+  ],
+  "self_intersections": [
+    {
+      "image_id": "RET199OS",
+      "structure": "disc",
+      "expert": "exp1"
+    },
+    {
+      "image_id": "RET205OS",
+      "structure": "cup",
+      "expert": "exp1"
+    },
+    {
+      "image_id": "RET236OD",
+      "structure": "cup",
+      "expert": "exp2"
+    },
+    {
+      "image_id": "RET291OS",
+      "structure": "cup",
+      "expert": "exp1"
+    }
+  ],
+  "visual_mask_review": "accepted_six_sample_figures"
+}

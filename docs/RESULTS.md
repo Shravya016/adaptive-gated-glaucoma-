@@ -1,0 +1,122 @@
+# Results
+
+Observed measurements only. No model has been trained, and no claim is
+made that a method is better than another. Dice values below are
+disagreement between the two PAPILA annotators after rasterization. They
+are not segmentation accuracy and not a model result. Six sample mask
+figures were visually accepted on 29 November 2026. The per-eye CSV used
+to draw the histograms is not committed.
+
+## PAPILA dataset and inter-expert annotation analysis
+
+Date: 29 November 2026. Tasks 1.3 and 1.4.
+
+### Source
+
+Kovalyk, O., Morales-Sánchez, J., Verdú-Monedero, R., Sellés-Navarro, I.,
+Palazón-Cabanes, A., and Sancho-Gómez, J.-L. PAPILA: Dataset with fundus
+images and clinical data of both eyes of the same patient for glaucoma
+assessment. *Scientific Data* 9, 291 (2022).
+<https://doi.org/10.1038/s41597-022-01388-1>
+
+The extracted copy's README calls it PAPILAv1.1. It was not byte-compared
+with the figshare archive. Counts below were measured from that copy.
+
+Rasterizer: `skimage.draw.polygon` from scikit-image 0.26.0, called as
+`polygon(y, x, shape=(height, width))`. Library citation: van der Walt,
+S., et al. scikit-image: image processing in Python. *PeerJ* 2, e453
+(2014). <https://doi.org/10.7717/peerj.453>
+
+Dice uses equation (1) of Kovalyk et al. (2022),
+
+\[
+D(A,B)=\frac{2|A\cap B|}{|A|+|B|}.
+\]
+
+Expert 1 is \(A\) and expert 2 is \(B\). Disc and cup are scored
+separately. Both masks were non-empty for every eye, so no Dice value was
+undefined.
+
+### What was measured
+
+488 eyes, 1,952 binary masks, shape 1934 × 2576, values 0 and 1. No mask
+was empty. The per-eye table is
+`results/metrics/papila_inter_expert_masks.csv` (488 rows, public image
+ids, areas, and Dice; no clinical measurements and no file paths).
+Aggregates are
+`results/metrics/papila_inter_expert_masks_summary.json`.
+
+Class counts in that table are 333 healthy, 87 glaucoma, and 68 suspect,
+the same eye counts as Table 4 of the paper.
+
+A second computation with the same function reproduced the first summary.
+The first pass took 117.58 seconds. The pass that wrote these files took
+88.67 seconds. The counts did not change between them.
+
+### Annotation inconsistencies
+
+These were counted and not edited.
+
+| Finding | Observed |
+|---|---|
+| Self-intersecting contours | 4 of 1,952 |
+| Expert masks with any cup pixel outside that expert's disc | 2 |
+| Cup pixels outside the disc | 283 |
+
+Self-intersections: `RET199OS` disc expert 1, `RET205OS` cup expert 1,
+`RET236OD` cup expert 2, `RET291OS` cup expert 1. The test flags a
+crossing or a collinear overlap of non-adjacent edges. A touch that does
+not cross is not flagged.
+
+Cup outside the disc: `RET044OD` expert 1, 28 pixels; `RET119OD` expert 1,
+255 pixels. No expert-2 mask had this inconsistency.
+
+### Areas
+
+Pixel area of the binary mask. Full precision is in the JSON file.
+
+| Mask | Minimum | Median | Mean | Maximum |
+|---|---:|---:|---:|---:|
+| Disc, expert 1 | 81,942 | 170,529 | 172,901.73 | 308,074 |
+| Disc, expert 2 | 73,124 | 156,440 | 157,270.26 | 262,315 |
+| Cup, expert 1 | 1,348 | 22,348 | 26,660.41 | 135,933 |
+| Cup, expert 2 | 1,387 | 19,328 | 25,188.04 | 132,826 |
+
+`results/figures/papila_mask_area_comparison.png` (and the PDF beside it)
+plots expert 2 area against expert 1 area for every eye. The disc cloud
+lies mostly on or below the identity line, which agrees with expert 2
+having the smaller mean disc area. No paired significance test was done.
+
+### Inter-expert Dice
+
+| Structure | Minimum | Median | Mean | Maximum | Below the paper's annotation threshold |
+|---|---:|---:|---:|---:|---:|
+| Disc | 0.7797 | 0.9423 | 0.9351 | 0.9868 | 1 eye below 0.8 |
+| Cup | 0.1928 | 0.8362 | 0.8231 | 0.9710 | 25 eyes below 0.7 |
+
+The 0.8 and 0.7 values are the annotation-quality thresholds stated in the
+PAPILA paper, not pass marks for this rasterizer. The paper allows the cup
+threshold to be missed for very small cups. That explanation was not
+re-checked eye by eye here.
+
+`results/figures/papila_dice_disc_vs_cup.png` plots cup Dice against disc
+Dice for each eye, coloured by the public diagnosis. All 488 disc scores
+are high and sit to the right of the plot. Cup scores spread further
+downward. `results/figures/papila_dice_distributions.png` is the histogram
+of those same 488 disc scores and 488 cup scores. The histograms were not
+drawn from the mean and median alone.
+
+### What this does not show
+
+The numbers describe agreement between two human contours after one
+rasterizer. They are not segmentation accuracy, not a model result, and
+not evidence that one expert is correct. The six accepted mask figures
+are samples, not a review of every eye. No consensus mask was built.
+
+To recompute the table and the three figures from the extracted dataset,
+without writing masks:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\export_papila_mask_metrics.py `
+    --dataset-root "<extracted PAPILA root>"
+```
