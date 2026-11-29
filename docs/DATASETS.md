@@ -331,6 +331,24 @@ and are gitignored. Aggregate counts are in
 `results/metrics/unified_manifest_eligibility.json` and
 `results/metrics/split_assignment_summary.json`.
 
+### Segmentation preprocessing
+
+The segmentation input is built in memory at 512 × 512 by default.
+`src/data/preprocess.py` does not write resized copies and does not read
+RETFound's input size. The crop is a retinal-field box from the
+photograph. Six development previews, covering 33 mask representations,
+were visually accepted. Their outside-repository report recorded zero
+pixels outside the field and zero disappearing masks. That is not a count
+over all 1,833 rows. Training should keep the per-mask report. A mask
+that disappears is not filled back in, and a full-dataset scan is not
+required to watch for it.
+
+PAPILA still has four masks per eye. Using both experts later requires a
+weight of one half on each example so the eye is not counted twice.
+Chákṣu's proposed training target is STAPLE. Majority and median remain
+separate. Preview figures and image-level reports stay outside Git.
+Original Remidio photographs can contain identifying burned-in metadata.
+
 ### Loader and checks
 
 `src/data/papila.py` reads one eye at a time. `scripts/visualize_papila_contours.py`

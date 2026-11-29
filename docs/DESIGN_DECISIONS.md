@@ -182,3 +182,36 @@ on all 115 classifier-development patients, and then cross-validating the
 classifier on those features, would leak the held-out patients through the
 feature generator. The frozen segmentation model is fit only after that
 selection, and it is not used to choose the classifier.
+
+## 2026-11-29 — Segmentation preprocessing, without fusing annotations
+
+The segmentation canvas is 512 × 512 by default and the size is an
+argument. The longer side of the detected retinal field is scaled to that
+length. The short side is padded. The photograph is not stretched into a
+square. Area interpolation is used when the image gets smaller.
+Nearest-neighbour interpolation is used for masks. Area resizing is not
+invertible. The stored mapping inverts only the crop, the two resize
+ratios, the padding, and a training horizontal flip.
+
+The field is the largest connected component after a luminance threshold
+and after internal holes are filled. If that component is too small, or
+another component is more than one tenth of its area, the full frame is
+kept. Masks do not choose the crop. Pixels a mask loses, including a cup
+that nearest-neighbour resize removes, are counted and left missing.
+The six visually accepted development previews, 33 mask representations,
+had none of either event. Training should keep reporting both counts.
+A full-dataset scan is not required to do that.
+
+`clinical_laterality` stays as recorded. A training flip changes
+`augmented_laterality` only. Unknown laterality stays unknown. There is
+no vertical flip. Normalization defaults to division by 255. A supplied
+mean and standard deviation can be used, but this step does not estimate
+them from any patient.
+
+PAPILA expert masks remain four separate arrays. If a later training run
+uses both experts as two examples of one eye, each example must be
+weighted by one half, or an equivalent sampling rule must be stated.
+Otherwise that eye contributes twice the loss of one Chákṣu image.
+Chákṣu's proposed default target is the STAPLE label map. Majority and
+median masks are still transformed separately and are not averaged with
+STAPLE. This preprocessor is not the RETFound input.

@@ -50,6 +50,15 @@ Verified so far, on 29 November 2026:
   assignments stay in `results/local/`. Counts are in
   `results/metrics/split_assignment_summary.json`. Split tests: 5 passed
   in 0.024 seconds.
+- Segmentation preprocessing to a configurable 512 × 512 canvas. Aspect
+  ratio is kept by resizing the longer side and padding. Masks use
+  nearest-neighbour interpolation. The crop comes from the photograph, not
+  from a ground-truth mask. PAPILA experts stay separate. Chákṣu STAPLE is
+  the proposed default target; majority and median stay available. This is
+  not a RETFound input. Twelve preprocessing tests passed in 5.765 seconds.
+  Six development-only previews, covering 33 masks, were visually accepted.
+  Their preprocessing took 5.472 seconds. The preview images and the
+  image-level report stay outside Git.
 
 PAPILA is the dataset of Kovalyk et al., *Scientific Data* 9, 291 (2022),
 <https://doi.org/10.1038/s41597-022-01388-1>. The copy used here identifies

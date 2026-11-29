@@ -172,7 +172,39 @@ did not train on that fold. Fitting segmentation on all 115 patients and
 then cross-validating the classifier would leak those patients through
 the features.
 
+## 2026-11-29 — Task 1.9, segmentation preprocessing
+
+`src/data/preprocess.py` builds a 512 × 512 segmentation input on demand.
+The retinal field is the largest bright component after internal holes are
+filled. An unreliable field keeps the full frame. Ground-truth masks do
+not choose the crop. Expert masks and Chákṣu fusion masks stay separate.
+Chákṣu STAPLE is the proposed default target. A training horizontal flip
+updates augmented laterality and leaves the recorded clinical laterality
+unchanged. Division by 255 does not use held-out patients. The inverse
+map records crop, separate axis scales, padding, and flip. Resizing is
+not treated as lossless.
+
+`python -m unittest tests.test_preprocess -v` passed 12 tests in 5.765
+seconds. One real PAPILA development eye and one Remidio auxiliary image
+were included. The locked partitions were refused and their images were
+not read. A synthetic one-pixel cup, resized from 32 × 32 to 4 × 4,
+disappeared and the report said so. The mask was not dilated.
+
+Six development previews took 5.472 seconds of preprocessing. They cover
+33 mask representations: both PAPILA experts and all three Chákṣu fusions.
+All six figures were visually accepted. The preview report recorded zero
+mask pixels outside the detected field and zero disappearing masks.
+Those figures and the image-level report stay outside Git. Original
+Remidio photographs can contain identifying burned-in metadata, so they
+are not committed. This sample does not estimate clipping over either
+full dataset. Future training should count mask clipping and
+disappearance on the images it actually prepares, rather than repeating a
+full-dataset scan. If both PAPILA experts are later used as two examples
+of one eye, each example must be weighted by one half so that eye is not
+counted twice.
+
 ## Not started
 
-Preprocessing, consensus masks, U-Net, RETFound, gating, and calibration.
-No additional dataset will be added.
+U-Net, RETFound, gating, and calibration. No additional dataset will be
+added. Consensus masks are not being created. The two PAPILA experts stay
+separate, and the three Chákṣu fusions stay separate.

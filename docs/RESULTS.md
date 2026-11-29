@@ -211,6 +211,42 @@ model trained on the patients in the held-out fold. That would leak those
 patients through feature generation even if the classifier itself never
 trained on them.
 
+## Segmentation preprocessing checks
+
+Date: 29 November 2026. Task 1.9. No model was trained and the split files
+were not changed.
+
+Hand calculation for a 30 × 40 image with a bright rectangle at rows
+`[5, 25)` and columns `[4, 34)`, requested size 10. The crop is
+`(x0, y0, width, height) = (4, 5, 30, 20)`. The long side becomes 10 and
+`round(20 × 10 / 30) = 7`, so the canvas is 10 × 7 content with
+`pad_top = 1`. The original point `(19, 15)` maps to
+`(4.666667, 4.175)` and back to `(19, 15)`. A 3 × 5 image at size 4
+resizes to 4 × 2, so the axis ratios are 4/5 and 2/3. The point `(2, 1)`
+maps to `(1.5, 1.5)` and back. A horizontal flip of an 8 × 8 image sends
+column 0 to column 7 and returns it. Clinical laterality stays `OD` while
+augmented laterality becomes `OS`.
+
+An 8 × 8 checkerboard resized to 4 × 4 with area interpolation produced
+values other than 0 and 255. The resize is not lossless. A one-pixel cup
+on a 32 × 32 image, resized to 4 × 4, had output count 0. The report
+marked it disappeared. The cup was not restored.
+
+`python -m unittest tests.test_preprocess -v` passed 12 tests in 5.765
+seconds.
+
+Six development-only images were preprocessed in 5.472 seconds. They
+contain 33 mask representations. Both PAPILA experts and all three Chákṣu
+fusions were included. All six figures were visually accepted on 29
+November 2026. The outside-repository preview report recorded zero mask
+pixels outside the detected field and zero disappearing masks. The
+figures and that image-level report are not in Git, because original
+Remidio photographs can contain identifying burned-in metadata. These six
+images do not estimate the clipping rate for either full dataset. Training
+runs should count clipping and disappearance for the batches they prepare.
+A full-dataset scan is not required for that check. Area resizing remains
+lossy. Text that connects to the retinal field is not erased.
+
 To recompute the PAPILA table and the three figures from the extracted
 dataset, without writing masks:
 
