@@ -242,9 +242,9 @@ pretrained_weights/
 *.onnx
 
 # Cached embeddings and features
-cache/
-embeddings/
-features/
+/cache/
+/embeddings/
+/features/
 
 # Experiment tracking
 wandb/
@@ -265,3 +265,10 @@ credentials.json
 # Operating system files
 .DS_Store
 Thumbs.db
+# Additional dataset archives
+*.rar
+*.7z
+
+# Generated research artifacts
+artifacts/
+outputs/
