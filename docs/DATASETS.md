@@ -343,8 +343,9 @@ over all 1,833 rows. Training should keep the per-mask report. A mask
 that disappears is not filled back in, and a full-dataset scan is not
 required to watch for it.
 
-PAPILA still has four masks per eye. Using both experts later requires a
-weight of one half on each example so the eye is not counted twice.
+PAPILA still has four masks per eye. The U-Net baseline reads each eye
+once and averages the loss against the two experts. It does not make two
+copies of the photograph.
 Chákṣu's proposed training target is STAPLE. Majority and median remain
 separate. Preview figures and image-level reports stay outside Git.
 Original Remidio photographs can contain identifying burned-in metadata.

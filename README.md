@@ -11,8 +11,10 @@ is `docs/PROGRESS.md`. Dataset facts measured from files are `docs/DATASETS.md`.
 ## Current state
 
 Dataset acquisition is closed for PAPILA and Chákṣu. No further dataset
-is planned. No model has been trained, and no data split has been created.
-A local unified manifest indexes both sources without copying images.
+is planned. Patient splits exist. No segmentation model has been trained
+to a result. The U-Net numbers below are from tests and one untrained
+CPU smoke step, not from model performance. A local unified manifest
+indexes both sources without copying images.
 
 Verified so far, on 29 November 2026:
 
@@ -59,6 +61,15 @@ Verified so far, on 29 November 2026:
   Six development-only previews, covering 33 masks, were visually accepted.
   Their preprocessing took 5.472 seconds. The preview images and the
   image-level report stay outside Git.
+- Lightweight U-Net baseline, 1,948,322 parameters, widths 32, 64, 128, 256.
+  PAPILA uses one decode and the mean of the two expert losses. Chákṣu uses
+  STAPLE. CPU PyTorch 2.15.0+cpu is listed in `requirements-cpu.txt` and is
+  not the Kaggle GPU install. Installing it upgraded `setuptools` from
+  65.5.0 to 78.1.0 because PyTorch 2.15 requires `setuptools>=77`. NumPy
+  stayed 2.4.6. Twelve tests passed in 6.098 seconds. One untrained CPU
+  smoke step took 1.851 seconds to load and 8.009 seconds to compute.
+  That timing is not trained-model performance. No full epoch was run,
+  and no dataset was uploaded.
 
 PAPILA is the dataset of Kovalyk et al., *Scientific Data* 9, 291 (2022),
 <https://doi.org/10.1038/s41597-022-01388-1>. The copy used here identifies

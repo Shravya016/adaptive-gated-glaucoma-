@@ -199,12 +199,40 @@ Remidio photographs can contain identifying burned-in metadata, so they
 are not committed. This sample does not estimate clipping over either
 full dataset. Future training should count mask clipping and
 disappearance on the images it actually prepares, rather than repeating a
-full-dataset scan. If both PAPILA experts are later used as two examples
-of one eye, each example must be weighted by one half so that eye is not
-counted twice.
+full-dataset scan.
+
+## 2026-11-29 — Task 2.1, U-Net training foundation
+
+`src/models/unet.py` is a padded U-Net with widths 32, 64, 128, and 256.
+It has 1,948,322 parameters. The count matches a hand formula: two
+bias-free 3 × 3 convolutions and batch-norm scale and shift in each
+block, plus a 1 × 1 head with a bias. The output is two logits. Sigmoid
+is only for probabilities and for hard scores.
+
+A PAPILA eye is decoded once. The loss against expert 1 and the loss
+against expert 2 are averaged. A Chákṣu image uses the STAPLE disc and
+cup once. One eye therefore has the same total weight as one Chákṣu
+image. Validation Dice and IoU are computed from weighted sums over the
+whole loader, not from the mean of batch scores.
+
+CPU PyTorch 2.15.0+cpu was installed from the CPU index. NumPy stayed
+2.4.6. `pip check` reported no broken requirements. CUDA is not
+installed. `setuptools` moved from 65.5.0 to 78.1.0 because this PyTorch
+build requires `setuptools>=77`. The pinned scientific packages were not
+downgraded.
+
+`python -m unittest tests.test_unet tests.test_segmentation_dataset -v`
+passed 12 tests in 6.098 seconds. A one-step CPU smoke on one
+segmentation-only PAPILA eye and one Chákṣu auxiliary image took 1.851
+seconds to load the batch and 8.009 seconds to compute. The loss was
+1.692266. Those two images had no clipped or disappeared masks and no
+empty targets. The untrained prediction had 160,790 cup pixels outside
+the predicted disc. They were counted and not removed. No full epoch was
+run. Kaggle upload is not approved: permission for private third-party
+processing has not been verified.
 
 ## Not started
 
-U-Net, RETFound, gating, and calibration. No additional dataset will be
-added. Consensus masks are not being created. The two PAPILA experts stay
-separate, and the three Chákṣu fusions stay separate.
+RETFound, gating, and calibration. No additional dataset will be added.
+Full five-fold training has not started. Consensus masks are not being
+created.

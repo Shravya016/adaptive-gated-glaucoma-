@@ -215,3 +215,26 @@ Otherwise that eye contributes twice the loss of one Chákṣu image.
 Chákṣu's proposed default target is the STAPLE label map. Majority and
 median masks are still transformed separately and are not averaged with
 STAPLE. This preprocessor is not the RETFound input.
+
+## 2026-11-29 — One PAPILA decode, averaged expert losses
+
+The earlier note that both experts might be stored as two training
+examples is not how the baseline trains. Each PAPILA photograph is read
+once. Binary cross-entropy with logits and soft Dice are computed against
+expert 1 and against expert 2, then those two losses are averaged. The
+experts are not merged into one mask. A Chákṣu training target is the
+STAPLE disc and cup only, with weight equal to that averaged PAPILA loss.
+Majority and median fusions are not training targets.
+
+Dice and IoU used for selection are ratios of sums over the whole
+validation pass. Empty targets, preprocessing clips, disappeared masks,
+and predicted cup pixels outside the predicted disc are separate counts.
+None of those counts edits the prediction.
+
+The U-Net is the comparative baseline. It is padded and batch-normalised,
+so it is not the unpadded 2015 U-Net. RETFound segmentation is still the
+primary segmenter and is not implemented. Windows uses the CPU wheel in
+`requirements-cpu.txt`. A Kaggle GPU notebook must use its own CUDA
+PyTorch and must not install that CPU file. No dataset will be uploaded
+until private third-party processing is confirmed against the dataset
+terms and the institutional rules.

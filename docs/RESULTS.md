@@ -247,6 +247,35 @@ runs should count clipping and disappearance for the batches they prepare.
 A full-dataset scan is not required for that check. Area resizing remains
 lossy. Text that connects to the retinal field is not erased.
 
+## U-Net baseline smoke check
+
+Date: 29 November 2026. Task 2.1. This is not a trained model and not a
+performance result.
+
+The default network has widths 32, 64, 128, 256 and 1,948,322 parameters.
+For logits \(z\) and target \(g\), with \(p=\sigma(z)\) and \(\epsilon=1\),
+
+\[
+L = L_{\mathrm{BCE}}(z, g) + 1 - \frac{2\sum pg + 1}{\sum p + \sum g + 1}.
+\]
+
+The two channels are averaged. A PAPILA eye contributes the mean of its
+two expert losses. A Chákṣu image contributes the STAPLE loss once.
+Whole-set Dice is \(2I/(P+G)\) from summed counts. A one-pixel hand case
+with logits 0 and target 1 has loss \(\ln 2 + 0.2\). Two equal experts
+produce that same loss. A global Dice example of one correct pixel and
+three missed pixels is \(2/5\), which is not the mean of the two batch
+scores.
+
+CPU PyTorch 2.15.0+cpu, NumPy 2.4.6, `pip check` clean, CUDA unavailable.
+Twelve tests passed in 6.098 seconds. One CPU step on one segmentation-only
+PAPILA eye and one Chákṣu auxiliary image took 1.851 seconds for data
+loading and 8.009 seconds for compute. Loss 1.692266. Clip pixels 0,
+disappeared masks 0, empty targets 0. Containment violations 160,790.
+Those pixels were counted on the untrained output and were not repaired.
+No full epoch was run. Checkpoints from the tests stayed under
+`results/local/`.
+
 To recompute the PAPILA table and the three figures from the extracted
 dataset, without writing masks:
 
