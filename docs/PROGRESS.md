@@ -228,8 +228,26 @@ seconds to load the batch and 8.009 seconds to compute. The loss was
 1.692266. Those two images had no clipped or disappeared masks and no
 empty targets. The untrained prediction had 160,790 cup pixels outside
 the predicted disc. They were counted and not removed. No full epoch was
-run. Kaggle upload is not approved: permission for private third-party
-processing has not been verified.
+run. Medical images have not been uploaded. Permission for private
+third-party processing has not been verified.
+
+## 2026-11-30 — Kaggle synthetic GPU benchmark
+
+Commit `d52260a65723edf8e838ad29de952ea0c112814a` was uploaded as source
+only. Kaggle used PyTorch 2.11.0+cu130 and one of two Tesla T4 GPUs
+(14.56 GiB each). Nine U-Net tests passed in 1.234 seconds. The network
+has 1,948,322 parameters. A 512 × 512 synthetic FP32 forward and backward
+pass succeeded. Mixed precision used batch size 4, seed `20261129`,
+random inputs, and rectangular dummy masks. After five excluded warm-up
+steps, ten steps averaged 0.163 seconds, about 24.6 images per second.
+Peak allocated memory was 2.11 GiB. Outputs were `torch.float16`. The
+loss stayed finite. That loss curve is not evidence of clinical learning
+or segmentation performance.
+
+Fold 0 has 1,567 training images and 48 validation images. At batch size
+4 that is 392 and 12 steps. Multiplying by 0.163 seconds gives 63.9 and
+2.0 seconds. Those are unmeasured extrapolations of synthetic compute.
+They omit data loading. No real epoch was run.
 
 ## Not started
 

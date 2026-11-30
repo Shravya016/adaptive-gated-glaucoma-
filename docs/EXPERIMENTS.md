@@ -31,18 +31,49 @@ were set. Without those variables the two-image shape test is skipped.
 
 ## Kaggle GPU
 
-Do not upload PAPILA or Chákṣu yet. Permission for private third-party
+Medical images have not been uploaded. Permission for private third-party
 processing has not been verified. The figshare deposit states GPL 3.0 or
 later, but the extracted folder has no licence file and a direct licence
 page request previously returned HTTP 403. The Chákṣu dataset card states
 CC BY 4.0, and these local files have no licence of their own. Remidio
-photographs can contain burned-in metadata. A Kaggle dataset, even a
-private one, would place medical images on a third-party service. Upload
-waits for confirmation of the dataset terms and the institutional rules.
+photographs can contain burned-in metadata. A Kaggle dataset of those
+images, even a private one, would place medical images on a third-party
+service. That upload waits for confirmation of the dataset terms and the
+institutional rules.
 
-When that confirmation exists, the notebook should use the CUDA PyTorch
-already installed on Kaggle. It must not install `requirements-cpu.txt`.
-The first run is one batch. The second is a fixed number of Fold 0
-batches, with data-loading time and compute time recorded separately,
-plus peak GPU memory. Folds 1–4 wait for another approval. Checkpoints
-stay outside Git.
+### Synthetic compatibility benchmark
+
+Date: 30 November 2026. The source archive was commit
+`d52260a65723edf8e838ad29de952ea0c112814a`. No medical image was in that
+archive. Kaggle supplied PyTorch 2.11.0+cu130. The machine had two Tesla
+T4 GPUs, 14.56 GiB each. The benchmark used one GPU. It did not install
+`requirements-cpu.txt`.
+
+Nine U-Net tests passed in 1.234 seconds. The model had 1,948,322
+parameters. Inputs were 512 × 512. The seed was `20261129`. Inputs were
+synthetic random tensors and rectangular dummy masks, not fundus
+photographs. An FP32 forward and backward pass succeeded. The timed run
+used mixed precision with batch size 4. Five warm-up steps were excluded.
+Ten steady-state steps averaged 0.163 seconds, about 24.6 images per
+second. Peak allocated GPU memory was 2.11 GiB. The autocast output dtype
+was `torch.float16`. The loss stayed finite.
+
+A decline in that synthetic loss is not clinically meaningful learning
+and is not segmentation performance. The targets were rectangles drawn
+on random noise.
+
+Fold 0, when real training is later approved, has 1,567 training images
+and 48 validation images. The following durations were not measured.
+They only multiply the synthetic step time by the number of steps at
+batch size 4. A last incomplete batch is counted as a full step.
+Data loading is not included.
+
+| Pass | Steps | Unmeasured compute extrapolation |
+|---|---:|---:|
+| Training | 392 | 63.9 s |
+| Validation | 12 | 2.0 s |
+
+392 × 0.163 = 63.896 seconds. 12 × 0.163 = 1.956 seconds. The CPU smoke
+on two real images spent 1.851 seconds loading and 8.009 seconds
+computing, so a real epoch can be much slower than this GPU arithmetic.
+Folds 1–4 have not been run. Checkpoints stay outside Git.
