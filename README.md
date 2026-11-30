@@ -86,6 +86,11 @@ Verified so far, on 29 November 2026:
   reported as unsupported on the current U-Net, which has no dropout.
   Nine synthetic tests passed in 0.066 seconds. They do not show that
   the score tracks real segmentation error, and the gate is not built.
+- Adaptive gate for the 10 biomarker features, 332 parameters. The
+  uncertainty-aware form is sigmoid of a context term minus a positive
+  weight times combined uncertainty. Missing uncertainty closes the gate.
+  Six synthetic tests passed in 2.013 seconds. The gate is untrained, and
+  no screening benefit has been shown.
 
 PAPILA is the dataset of Kovalyk et al., *Scientific Data* 9, 291 (2022),
 <https://doi.org/10.1038/s41597-022-01388-1>. The copy used here identifies

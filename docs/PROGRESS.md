@@ -292,8 +292,19 @@ seconds. Hand checks included entropy 0 at probabilities 0 and 1, entropy
 1 at 0.5, population variance 0.25 for samples `{0, 1}`, and mutual
 information 1 for that pair. Identical samples were not treated as
 evidence of low epistemic uncertainty. No trained model was scored. This
-does not show that the score tracks segmentation error, and the adaptive
-gate is not implemented.
+does not show that the score tracks segmentation error.
+
+## 2026-11-30 — Task 2.5, adaptive gate
+
+`src/models/gating.py` implements an untrained uncertainty-aware gate
+with 332 parameters. The formula is
+\(\sigma(a(\mathrm{context}) - \mathrm{softplus}(w) U)\), and context
+does not include uncertainty. Missing combined uncertainty sets the
+effective gate to 0. Unavailable biomarkers also contribute 0.
+`python -m unittest tests.test_gating -v` passed 6 tests in 2.013
+seconds. On one synthetic row, raising \(U\) from 0.1 to 0.8 lowered
+every raw gate. No clinical classifier was trained, and no gain in
+screening performance has been measured.
 
 ## Not started
 

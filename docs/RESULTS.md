@@ -353,6 +353,40 @@ To repeat the synthetic check:
 .\.venv\Scripts\python.exe -m unittest tests.test_uncertainty -v
 ```
 
+## Adaptive gate on synthetic inputs
+
+Date: 30 November 2026. Task 2.5. The gate is untrained. No clinical
+model was fit, and no medical image was read.
+
+The uncertainty-aware gate has 332 parameters. Its output is
+
+\[
+g = \sigma(a(\mathrm{context}) - \mathrm{softplus}(w)\, U),
+\]
+
+with \(U\) the combined boundary uncertainty. Context excludes \(U\).
+The effective contribution multiplies by the biomarker availability mask.
+Missing \(U\) forces that contribution to 0.
+
+`python -m unittest tests.test_gating -v` passed 6 tests in 2.013
+seconds. With seed `20261129` and the default initialization, one
+synthetic row at \(U = 0.1\) had raw gates from 0.376 to 0.618. At
+\(U = 0.8\) the same row had raw gates from 0.270 to 0.499, and every
+feature decreased. The fixed ablation at \(U = 0.25\) returned 0.75,
+which is \(1 - U\).
+
+Planned comparisons, not yet run, are ungated features, the fixed map
+\(1-U\), a trainable gate without \(U\), and this uncertainty-aware gate.
+Those comparisons must use the same feature order, the same feature
+scaling, the same patient partitions, and comparable classifier training.
+Nothing here establishes novelty or a screening improvement.
+
+To repeat the check:
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest tests.test_gating -v
+```
+
 To recompute the PAPILA table and the three figures from the extracted
 dataset, without writing masks:
 

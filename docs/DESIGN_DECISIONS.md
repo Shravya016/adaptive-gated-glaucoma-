@@ -297,3 +297,30 @@ dropout, so Monte Carlo dropout is reported as unsupported until a later
 model contains an active dropout layer. Shannon (1948), Gal and
 Ghahramani (ICML 2016), and Kendall and Gal (NeurIPS 2017) are the
 references for the entropy and the aleatoric/epistemic split.
+
+## 2026-11-30 — Uncertainty-aware gate, untrained
+
+The gate consumes the ten biomarkers in `FEATURE_NAMES` order. For
+combined uncertainty \(U\) and a context vector that excludes every
+uncertainty value,
+
+\[
+g = \sigma(a(\mathrm{context}) - \mathrm{softplus}(w)\, U).
+\]
+
+\(\mathrm{softplus}(w) > 0\) and \(\sigma\) is increasing, so a larger
+\(U\) cannot increase \(g\) while context is fixed. Disc and cup
+uncertainties are recorded and are not extra inputs, because a second
+uncertainty path could break that statement. The contributed vector is
+\(\mathrm{availability} \odot g \odot x_{\mathrm{finite}}\). Non-finite
+biomarkers become 0. If \(U\) is unavailable, the effective gate is 0
+rather than \(U = 0\).
+
+The default network has one hidden layer of width 8 and 332 parameters,
+chosen because classifier development has 230 eyes. Ablations with the
+same ordering are ungated features, the fixed map \(1-U\), and a
+trainable context gate with no \(U\). None of these has been trained.
+Clinical effectiveness and novelty are experimentally unverified. A
+future ablation must keep the same feature order, the same feature
+scaling, the same patient partitions, and comparable classifier training
+conditions. Gate outputs are not probabilities of anatomical correctness.
