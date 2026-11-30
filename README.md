@@ -80,6 +80,12 @@ Verified so far, on 29 November 2026:
   for disc alignment and OD/OS direction, not as a check of every rim
   number. That sample is not the whole dataset. No model produced those
   masks.
+- Segmentation uncertainty from probability maps. Normalized binary
+  entropy, foreground and boundary means, and a provisional disc/cup
+  score. Monte Carlo dropout is available for a future model and is
+  reported as unsupported on the current U-Net, which has no dropout.
+  Nine synthetic tests passed in 0.066 seconds. They do not show that
+  the score tracks real segmentation error, and the gate is not built.
 
 PAPILA is the dataset of Kovalyk et al., *Scientific Data* 9, 291 (2022),
 <https://doi.org/10.1038/s41597-022-01388-1>. The copy used here identifies

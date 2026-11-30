@@ -321,6 +321,38 @@ optic-disc alignment and OD/OS direction. That review does not confirm
 every numerical rim measurement. The figures and the image-level JSON
 stay in gitignored `results/local/biomarker_previews/`.
 
+## Segmentation uncertainty on synthetic maps
+
+Date: 30 November 2026. Task 2.4. No model was trained.
+
+Normalized entropy matched an independent calculation: 0 at probabilities
+0 and 1, 1 at 0.5, and the same value as `math.log` at 0.9. Two stochastic
+samples `{0, 1}` had mean 0.5, population variance 0.25, normalized
+variance 1, expected entropy 0, and mutual information 1. Two identical
+samples had mutual information 0 and were marked not estimable.
+
+`python -m unittest tests.test_uncertainty -v` passed 9 tests in 0.066
+seconds. Invalid probabilities, NaN, and infinity were rejected. An empty
+foreground left the combined score unavailable while the whole-image
+entropy of a confident background stayed 0. A containment flag did not
+change the score. Dropout ran in train mode, batch normalization stayed
+in evaluation, and both states returned after a normal call and after an
+exception. The baseline U-Net reported Monte Carlo dropout unsupported.
+
+These checks use synthetic maps. They do not show that uncertainty tracks
+Dice or IoU error, inter-expert disagreement, vertical cup-to-disc error,
+rim-thickness error, or anatomical failures on trained predictions. They
+do not show that adaptive gating works. A later check, restricted to
+development patients, would compare those quantities. Calibration,
+threshold selection, and the final test stay out of that comparison. The
+gate itself is not implemented.
+
+To repeat the synthetic check:
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest tests.test_uncertainty -v
+```
+
 To recompute the PAPILA table and the three figures from the extracted
 dataset, without writing masks:
 

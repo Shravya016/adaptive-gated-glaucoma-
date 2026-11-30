@@ -263,3 +263,37 @@ nasal, temporal, and the ISNT features unavailable. Chákṣu laterality is
 not inferred. A cup-outside-disc fraction above 0.05 raises a provisional
 engineering flag. The masks are not repaired, and undefined ratios stay
 NaN for a later network to replace with an explicit availability mask.
+
+## 2026-11-30 — Predictive uncertainty is not anatomical failure
+
+Normalized binary entropy is
+
+\[
+H(p) = -\frac{p \log p + (1-p)\log(1-p)}{\log 2}.
+\]
+
+The limits at 0 and 1 are 0. Probabilities outside `[0, 1]`, and NaN or
+infinity, are rejected rather than clipped. Whole-image mean entropy is
+kept only as a reference because background pixels dominate it. The
+provisional per-image score is the mean of the disc and cup boundary
+entropies, with weights 0.5 and 0.5, after padding and any supplied
+retinal-field mask are excluded. The boundary is a square morphological
+band whose radius is in pixels, so it is resolution dependent. An empty
+foreground leaves the boundary score unavailable. It is not filled with
+zero.
+
+For several stochastic maps, expected entropy is the aleatoric proxy and
+mutual information is the epistemic proxy. Population variance is at most
+1/4 and is divided by 1/4 only when a unit-interval variance score is
+needed. That variance is not inside the default per-image score.
+Identical samples give mutual information 0 and are marked as not
+estimable. That zero is not evidence of low epistemic uncertainty.
+
+These weights and the boundary radius are engineering choices. They are
+not a validated gate. Predictive uncertainty, inter-expert disagreement,
+segmentation error, and biomarker error stay separate. Containment
+failures do not raise the uncertainty score. The current U-Net has no
+dropout, so Monte Carlo dropout is reported as unsupported until a later
+model contains an active dropout layer. Shannon (1948), Gal and
+Ghahramani (ICML 2016), and Kendall and Gal (NeurIPS 2017) are the
+references for the entropy and the aleatoric/epistemic split.

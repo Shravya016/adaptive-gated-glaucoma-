@@ -277,6 +277,24 @@ OD/OS direction, not for every rim number. The figures and the
 image-level measurements stay gitignored under
 `results/local/biomarker_previews/`.
 
+## 2026-11-30 — Task 2.4, segmentation uncertainty
+
+`src/uncertainty/` scores disc and cup probability maps. Normalized
+entropy uses the binary formula divided by \(\log 2\). The per-image
+score averages the two boundary entropies with provisional weights 0.5
+and 0.5. Empty foregrounds stay unavailable. Monte Carlo dropout keeps
+batch normalization in evaluation and restores module state, including
+after an exception. The baseline U-Net has no dropout, so that path is
+reported as unsupported and the architecture was not changed.
+
+`python -m unittest tests.test_uncertainty -v` passed 9 tests in 0.066
+seconds. Hand checks included entropy 0 at probabilities 0 and 1, entropy
+1 at 0.5, population variance 0.25 for samples `{0, 1}`, and mutual
+information 1 for that pair. Identical samples were not treated as
+evidence of low epistemic uncertainty. No trained model was scored. This
+does not show that the score tracks segmentation error, and the adaptive
+gate is not implemented.
+
 ## Not started
 
 RETFound, gating, and calibration. No additional dataset will be added.
