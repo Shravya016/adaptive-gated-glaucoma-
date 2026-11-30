@@ -276,6 +276,51 @@ Those pixels were counted on the untrained output and were not repaired.
 No full epoch was run. Checkpoints from the tests stayed under
 `results/local/`.
 
+## Biomarkers from expert masks
+
+Date: 30 November 2026. Task 2.3. No model was trained.
+
+Inclusive vertical cup-to-disc ratio is
+
+\[
+\mathrm{vCDR} = \frac{y_{\mathrm{cup,max}} - y_{\mathrm{cup,min}} + 1}{y_{\mathrm{disc,max}} - y_{\mathrm{disc,min}} + 1}.
+\]
+
+Normalized rim thickness in a sector is the median of
+\(r_{\mathrm{disc}} - r_{\mathrm{cup}}\) over 1-degree rays, divided by
+
+\[
+D = \mathrm{mean}_{\theta}(2 r_{\mathrm{disc}}(\theta)).
+\]
+
+\(D\) is the mean sampled radial diameter. It is not
+\((W_{\mathrm{bbox}} + H_{\mathrm{bbox}}) / 2\). ISNT compliance is
+\(I \ge S \ge N \ge T\). The violation count is how many of those three
+comparisons fail. A zero denominator or unknown laterality stays NaN.
+
+`python -m unittest tests.test_biomarkers -v` passed 8 tests in 0.281
+seconds. The concentric-circle vCDR matched an independent bounding-box
+calculation.
+
+A later check measured six development eyes from five patients, with
+expert 1 and expert 2 kept separate. Calibration, threshold-selection,
+and final-test patients were not used. All 12 masks had 10 of 10 features
+available. Flags were clear of empty masks, disconnected components,
+eccentric cups, missed cup rays, negative rims, and containment
+violations. One eye had multiple boundary intersections on 4 rays for
+expert 1 and 5 rays for expert 2. The outer radius was still used.
+
+On these 12 masks, vCDR ran from 0.343 to 0.807. The expert-2 minus
+expert-1 vCDR differences were -0.005, +0.045, -0.060, -0.048, +0.043,
+and -0.036. The largest rim difference in the sample was a nasal
+normalized thickness of -0.131. ISNT compliance agreed on five eyes and
+differed on one. This is a sample-level observation, not a dataset-wide distribution, and
+it is not a model result. Resizing is not claimed to preserve the values.
+The six sector figures were visually accepted on 30 November 2026 for
+optic-disc alignment and OD/OS direction. That review does not confirm
+every numerical rim measurement. The figures and the image-level JSON
+stay in gitignored `results/local/biomarker_previews/`.
+
 To recompute the PAPILA table and the three figures from the extracted
 dataset, without writing masks:
 

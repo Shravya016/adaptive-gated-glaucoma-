@@ -70,6 +70,16 @@ Verified so far, on 29 November 2026:
   smoke step took 1.851 seconds to load and 8.009 seconds to compute.
   That timing is not trained-model performance. No full epoch was run,
   and no dataset was uploaded.
+- Anatomical biomarkers from existing masks: inclusive-height vCDR, four
+  normalized rim sectors, and ISNT features. Rim thickness is divided by
+  the mean sampled radial diameter, not the bounding-box diameter.
+  Unknown laterality leaves the nasal and ISNT features unavailable.
+  Eight synthetic tests passed in 0.281 seconds. Six development eyes
+  from five patients, 12 expert masks, were measured. All ten features
+  were available on each of those masks. The six previews were accepted
+  for disc alignment and OD/OS direction, not as a check of every rim
+  number. That sample is not the whole dataset. No model produced those
+  masks.
 
 PAPILA is the dataset of Kovalyk et al., *Scientific Data* 9, 291 (2022),
 <https://doi.org/10.1038/s41597-022-01388-1>. The copy used here identifies

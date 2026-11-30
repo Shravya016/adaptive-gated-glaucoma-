@@ -238,3 +238,28 @@ primary segmenter and is not implemented. Windows uses the CPU wheel in
 PyTorch and must not install that CPU file. No dataset will be uploaded
 until private third-party processing is confirmed against the dataset
 terms and the institutional rules.
+
+## 2026-11-30 — Biomarker geometry is a computational adaptation
+
+Vertical cup-to-disc ratio is the inclusive pixel height of the cup
+bounding box divided by the inclusive pixel height of the disc bounding
+box. Rim thickness is the median radial gap, sampled every degree from
+the disc centroid, inside a 90-degree sector, divided by the mean
+sampled radial diameter. For each degree \(\theta\) that meets the disc,
+
+\[
+D = \mathrm{mean}_{\theta}(2 r_{\mathrm{disc}}(\theta)).
+\]
+
+\(D\) is not the mean of the vertical and horizontal bounding-box sides.
+This follows the anatomical ideas of vCDR and the ISNT
+rule. It is not a clinical caliper protocol, and it is not claimed to be
+unchanged by lossy resizing.
+
+On the checked development photographs the macula is to the left of the
+disc in OD and to the right of the disc in OS. Nasal is image-right for
+OD and image-left for OS. Superior stays up. Unknown laterality leaves
+nasal, temporal, and the ISNT features unavailable. Chákṣu laterality is
+not inferred. A cup-outside-disc fraction above 0.05 raises a provisional
+engineering flag. The masks are not repaired, and undefined ratios stay
+NaN for a later network to replace with an explicit availability mask.

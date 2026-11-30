@@ -249,6 +249,34 @@ Fold 0 has 1,567 training images and 48 validation images. At batch size
 2.0 seconds. Those are unmeasured extrapolations of synthetic compute.
 They omit data loading. No real epoch was run.
 
+## 2026-11-30 — Task 2.3, anatomical biomarkers
+
+`src/biomarkers/` measures ten features from an existing disc mask and
+cup mask. No segmentation model is required. vCDR uses inclusive vertical
+bounding-box heights. Rim sectors use 1-degree rays from the disc
+centroid. Nasal is image-right for OD and image-left for OS, checked on
+development photographs. Unknown laterality returns reason
+`missing_laterality` for nasal, temporal, and ISNT features.
+
+`python -m unittest tests.test_biomarkers -v` passed 8 tests in 0.281
+seconds. A concentric circle matched an independent inclusive vCDR. A
+lossy sample that dropped the only cup row made vCDR unavailable, so
+resized measurements are not treated as exact. Rim thickness is divided
+by the mean sampled radial diameter, \(D=\mathrm{mean}(2 r_{\mathrm{disc}})\),
+not by the mean bounding-box diameter.
+
+Six development eyes from five patients were then measured, both experts
+kept separate. All 12 masks had all 10 features available. None were
+empty, disconnected, eccentric, or over the 0.05 containment flag, and
+none had a missed cup ray. One eye had 4 and 5 rays with more than one
+boundary intersection. vCDR on this sample ran from 0.343 to 0.807.
+Expert differences in vCDR ran from -0.060 to +0.045. These are
+sample-level observations. They do not describe the rest of PAPILA.
+The six sector figures were visually accepted for disc alignment and
+OD/OS direction, not for every rim number. The figures and the
+image-level measurements stay gitignored under
+`results/local/biomarker_previews/`.
+
 ## Not started
 
 RETFound, gating, and calibration. No additional dataset will be added.
