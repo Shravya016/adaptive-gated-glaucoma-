@@ -1,5 +1,24 @@
 # Results
 
+## Task 2.6C bounded scalable-cache verification — 2026-12-04
+
+57 cache + 93 regression + 17 encoder tests passed, zero failures/errors/skips;
+17 regression tests explicitly excluded. All original cache and loader-correction
+tests remain. Synthetic 230-row streaming/completeness, batch limits, folds,
+authorization, interrupted runs and zero-call resumption passed.
+
+Exactly five permitted real development eyes produced five finite float32[1024]
+vectors using one encoder and [2,2,1] batches. Batch-one reference comparisons
+passed atol=1e-6/rtol=1e-5; maximum absolute difference 5.7220458984375e-6 and
+partial-final-batch difference 0.0. Resume reused five with zero encoder calls.
+Total verification 54.758034 s; peak working set 1.61 GiB; 30,238 cache/report
+bytes. All prior v1 artifacts remain unchanged; new embeddings use v2 provenance.
+Full extraction is unexecuted. Aggregate evidence:
+`results/metrics/retfound_cache_scalable_smoke.json` and
+`results/metrics/retfound_cache_scalable_tests.json`; interpretation/commands:
+`RETFOUND_SCALABLE_CACHE.md`. These results establish neither glaucoma
+classification performance nor clinical validity.
+
 ## Task 2.6B bounded-loader correction — 2026-12-04
 
 43 cache tests, 93 regression tests and 17 encoder tests passed with zero

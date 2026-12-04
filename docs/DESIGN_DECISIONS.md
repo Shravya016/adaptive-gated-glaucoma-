@@ -1,5 +1,28 @@
 # Design decisions
 
+## 2026-12-04 — Task 2.6C bounded scalable extraction
+
+After accepting Task 2.6B and its loader correction, the user approved scalable
+infrastructure and a five-eye CPU batch-two verification, but no full extraction
+or Task 2.6C commit/push. Retain the three-eye default; full-development execution
+requires `--authorize-full-development` and frozen count/partition/fold checks.
+Sort by image ID, stream bounded batches, publish per eye and mark the index
+complete only after exact selection/integrity/coverage checks. Reuse one model
+and one checkpoint hash per process; resume revalidates current input bytes.
+
+Choose a fresh v2 cache rather than add cross-version adoption machinery. The
+unchanged encoder/preprocessing are scientifically compatible, but storage/driver
+provenance changed; preserving the old cache and conservatively starting a new
+version avoids implicit migration. New five-eye v2 entries can be reused by a
+matching full run. Configured batch size is fingerprinted; actual partial/resume
+batch size is recorded per eye. CPU batch-one/two equivalence is tolerance-based,
+not bitwise. Git metadata remains separate from computational identity.
+
+Late streamed duplicates stop with an incomplete index while preserving earlier
+valid entries. This avoids a second whole-dataset image pass. No scientific
+architecture or split changes; CPU only is verified. See
+`RETFOUND_SCALABLE_CACHE.md` for measured results and the future GPU contract.
+
 ## 2026-12-04 — Approved bounded immutable NPY loading
 
 The user approved correcting shape validation occurring after numerical loading.

@@ -1,5 +1,13 @@
 # Datasets
 
+Task 2.6C, 2026-12-04: frozen metadata revalidated 230 PAPILA classifier-development
+eyes from 115 patients; patient counts by folds 0–4 were 24,24,23,22,22. Exactly
+five permitted eyes (three patients, folds 1/2/4) were selected in image-ID order
+for CPU batching verification. No split was modified or dataset acquired. No
+held-out, segmentation-only or auxiliary image was opened. All generated vectors,
+patient identities and image hashes remain local and ignored. Full development
+extraction has not run; see `RETFOUND_SCALABLE_CACHE.md` for aggregate evidence.
+
 Task 2.6B, 2026-12-04: exactly three explicitly selected existing PAPILA
 classifier-development eyes were read for local caching and direct comparison.
 The frozen assignment digest and patient/fold consistency were validated before

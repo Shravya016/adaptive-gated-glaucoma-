@@ -1,5 +1,26 @@
 # Experiments
 
+## 2026-12-04 — retfound_cache_cpu_five_20261204 (Task 2.6C verification)
+
+Base commit `81b534036270811cac734ef4b1b8f40b528655f8` plus uncommitted source
+digests recorded in `results/metrics/retfound_cache_scalable_smoke.json`.
+Exactly five explicitly selected PAPILA development eyes, sorted by image ID;
+CPU float32, four threads, seed 20261204, configured batch two. Full frozen
+230-eye/115-patient and fold metadata validated before image access. One model,
+cache batches [2,2,1], five direct batch-one comparisons. All comparisons passed
+atol=1e-6/rtol=1e-5 (maximum absolute difference 5.7220458984375e-6; partial last
+batch 0.0). Resume reused all five with zero encoder calls in 2.260849 s.
+
+Total 54.758034 s; initial extraction 21.874703 s including load 5.799827 s;
+direct verification 11.707481 s. Peak working set 1,723,416,576 bytes; cache
+with report 30,238 bytes. Fresh schema v2; original v1 cache preserved, not
+adopted. Final synthetic selections: 57 cache in 33.085 s, 93 regression in
+4.311 s, 17 encoder in 0.421 s; all OK, no failures/errors/skips; 17 exact
+regression exclusions retained. The new 230-row completion test uses entirely
+synthetic inputs and a fake encoder. Source, tests, commands, resource estimates,
+unexecuted checks and limitations: `RETFOUND_SCALABLE_CACHE.md`.
+No full medical extraction, training, GPU, held-out pixels or clinical evaluation.
+
 ## 2026-12-04 — bounded cache-loader correction (verification only)
 
 No model inference experiment was repeated. Twelve new synthetic malformed-file

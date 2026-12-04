@@ -10,6 +10,25 @@ is `docs/PROGRESS.md`. Dataset facts measured from files are `docs/DATASETS.md`.
 
 ## Current state
 
+Finalization authorization, 4 December 2026: the user accepted Task 2.6C and
+approved its commit/push, followed by controlled 230-eye development extraction
+after finalization and preflight checks. The bounded verification below is the
+accepted milestone evidence. Full-extraction results require separate review
+before committing; segmentation remains a future proposal.
+
+Task 2.6C, 4 December 2026: scalable development-cache infrastructure is implemented
+and verified, awaiting review; **full extraction has not run and these changes are
+not committed**. The default remains at most three explicit eyes. Full mode needs
+`--authorize-full-development`, validates 230 eyes/115 patients and all folds
+before image access, streams bounded sorted batches and resumes atomically.
+Five permitted eyes passed CPU batch `[2,2,1]` versus batch-one comparison at
+`atol=1e-6, rtol=1e-5`; resume made zero encoder calls. Tests: 57 cache + 93
+regression + 17 encoder passed, zero failures/errors/skips, 17 explicit regression
+exclusions. See [verification, commands and limitations](docs/RETFOUND_SCALABLE_CACHE.md).
+Task 2.6B is committed and remotely verified at
+`81b534036270811cac734ef4b1b8f40b528655f8`. Earlier status statements below are
+historical; their experimental evidence is preserved.
+
 Task 2.6B loader correction, 4 December 2026: a focused review found and the
 user approved fixing NPY allocation before shape validation. The loader now checks
 bounded immutable bytes and the exact float32[1024] format before numerical loading.

@@ -1,6 +1,15 @@
 # Task 2.6B — Versioned development-only RETFound embedding cache
 
-Current loader correction and final review evidence are in
+Current scalable interface and verification: `RETFOUND_SCALABLE_CACHE.md`.
+Task 2.6B was finalized at `81b534036270811cac734ef4b1b8f40b528655f8`.
+The Task 2.6B descriptions/commands below are historical. The current driver uses
+fresh schema v2, keeps the three-eye default, and adds explicit five-eye verification
+and full-development authorization. Its loader correction is preserved. Repeating
+an old command with current source creates a new version rather than adopting v1.
+To reproduce the historical compatibility-only script, use the Task 2.6B revision
+in a separate checkout; do not bypass current schema checks.
+
+Loader correction and final review evidence are in
 `RETFOUND_CACHE_CORRECTION.md`: 43 cache tests now pass, and existing entries
 were checked without encoder inference. The original 31-test smoke record below
 is preserved as historical evidence. The loader now validates bounded immutable

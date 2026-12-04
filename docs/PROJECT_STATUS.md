@@ -1,5 +1,52 @@
 # Project status and Codex handoff
 
+## Task 2.6C finalization and full-extraction authorization — 2026-12-04
+
+The user accepted the bounded implementation and verification, and authorized
+finalization followed by controlled extraction of all 230 PAPILA development eyes
+from the unchanged 115-patient split, CPU batch two and four threads. Final review
+confirmed the accepted source/test digests, unchanged bounded loader and all 12
+correction tests, unchanged preprocessing/encoder/splits, ignored local artifacts
+and aggregate-only new evidence. The accepted 57 cache, 93 regression and 17
+encoder results remain the test record; no inference was repeated for finalization.
+
+The milestone commit contains only approved source, tests, documentation and
+aggregate bounded-verification metrics. Extraction may begin only after successful
+push, exact remote-commit verification and a clean tree. Full-extraction evidence
+will remain uncommitted for user review. Task 2.7 is proposal-only; no segmentation
+implementation, training, fine-tuning, cloud upload or held-out image access is
+authorized. Earlier stopping-point statements below are historical.
+
+## Current status — 2026-12-04, Task 2.6C bounded verification complete
+
+Task 2.6B finalized successfully: commit
+`81b534036270811cac734ef4b1b8f40b528655f8`, pushed to `origin/main`; `git ls-remote`
+returned that exact hash and the working tree was clean before Task 2.6C began.
+Its bounded loader and all 12 additional tests remain preserved.
+
+The subsequently authorized Task 2.6C extends the existing driver with explicit
+full-development authorization, unchanged three-eye default, frozen 230-eye /
+115-patient and fold validation, deterministic ordering, bounded batches,
+incremental progress and complete-cache validation. Fresh v2 cache provenance
+avoids silent adoption of historical v1 entries. The old three-eye cache remains
+unchanged. Approved preprocessing, encoder, splits and dependencies are unchanged.
+
+Executed tests: **57 cache + 93 regression + 17 encoder passed**; zero failures,
+errors or skips. The same 17 named regression tests are excluded. Exactly five
+permitted development eyes passed actual-checkpoint CPU verification with batches
+[2,2,1] and one encoder instance. Batch-one comparisons passed atol=1e-6,
+rtol=1e-5; maximum absolute difference 5.7220458984375e-6; the last partial batch
+matched exactly. Resume reused five with zero encoder calls. Total 54.758034 s;
+peak working set 1,723,416,576 bytes; cache plus run report 30,238 bytes.
+
+See `RETFOUND_SCALABLE_CACHE.md` and `results/metrics/retfound_cache_scalable_*.json`
+for reproduction, aggregate evidence, exact exclusions and unresolved limitations.
+Full-development extraction, GPU execution and model-performance evaluation are
+unexecuted. **Task 2.6C changes are unstaged/uncommitted. Stop for review and explicit
+commit/push approval; separately obtain approval before the proposed full command.**
+No training, fine-tuning, fusion, classification, calibration, held-out pixel
+access or medical-data upload occurred. Earlier sections retain historical status.
+
 ## Task 2.6B finalization — 2026-12-04
 
 The user accepted the bounded-loader correction and verification and authorized

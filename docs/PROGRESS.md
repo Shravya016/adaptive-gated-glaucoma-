@@ -1,5 +1,34 @@
 # Progress
 
+## 2026-12-04 — Task 2.6B finalized; bounded Task 2.6C verified
+
+Task 2.6B commit `81b534036270811cac734ef4b1b8f40b528655f8` was pushed and
+verified against `origin/main`; tree clean before beginning the separately
+authorized Task 2.6C implementation. Approved 2.6B source/evidence and all 12
+additional bounded-loader tests were preserved.
+
+Extended the cache driver with explicit full-development authorization, retained
+three-eye default, deterministic selection, frozen 230-eye/115-patient and fold
+checks before pixels, bounded batches, progress, atomic per-eye persistence and
+complete-selection validation. Fresh v2 cache avoids automatic old-version
+adoption. Checkpoint hashing/model construction occur once per extraction process;
+resume needs no model if all entries validate. Preprocessing, encoder and splits
+are unchanged; patient-level outputs stay ignored and local.
+
+Actual final tests: 57 cache in 33.085 s, 93 regression in 4.311 s, 17 encoder
+in 0.421 s, all OK; zero failures/errors/skips; same 17 named regression exclusions.
+Five permitted development eyes passed CPU [2,2,1] batch extraction versus
+batch-one references at atol=1e-6/rtol=1e-5. Maximum absolute difference
+5.7220458984375e-6; last partial batch exactly equal. One encoder instance;
+resume reused five with zero calls. Total 54.758034 s, peak 1,723,416,576 bytes,
+cache/report 30,238 bytes. Synthetic interrupted/completeness checks passed;
+the original real three-eye cache was not damaged or changed.
+
+See `RETFOUND_SCALABLE_CACHE.md` for exact commands, aggregate evidence and
+unexecuted checks. Full extraction, GPU and medical-performance evaluation were
+not performed. Task 2.6C remains unstaged/uncommitted awaiting review; separate
+approval is required for its commit/push and any full-development execution.
+
 Only completed checks are listed. Implementation reaches Task 2.6B, verified
 2026-12-04 and awaiting user review before commit/push. Phase 1 acquisition is
 historical and closed. Earlier optimizer smoke steps and the synthetic GPU

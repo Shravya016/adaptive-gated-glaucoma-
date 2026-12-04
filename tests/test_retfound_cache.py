@@ -440,4 +440,173 @@ class BoundedNpyLoadingTests(unittest.TestCase):
             with self.assertRaises(cache.CacheError): self.load()
 
 
+class ScalableCacheTests(unittest.TestCase):
+    """230 synthetic metadata rows, injected pixels; no medical dataset access."""
+    def setUp(self):
+        self.fixture=CacheTests()
+        self.fixture.setUp()
+        self.addCleanup(self.fixture.doCleanups)
+        f=self.fixture
+        f.rows=[]
+        patient=0
+        for fold,count in cache.EXPECTED_FOLD_PATIENTS.items():
+            for _ in range(count):
+                patient+=1
+                for eye in ('OD','OS'):
+                    f.rows.append(dict(dataset='papila',image_id=f'RET{patient:03d}{eye}',
+                        patient_group=str(patient),partition='classifier_development',cv_fold=fold,
+                        laterality=eye,duplicate_group='',included_in_classifier_development='True',
+                        clinical_diagnosis='healthy'))
+        f.write_split()
+        self.reads=[]
+        def synthetic_reader(root,row):
+            self.reads.append(row['image_id'])
+            raw=row['image_id'].encode()
+            identity=dict(row,input_sha256=hashlib.sha256(raw).hexdigest(),
+                          decoded_rgb_sha256=hashlib.sha256(b'pixels'+raw).hexdigest())
+            value=int(row['patient_group'])/1000 + (row['laterality']=='OS')/10000
+            return identity,cache.torch.full((1,3,224,224),value,dtype=cache.torch.float32)
+        self.reader=patch.object(cache,'read_selected',side_effect=synthetic_reader)
+        self.reader.start(); self.addCleanup(self.reader.stop)
+
+    def run_full(self,**kwargs):
+        options=dict(selected=None,scope='full_development',authorize_full_development=True,batch_size=2)
+        options.update(kwargs)
+        return self.fixture.run_cache(**options)
+
+    def run_five(self,**kwargs):
+        options=dict(selected=sorted(r['image_id'] for r in self.fixture.rows)[:5],scope='verify_five',batch_size=2)
+        options.update(kwargs)
+        return self.fixture.run_cache(**options)
+
+    def test_full_authorization_is_required_and_subsets_are_not_full(self):
+        for options in ({'authorize_full_development':False},{'authorize_full_development':'yes'},
+                        {'selected':['RET001OD']},{'scope':'unknown'}):
+            with self.assertRaises(cache.CacheError): self.run_full(**options)
+        self.assertEqual(self.reads,[])
+        self.assertEqual(self.fixture.loads,0)
+
+    def test_full_metadata_count_and_deterministic_order(self):
+        f=self.fixture; f.rows.reverse(); f.write_split()
+        rows=cache.validate_selection(f.split,None,f.sha,scope='full_development',authorize_full_development=True)
+        self.assertEqual([r['image_id'] for r in rows],sorted(r['image_id'] for r in f.rows))
+        self.assertEqual(cache.coverage(rows),{'eyes':230,'patients':115,
+            'patients_by_fold':{'0':24,'1':24,'2':23,'3':22,'4':22},
+            'eyes_by_fold':{'0':48,'1':48,'2':46,'3':44,'4':44}})
+        self.assertEqual(self.reads,[])
+
+    def test_count_mismatch_rejected_before_pixels(self):
+        f=self.fixture; f.rows=f.rows[2:]; f.write_split()
+        with self.assertRaisesRegex(cache.CacheError,'230'): self.run_full()
+        self.assertEqual(self.reads,[])
+
+    def test_wrong_fold_distribution_rejected_before_pixels(self):
+        f=self.fixture
+        for r in f.rows[:2]: r['cv_fold']='4'
+        f.write_split()
+        with self.assertRaisesRegex(cache.CacheError,'fold coverage'): self.run_full()
+        self.assertEqual(self.reads,[])
+
+    def test_forbidden_partition_in_five_selection_rejected(self):
+        f=self.fixture
+        for side in ('OD','OS'):
+            row=dict(f.rows[0],image_id='RET116'+side,patient_group='116',laterality=side,
+                     partition='final_test',cv_fold='',included_in_classifier_development='False')
+            f.rows.append(row)
+        f.write_split()
+        with self.assertRaises(cache.CacheError):
+            self.run_five(selected=['RET001OD','RET001OS','RET002OD','RET002OS','RET116OD'])
+        self.assertEqual(self.reads,[])
+
+    def test_five_partial_batch_and_values(self):
+        result=self.run_five()
+        self.assertEqual(result['inference_batch_sizes'],[2,2,1])
+        self.assertEqual((result['extracted'],result['max_prepared_images']),(5,2))
+        self.assertEqual((self.fixture.loads,self.fixture.calls),(1,3))
+        self.assertEqual(self.reads,sorted(self.reads))
+        for i,key in enumerate(result['selected_entry_keys']):
+            entry=self.fixture.root/'cache'/result['version']/'entries'/key
+            record=json.loads((entry/'record.json').read_text())
+            identity=record['identity']
+            value=int(identity['patient_group'])/1000+(identity['laterality']=='OS')/10000
+            expected=np.arange(1024,dtype=np.float32)+np.float32(2*value)
+            np.testing.assert_array_equal(cache.load_entry(entry,identity,result['version']),expected)
+            self.assertEqual(record['inference_batch_size'],2 if i<4 else 1)
+
+    def test_full_streaming_progress_completeness_and_zero_call_resume(self):
+        updates=[]
+        result=self.run_full(batch_size=7,progress=lambda p:updates.append(dict(p)))
+        self.assertEqual(result['extracted'],230)
+        self.assertEqual(result['inference_batch_sizes'],[7]*32+[6])
+        self.assertEqual(result['max_prepared_images'],7)
+        self.assertEqual([p['processed'] for p in updates],list(range(7,230,7))+[230])
+        self.assertEqual(len(self.reads),230)
+        self.assertEqual(self.fixture.loads,1)
+        index=json.loads((self.fixture.root/'cache'/result['version']/'index.json').read_text())
+        self.assertTrue(index['complete']); self.assertEqual(index['coverage']['patients'],115)
+        self.assertEqual(len(set(index['entries'])),230)
+        again=self.run_full(batch_size=7,encoder_factory=lambda:self.fail('resume constructed model'))
+        self.assertEqual((again['reused'],again['encoder_calls']),(230,0))
+
+    def test_interruption_inside_batch_preserves_completed_eyes(self):
+        published=0
+        def fault(stage):
+            nonlocal published
+            if stage=='after_publish':
+                published+=1
+                if published==3: raise RuntimeError('stop mid-batch')
+        with self.assertRaises(RuntimeError): self.run_five(fault=fault)
+        version=cache.digest(self.fixture.provenance)
+        index=json.loads((self.fixture.root/'cache'/version/'index.json').read_text())
+        self.assertFalse(index['complete'])
+        resumed=self.run_five()
+        self.assertEqual((resumed['reused'],resumed['extracted']),(3,2))
+        self.assertEqual(resumed['inference_batch_sizes'],[1,1])
+
+    def test_progress_interruption_leaves_incomplete_index(self):
+        def progress(p): raise RuntimeError('interrupted progress consumer')
+        with self.assertRaises(RuntimeError): self.run_five(progress=progress)
+        resumed=self.run_five()
+        self.assertEqual((resumed['reused'],resumed['extracted']),(2,3))
+
+    def test_completeness_rejects_missing_and_wrong_patient_metadata(self):
+        result=self.run_five(); f=self.fixture
+        directory=f.root/'cache'/result['version']
+        identities=[json.loads((directory/'entries'/k/'record.json').read_text())['identity']
+                    for k in result['selected_entry_keys']]
+        rows=cache.validate_selection(f.split,sorted(r['image_id'] for r in f.rows)[:5],f.sha,scope='verify_five')
+        with self.assertRaises(cache.CacheError): cache.verify_completeness(directory,rows,identities[:-1],result['version'])
+        identities[0]['cv_fold']='4'
+        with self.assertRaises(cache.CacheError): cache.verify_completeness(directory,rows,identities,result['version'])
+
+    def test_batch_bounds_and_provenance_mismatch(self):
+        for batch in (0,-1,9,True,1.5):
+            with self.assertRaises(cache.CacheError): self.run_five(batch_size=batch)
+        with self.assertRaises(cache.CacheError):
+            self.run_five(provenance=dict(self.fixture.provenance,batch_size=1))
+        self.assertEqual(self.reads,[])
+
+    def test_no_implicit_adoption_of_old_schema(self):
+        with self.assertRaises(cache.CacheError):
+            self.run_five(provenance=dict(self.fixture.provenance,schema='retfound-development-cache-v1'))
+        self.assertEqual(self.reads,[])
+
+    def test_cli_scope_conflicts_stop_before_hashing(self):
+        for args in (['--authorize-full-development','--smoke'],
+                     ['--authorize-full-development','--verify-five','--batch-size','2'],
+                     ['--selection','unused.json','--verify-five','--batch-size','1'],
+                     ['--selection','unused.json','--authorize-full-development']):
+            with patch.object(sys,'argv',['cache_retfound_embeddings.py']+args),\
+                 patch.object(cache,'computational_provenance',side_effect=AssertionError('checkpoint hashed')),\
+                 patch('sys.stderr',new=io.StringIO()):
+                with self.assertRaises(SystemExit) as exc: cache.main()
+                self.assertEqual(exc.exception.code,2)
+
+    def test_checkpoint_hash_once_per_provenance_construction(self):
+        with patch.object(cache,'file_sha',return_value=cache.CHECKPOINT_SHA256) as hashing:
+            p=cache.computational_provenance(Path('synthetic-checkpoint'),4,2)
+        hashing.assert_called_once()
+        self.assertEqual(p['batch_size'],2)
+
+
 if __name__=='__main__': unittest.main()

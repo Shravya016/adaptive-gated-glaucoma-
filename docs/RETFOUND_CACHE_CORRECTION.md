@@ -1,6 +1,13 @@
 # Task 2.6B bounded-loader correction — 2026-12-04
 
-Status: implemented and verified, awaiting user review. Nothing has been staged,
+Historical verification record: the user subsequently accepted this correction;
+Task 2.6B was committed and remotely verified at
+`81b534036270811cac734ef4b1b8f40b528655f8`. Later bounded Task 2.6C work is recorded
+in `RETFOUND_SCALABLE_CACHE.md`. The approval/status statements and proposal below
+describe the earlier correction stage. Reproduce the v1 compatibility script at
+that historical revision; current v2 deliberately rejects implicit v1 adoption.
+
+Status at correction verification: implemented and verified, awaiting user review. Nothing had been staged,
 committed or pushed. This correction was explicitly approved after focused review
 found a material pre-allocation validation defect. It does not change embeddings,
 preprocessing, encoder architecture, split assignments or inference mathematics.

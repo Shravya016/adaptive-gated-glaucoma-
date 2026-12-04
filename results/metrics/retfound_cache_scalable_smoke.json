@@ -1,0 +1,163 @@
+{
+  "status": "passed",
+  "model_instances": 1,
+  "model_load_seconds": 5.79982650000602,
+  "memory_before": {
+    "rss_bytes": 333422592,
+    "peak_rss_bytes": 333422592,
+    "available_ram_bytes": 2300624896
+  },
+  "memory_after": {
+    "rss_bytes": 1648869376,
+    "peak_rss_bytes": 1723416576,
+    "available_ram_bytes": 567123968
+  },
+  "total_seconds": 54.75803449998784,
+  "disk_free_bytes": 25161068544,
+  "first": {
+    "selected": 5,
+    "extracted": 5,
+    "reused": 0,
+    "encoder_calls": 3,
+    "repaired": 0,
+    "interrupted_artifacts_quarantined": 0,
+    "corrupt_indexes_rebuilt": 0,
+    "inference_batch_sizes": [
+      2,
+      2,
+      1
+    ],
+    "max_prepared_images": 2,
+    "coverage": {
+      "eyes": 5,
+      "patients": 3,
+      "eyes_by_fold": {
+        "1": 2,
+        "2": 1,
+        "4": 2
+      },
+      "patients_by_fold": {
+        "1": 1,
+        "2": 1,
+        "4": 1
+      }
+    },
+    "seconds": 21.874702999994042,
+    "storage_bytes": 26252,
+    "embedding_payload_bytes": 20480
+  },
+  "direct_comparison": {
+    "calls": 5,
+    "seconds": 11.70748110000568,
+    "max_abs_difference": 5.7220458984375e-06,
+    "rtol": 1e-05,
+    "atol": 1e-06,
+    "last_eye_max_abs_difference": 0.0,
+    "partial_final_batch_verified": true
+  },
+  "resume": {
+    "selected": 5,
+    "extracted": 0,
+    "reused": 5,
+    "encoder_calls": 0,
+    "repaired": 0,
+    "interrupted_artifacts_quarantined": 0,
+    "corrupt_indexes_rebuilt": 0,
+    "inference_batch_sizes": [],
+    "max_prepared_images": 2,
+    "coverage": {
+      "eyes": 5,
+      "patients": 3,
+      "eyes_by_fold": {
+        "1": 2,
+        "2": 1,
+        "4": 2
+      },
+      "patients_by_fold": {
+        "1": 1,
+        "2": 1,
+        "4": 1
+      }
+    },
+    "seconds": 2.2608490999991773,
+    "storage_bytes": 26252,
+    "embedding_payload_bytes": 20480
+  },
+  "storage_bytes_including_run_reports": 30238,
+  "experiment_id": "retfound_cache_cpu_five_20261204",
+  "date": "2026-12-04",
+  "base_git_commit": "81b534036270811cac734ef4b1b8f40b528655f8",
+  "provenance": {
+    "autocast": false,
+    "batch_size": 2,
+    "checkpoint_sha256": "e1e4f66a1b792eeb6e2efaf158f33be35c8255f36b3d17ed67cd5129da246485",
+    "degradation": "none",
+    "dependencies": {
+      "Pillow": "13.0.0",
+      "numpy": "2.4.6",
+      "timm": "1.0.31",
+      "torch": "2.15.0+cpu",
+      "torchvision": "0.29.2+cpu"
+    },
+    "deterministic_algorithms": true,
+    "device": "cpu",
+    "embedding_dim": 1024,
+    "embedding_dtype": "float32",
+    "encoder": "Nature-CFP-MAE-ViT-L16-224-1024",
+    "machine": "AMD64",
+    "matmul_precision": "highest",
+    "pooling": "pretrained-token-LayerNorm-then-CLS",
+    "precision": "float32",
+    "preprocessing": {
+      "exif_rotate": false,
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "padding": "black-square-extra-right-bottom",
+      "resize": "Pillow-bicubic",
+      "scale": 255,
+      "size": 224,
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "version": "retfound_fullframe_pad224_imagenet_v1"
+    },
+    "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+    "python": "3.11.5",
+    "schema": "retfound-development-cache-v2",
+    "seed": 20261204,
+    "source_sha256": {
+      "scripts/cache_retfound_embeddings.py": "df1db815b6ea26c92fc6b3a65172c1e3d54b8414a618e548ee3935eba43cecbd",
+      "src/data/retfound_preprocess.py": "089ee7fcfcbca081e53f3b12cc62bb59c98e21147b4c020a4b1119ec3d9c6be5",
+      "src/models/retfound.py": "d5f77ce6d9ac1262cc567f20e1d919e06af04695e9ba1609bce7f346796c6229"
+    },
+    "split_seed": 20261129,
+    "split_sha256": "8e7e82e08975a12b5a96dc2616ba350aedac699a0626105f03fbb1dd580d53f0",
+    "system": "Windows",
+    "threads": 4
+  },
+  "eligible_development_coverage": {
+    "eyes": 230,
+    "patients": 115,
+    "eyes_by_fold": {
+      "0": 48,
+      "1": 48,
+      "2": 46,
+      "3": 44,
+      "4": 44
+    },
+    "patients_by_fold": {
+      "0": 24,
+      "1": 24,
+      "2": 23,
+      "3": 22,
+      "4": 22
+    }
+  },
+  "full_development_executed": false,
+  "old_version_adopted": false
+}
