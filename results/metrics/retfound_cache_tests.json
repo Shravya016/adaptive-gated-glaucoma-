@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-04",
+  "excluded": [
+    "test_chaksu.RealChaksuSampleTests.test_index_matches_the_published_counts",
+    "test_chaksu.RealChaksuSampleTests.test_sample_images_and_masks_decode",
+    "test_chaksu.RealChaksuSampleTests.test_saved_full_validation_matches_the_index",
+    "test_gating.GateTests.test_backward_updates_parameters_and_checkpoint_reloads",
+    "test_manifest.RealManifestTests.test_no_records_are_dropped_and_labels_stay_separate",
+    "test_mask_utils.RealPapilaMaskTests.test_all_eyes_produce_four_full_resolution_masks",
+    "test_mask_utils.RealPapilaMaskTests.test_wrapper_matches_a_direct_polygon_call_for_one_contour",
+    "test_papila.RealPapilaTests.test_experts_are_not_the_same_array",
+    "test_papila.RealPapilaTests.test_fundus_file_count_matches_without_using_the_loader_index",
+    "test_papila.RealPapilaTests.test_labels_match_an_independent_read_of_both_workbooks",
+    "test_papila.RealPapilaTests.test_one_contour_matches_a_direct_loadtxt",
+    "test_papila.RealPapilaTests.test_published_counts",
+    "test_preprocess.RealDevelopmentImageTests.test_one_papila_and_one_chaksu_development_image",
+    "test_segmentation_dataset.RealSmokeShapeTests.test_two_development_images_keep_separate_targets",
+    "test_unet.UNetTests.test_checkpoint_restores_rng_history_and_early_stopping",
+    "test_unet.UNetTests.test_one_backward_step_changes_a_parameter",
+    "test_unet.UNetTests.test_resume_payload_keeps_the_best_weights"
+  ],
+  "regression": {
+    "run": 93,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 3.797
+  },
+  "encoder": {
+    "run": 17,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.443,
+    "outer_runner_seconds": 0.444
+  },
+  "cache": {
+    "run": 31,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "excluded": 0,
+    "seconds": 14.898,
+    "evidence": "separate unittest invocation observed in session"
+  }
+}

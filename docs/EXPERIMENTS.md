@@ -1,5 +1,36 @@
 # Experiments
 
+## 2026-12-04 — bounded cache-loader correction (verification only)
+
+No model inference experiment was repeated. Twelve new synthetic malformed-file
+tests and all approved prior selections passed (43 cache, 93 regression, 17
+encoder). The three original smoke entries were validated with the corrected
+loader and independent payload decoding. Resume on an isolated copy reused all
+three with zero encoder construction/forward calls. Only those same three permitted
+development images were revalidated; no held-out images were accessed.
+`results/metrics/retfound_cache_correction.json` records the corrected source
+digests, test exclusions and compatibility results. Original smoke evidence and
+provenance remain unchanged. See `RETFOUND_CACHE_CORRECTION.md` for commands and
+the distinction between storage compatibility and automatic version migration.
+
+## 2026-12-04 — retfound_cache_cpu_smoke_20261204 (implementation check)
+
+Task 2.6B, base commit `b408f4b015b819af6c79bc0be22ac0ec99ff5c91` plus
+uncommitted computational sources identified by SHA-256. Exactly three explicitly
+selected PAPILA classifier-development eyes; CPU float32, batch one, four threads,
+seed 20261204, deterministic algorithms and one real frozen encoder instance.
+Three cache extraction forwards and three direct comparisons passed; maximum
+absolute difference 0.0 at rtol=1e-5/atol=1e-6. Resume made zero encoder calls.
+No training or model selection occurred. Root configuration remained process-local.
+
+Aggregate provenance, source/checkpoint/split digests, dependencies, timing,
+memory and disk measurements are in `results/metrics/retfound_cache_smoke.json`.
+Tests/exclusions are in `results/metrics/retfound_cache_tests.json`; exact contracts
+and commands are in `RETFOUND_CACHE.md`. Private selections, patient IDs, content
+fingerprints and embedding arrays stay ignored under `results/local/`.
+Runtime was memory-constrained and overlapped some regression checks, so it is
+not a controlled throughput benchmark. No classification or clinical result follows.
+
 Finalization on 2026-12-04 repeated only the approved regression and dedicated
 unit-test selections, plus checkpoint hash/CRC checks. No new inference or
 training experiment was run. `RETFOUND_FINALIZATION.md` records these checks.

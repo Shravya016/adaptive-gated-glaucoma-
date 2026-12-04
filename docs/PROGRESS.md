@@ -1,7 +1,7 @@
 # Progress
 
-Only completed checks are listed. Implementation reaches Task 2.6A, completed
-2026-12-02 and reverified for finalization on 2026-12-04. Phase 1 acquisition is
+Only completed checks are listed. Implementation reaches Task 2.6B, verified
+2026-12-04 and awaiting user review before commit/push. Phase 1 acquisition is
 historical and closed. Earlier optimizer smoke steps and the synthetic GPU
 benchmark are preserved below; no trained clinical-performance result exists.
 
@@ -400,3 +400,57 @@ unavailable. No new actual-model inference or medical-image scan was run.
 Stale documentation was reconciled; historical evidence is retained, with
 per-sample smoke details preserved locally and only aggregates published.
 Task 2.6B remains a proposal. No training, fine-tuning, full extraction or fusion.
+
+## 2026-12-04 — Task 2.6B, bounded versioned development embedding cache
+
+Explicit task approval covered implementation and verification but excluded
+commit/push. Added the cache script and synthetic tests without changing
+preprocessing, encoder, dependencies or frozen splits. Computational fingerprints
+include checkpoint, source/transform/split identities and the numerical environment;
+Git commit metadata is separate. Entries are immutable non-pickle NumPy arrays.
+Patient/fold/partition validation precedes image access. Atomic publication,
+OS writer locks, checksum validation and preserved quarantine support resumption.
+
+Actual terminal results: `Ran 31 tests in 14.898s`, `OK` (cache);
+`Ran 93 tests in 3.797s`, `OK` (regression); `Ran 17 tests in 0.443s`, `OK`
+(encoder). Zero failures/errors/skips. The 17 regression exclusions remain
+13 real-data and four optimizer/checkpoint tests; cache and encoder exclude none.
+All excluded IDs are in `results/metrics/retfound_cache_tests.json`.
+
+Exactly three explicit development eyes from the supplied existing PAPILA root
+were extracted, with process-local PAPILA_ROOT, one encoder instance and batch
+one. All vectors were finite float32[1024]. Three direct comparisons matched
+exactly; zero-call resume reused all three. Synthetic corruption repair quarantined
+one damaged entry, recomputed one and reused two; interrupted-publication and
+separate-process locks also passed. No real cache entry was deliberately damaged.
+
+Measured total smoke work 31.558774 s, initial cache operation 16.264963 s
+(including 6.200377 s model load), direct checks 5.667616 s, resume 0.826520 s.
+Peak process working set 1,548,259,328 bytes. Cache/report files totaled 19,604
+bytes plus 38 bytes for the local selection. Aggregate JSON and `RETFOUND_CACHE.md`
+record configuration, hashes, commands, storage arithmetic and limitations.
+This verifies extraction, not glaucoma classification or clinical validity.
+No full extraction, training, fine-tuning, fusion, classification, calibration,
+upload, commit or push. Stop for user review of this milestone.
+
+## 2026-12-04 — Task 2.6B pre-allocation loader correction
+
+Focused review reproduced a 128-byte synthetic NPY header reaching a request
+for one billion float32 elements; allocation was intercepted. A matching
+checksum alone did not enforce the shape contract before NumPy allocated.
+The user approved correcting only cache loading, tests and evidence.
+
+Implemented a capped immutable read, bounded NumPy v1/v2 header parsing, exact
+(1024,) little-endian float32 and 4096-byte payload validation, followed by
+pickle-disabled loading of those same bytes. Malformed parser errors preserve
+CacheError and quarantine semantics. Twelve targeted tests supplement the original
+31. Actual results: 43 cache tests in 12.481 s, 93 regressions in 3.307 s,
+17 encoder tests in 0.283 s, all OK; zero failures/errors/skips. The same
+13 real-data and four optimizer/checkpoint tests remain excluded.
+
+The corrected loader checked all three original smoke entries and their checksums.
+An independent payload decode matched exactly. Resume on an isolated ignored
+copy reused three with zero encoder calls, taking 1.003118 s. Original cache
+file hashes remained unchanged. No actual-checkpoint inference was repeated.
+Historical source and evidence were preserved. Full details and limitations:
+`RETFOUND_CACHE_CORRECTION.md`. No staging, commit, push, bulk extraction or training.

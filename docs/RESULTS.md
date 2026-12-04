@@ -1,5 +1,33 @@
 # Results
 
+## Task 2.6B bounded-loader correction — 2026-12-04
+
+43 cache tests, 93 regression tests and 17 encoder tests passed with zero
+failures/errors/skips; 17 regression exclusions remain explicit. Malformed NPY
+files, including the reproduced billion-element shape with a matching checksum,
+are rejected before numerical loading. All three original smoke entries passed
+checksum checks and matched independent payload decoding. Isolated-copy resume
+reused three, extracted zero and made zero encoder calls. Original cache files
+were unchanged; no checkpoint inference was repeated. See
+`RETFOUND_CACHE_CORRECTION.md` and `results/metrics/retfound_cache_correction.json`.
+These are software-correctness results, not clinical performance evidence.
+
+## Task 2.6B cache implementation verification — 2026-12-04
+
+31 cache tests, 93 regression tests and 17 encoder tests passed; zero failures,
+errors or skips. The regression deliberately excluded the same 17 real-data or
+optimizer/checkpoint tests. Exactly three development eyes produced finite
+float32[1024] cached vectors; three direct comparisons had max absolute difference
+0.0 at rtol=1e-5/atol=1e-6. One encoder instance was used and resume made zero
+encoder calls. Synthetic fault tests verified corruption detection/recovery,
+interrupted writes and concurrent-writer exclusion.
+
+Total measured smoke work 31.558774 s; peak working set 1,548,259,328 bytes;
+19,604 bytes of cache and local run reports, plus a 38-byte selection file.
+Detailed evidence and limits: `RETFOUND_CACHE.md` and the two aggregate
+`results/metrics/retfound_cache_*.json` files. These are software correctness
+checks, not glaucoma classification performance or clinical validation.
+
 Finalization repeat, 2026-12-04: 93 regression tests passed in 5.014 s and
 17 dedicated encoder tests passed in 0.651 s; no failures/errors/skips.
 The regression's 17 exclusions and unchanged-source/checkpoint checks are in

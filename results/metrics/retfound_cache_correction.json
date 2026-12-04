@@ -1,0 +1,101 @@
+{
+  "date": "2026-12-04",
+  "phase": "bounded-loader-correction",
+  "excluded": [
+    "test_chaksu.RealChaksuSampleTests.test_index_matches_the_published_counts",
+    "test_chaksu.RealChaksuSampleTests.test_sample_images_and_masks_decode",
+    "test_chaksu.RealChaksuSampleTests.test_saved_full_validation_matches_the_index",
+    "test_gating.GateTests.test_backward_updates_parameters_and_checkpoint_reloads",
+    "test_manifest.RealManifestTests.test_no_records_are_dropped_and_labels_stay_separate",
+    "test_mask_utils.RealPapilaMaskTests.test_all_eyes_produce_four_full_resolution_masks",
+    "test_mask_utils.RealPapilaMaskTests.test_wrapper_matches_a_direct_polygon_call_for_one_contour",
+    "test_papila.RealPapilaTests.test_experts_are_not_the_same_array",
+    "test_papila.RealPapilaTests.test_fundus_file_count_matches_without_using_the_loader_index",
+    "test_papila.RealPapilaTests.test_labels_match_an_independent_read_of_both_workbooks",
+    "test_papila.RealPapilaTests.test_one_contour_matches_a_direct_loadtxt",
+    "test_papila.RealPapilaTests.test_published_counts",
+    "test_preprocess.RealDevelopmentImageTests.test_one_papila_and_one_chaksu_development_image",
+    "test_segmentation_dataset.RealSmokeShapeTests.test_two_development_images_keep_separate_targets",
+    "test_unet.UNetTests.test_checkpoint_restores_rng_history_and_early_stopping",
+    "test_unet.UNetTests.test_one_backward_step_changes_a_parameter",
+    "test_unet.UNetTests.test_resume_payload_keeps_the_best_weights"
+  ],
+  "cache": {
+    "run": 43,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 12.481
+  },
+  "regression": {
+    "run": 93,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 3.307,
+    "outer_runner_seconds": 3.308
+  },
+  "encoder": {
+    "run": 17,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.283
+  },
+  "compatibility": {
+    "validated_existing_entries": 3,
+    "checksums_match": true,
+    "values_match_independent_payload_decode": true,
+    "original_cache_files_unchanged": true,
+    "resume_scope": "isolated copy of preserved original version using its original provenance; no automatic version migration",
+    "reused": 3,
+    "extracted": 0,
+    "encoder_factory_calls": 0,
+    "encoder_calls": 0,
+    "resume_seconds": 1.0031180999940261,
+    "selected_development_images_revalidated": 3,
+    "held_out_images_accessed": 0,
+    "checkpoint_inference_repeated": false
+  },
+  "source_sha256": {
+    "scripts/cache_retfound_embeddings.py": "efa2155e5e5fa9f5f4b87cb096c3840dfe07134cb6370b236066d5671529f67b",
+    "tests/test_retfound_cache.py": "44c0551bd87a7d163432237ff3696f97e5b2e136e2b6a53d0c0f26412f9f3701",
+    "src/data/retfound_preprocess.py": "089ee7fcfcbca081e53f3b12cc62bb59c98e21147b4c020a4b1119ec3d9c6be5",
+    "src/models/retfound.py": "d5f77ce6d9ac1262cc567f20e1d919e06af04695e9ba1609bce7f346796c6229"
+  },
+  "historical_cache_script_sha256": "746c2293dbd8936782bb9358fe34d6d7ba0344795a067d0722aaf397cdbf5ba6",
+  "historical_source_preserved_locally": true,
+  "structural_contract": {
+    "npy_versions": [
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "max_header_bytes": 1024,
+    "max_file_bytes": 5132,
+    "maximum_read_bytes": 5133,
+    "shape": [
+      1024
+    ],
+    "dtype": "little-endian float32",
+    "payload_bytes": 4096,
+    "allow_pickle": false
+  },
+  "focused_audit": {
+    "protected_tracked_source_test_scripts_unchanged": 48,
+    "non_loader_functions_unchanged": true,
+    "run_cache_only_change": "bounded entry-record JSON read",
+    "split_sha256_unchanged": true,
+    "ignored_local_files_checked": 23,
+    "public_text_files_scanned": 14,
+    "sensitive_public_findings": 0,
+    "staged_files": 0,
+    "additional_material_defects_found": 0,
+    "scope": "trusted local workspace; cooperating writers; not an adversarial filesystem audit"
+  }
+}

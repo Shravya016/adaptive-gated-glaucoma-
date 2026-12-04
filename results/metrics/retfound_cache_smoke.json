@@ -1,0 +1,124 @@
+{
+  "status": "passed",
+  "model_instances": 1,
+  "model_load_seconds": 6.200377000001026,
+  "memory_before": {
+    "rss_bytes": 332922880,
+    "peak_rss_bytes": 332922880,
+    "available_ram_bytes": 1247670272
+  },
+  "memory_after": {
+    "rss_bytes": 1479311360,
+    "peak_rss_bytes": 1548259328,
+    "available_ram_bytes": 653672448
+  },
+  "total_seconds": 31.558773500000825,
+  "disk_free_bytes": 29111361536,
+  "first": {
+    "selected": 3,
+    "extracted": 3,
+    "reused": 0,
+    "encoder_calls": 3,
+    "repaired": 0,
+    "interrupted_artifacts_quarantined": 0,
+    "corrupt_indexes_rebuilt": 0,
+    "seconds": 16.264962799992645,
+    "storage_bytes": 16295,
+    "embedding_payload_bytes": 12288
+  },
+  "direct_comparison": {
+    "calls": 3,
+    "seconds": 5.667616300008376,
+    "max_abs_difference": 0.0,
+    "rtol": 1e-05,
+    "atol": 1e-06
+  },
+  "resume": {
+    "selected": 3,
+    "extracted": 0,
+    "reused": 3,
+    "encoder_calls": 0,
+    "repaired": 0,
+    "interrupted_artifacts_quarantined": 0,
+    "corrupt_indexes_rebuilt": 0,
+    "seconds": 0.8265199000015855,
+    "storage_bytes": 16295,
+    "embedding_payload_bytes": 12288
+  },
+  "storage_bytes_including_run_reports": 19604,
+  "experiment_id": "retfound_cache_cpu_smoke_20261204",
+  "date": "2026-12-04",
+  "selection_policy": "Explicit local list: same first three sorted PAPILA classifier_development eyes used for Task 2.6A smoke",
+  "clinical_performance_evaluation": false,
+  "provenance": {
+    "autocast": false,
+    "batch_size": 1,
+    "checkpoint_sha256": "e1e4f66a1b792eeb6e2efaf158f33be35c8255f36b3d17ed67cd5129da246485",
+    "degradation": "none",
+    "dependencies": {
+      "Pillow": "13.0.0",
+      "numpy": "2.4.6",
+      "timm": "1.0.31",
+      "torch": "2.15.0+cpu",
+      "torchvision": "0.29.2+cpu"
+    },
+    "deterministic_algorithms": true,
+    "device": "cpu",
+    "embedding_dim": 1024,
+    "embedding_dtype": "float32",
+    "encoder": "Nature-CFP-MAE-ViT-L16-224-1024",
+    "machine": "AMD64",
+    "matmul_precision": "highest",
+    "pooling": "pretrained-token-LayerNorm-then-CLS",
+    "precision": "float32",
+    "preprocessing": {
+      "exif_rotate": false,
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "padding": "black-square-extra-right-bottom",
+      "resize": "Pillow-bicubic",
+      "scale": 255,
+      "size": 224,
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "version": "retfound_fullframe_pad224_imagenet_v1"
+    },
+    "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+    "python": "3.11.5",
+    "schema": "retfound-development-cache-v1",
+    "seed": 20261204,
+    "source_sha256": {
+      "scripts/cache_retfound_embeddings.py": "746c2293dbd8936782bb9358fe34d6d7ba0344795a067d0722aaf397cdbf5ba6",
+      "src/data/retfound_preprocess.py": "089ee7fcfcbca081e53f3b12cc62bb59c98e21147b4c020a4b1119ec3d9c6be5",
+      "src/models/retfound.py": "d5f77ce6d9ac1262cc567f20e1d919e06af04695e9ba1609bce7f346796c6229"
+    },
+    "split_seed": 20261129,
+    "split_sha256": "8e7e82e08975a12b5a96dc2616ba350aedac699a0626105f03fbb1dd580d53f0",
+    "system": "Windows",
+    "threads": 4
+  },
+  "git_commit": "b408f4b015b819af6c79bc0be22ac0ec99ff5c91",
+  "working_tree": "Task 2.6B uncommitted implementation; exact computational source digests recorded",
+  "integrity": {
+    "shape": [
+      3,
+      1024
+    ],
+    "dtype": "float32",
+    "all_finite": true,
+    "identical_embedding_pairs": 0,
+    "zero_vectors": 0,
+    "l2_norm_range": [
+      32.25154113769531,
+      34.874168395996094
+    ]
+  },
+  "timing_limitation": "One memory-constrained CPU run; regression checks ran concurrently during part of this invocation. Not a throughput benchmark.",
+  "selection_file_bytes": 38
+}

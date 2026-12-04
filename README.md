@@ -10,11 +10,33 @@ is `docs/PROGRESS.md`. Dataset facts measured from files are `docs/DATASETS.md`.
 
 ## Current state
 
+Task 2.6B loader correction, 4 December 2026: a focused review found and the
+user approved fixing NPY allocation before shape validation. The loader now checks
+bounded immutable bytes and the exact float32[1024] format before numerical loading.
+43 cache, 93 regression and 17 encoder tests passed; zero failures/errors/skips,
+with the same 17 regression exclusions. All three original cache entries remain
+compatible; isolated-copy resume made zero encoder calls. No checkpoint inference
+was repeated. See `docs/RETFOUND_CACHE_CORRECTION.md`. Awaiting review; nothing
+has been staged, committed or pushed for Task 2.6B.
+
+Initial Task 2.6B result (before the bounded-loader correction):
+
+Task 2.6B, 4 December 2026: the bounded development-only RETFound cache is
+implemented and verified, awaiting user review before commit/push. It validates
+the frozen split and patient folds before reading selected images, fingerprints
+computational provenance, and stores safe NumPy arrays locally with atomic
+publication, integrity checks and writer locks. Exactly three development eyes
+were cached using one frozen encoder; direct outputs matched exactly and resume
+made zero encoder calls. Tests: 31 cache + 93 regression + 17 encoder passed,
+with 17 explicitly excluded regression tests and no failures/errors/skips.
+See `docs/RETFOUND_CACHE.md` for contracts, reproduction and limitations.
+No full-dataset extraction or clinical-performance evaluation was performed.
+
 Finalization, 4 December 2026: the approved regression selection passed 93 tests
 and the dedicated encoder selection passed 17, with no failures/errors/skips.
 All 17 regression exclusions, commands, artifact checks and remaining limitations
-are recorded in `docs/RETFOUND_FINALIZATION.md`. Task 2.6B remains a proposal
-requiring separate approval; no embedding cache has been implemented.
+are recorded in `docs/RETFOUND_FINALIZATION.md`. Task 2.6B was a proposal
+requiring separate approval at that point; the later Task 2.6B result is above.
 
 Update, 2 December 2026: Task 2.6A Part 1 preprocessing is implemented and
 automatically verified (16 dedicated tests; 77 audit-safe regression tests).

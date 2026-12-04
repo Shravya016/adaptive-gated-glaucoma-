@@ -1,5 +1,75 @@
 # Project status and Codex handoff
 
+## Task 2.6B finalization — 2026-12-04
+
+The user accepted the bounded-loader correction and verification and authorized
+Task 2.6B commit/push. Final review confirmed the exact accepted source/test hashes,
+all 43 cache tests including the 12 added allocation-safety tests, and aggregate-only
+public evidence. The accepted 43 cache, 93 regression and 17 encoder passes remain
+the verification record; no inference was repeated for finalization. Source,
+documentation, tests and aggregate metrics are the only approved commit contents.
+The session handoff records the resulting commit and independent remote check.
+
+The user also approved bounded Task 2.6C implementation only after successful
+Task 2.6B finalization: scalable development extraction infrastructure plus a
+five-eye, batch-two verification. Full 230-eye execution and Task 2.6C commit/push
+remain unauthorized. Historical approval and stopping-point statements below
+describe their respective earlier stages.
+
+## Current status — 2026-12-04, Task 2.6B loader correction verified
+
+Focused review found that a small checksum-consistent NPY file could request a
+large allocation before shape validation. The user approved a bounded correction.
+The loader now validates a strictly capped immutable byte snapshot, NPY magic,
+v1/v2 format, header length, exact (1024,) little-endian float32 representation and
+exact 4096-byte payload before pickle-disabled numerical loading. Preprocessing,
+encoder, splits and inference mathematics are unchanged.
+
+Actual results: **43 cache + 93 regression + 17 encoder tests passed**, zero
+failures/errors/skips; regression excludes the same 17 named tests, other suites
+exclude none. All three existing smoke entries passed checksum and numerical
+compatibility checks. Resume on an isolated ignored copy reused all three with
+zero encoder construction/forward calls; original cache files stayed unchanged.
+No checkpoint inference was repeated. See `RETFOUND_CACHE_CORRECTION.md` and
+`results/metrics/retfound_cache_correction.json` for evidence and the focused audit.
+
+The script digest changes the default computational version; the compatibility
+check used original provenance explicitly and is not automatic cache migration.
+Earlier evidence and the original source (verified against its smoke digest) are
+preserved. **Nothing is staged, committed or pushed. Stop for explicit review
+and finalization approval.** Task 2.6C remains only a proposal.
+
+## Initial Task 2.6B verification — before bounded-loader review
+
+The user approved the bounded development-only embedding cache, with no commit
+or push until review. `scripts/cache_retfound_embeddings.py` and
+`tests/test_retfound_cache.py` implement and verify it. The approved preprocessing,
+frozen encoder, split file and dependencies are unchanged. The CLI permits at
+most three explicitly selected PAPILA classifier-development eyes, validates
+frozen split/patient/fold metadata before images, and stores non-pickle vectors
+and private provenance under ignored `results/local/retfound_cache/`.
+
+**Actual verification:** 31 cache tests, 93 regression tests and 17 encoder tests
+passed; zero failures/errors/skips. Regression excludes exactly the previous
+13 real-data and four optimizer/checkpoint tests; other suites exclude none.
+One real encoder instance extracted exactly three development eyes, batch one.
+Three direct comparisons had maximum absolute difference 0.0 at rtol=1e-5,
+atol=1e-6. Resume reused three with zero encoder calls. Synthetic tests verified
+corruption quarantine/repair, interrupted-write recovery and process locks.
+
+Measured smoke work: 31.558774 s; peak process working set 1,548,259,328 bytes;
+cache plus local run report 19,604 bytes, plus a 38-byte ignored selection file.
+These are one-run implementation measurements, not clinical performance or a
+throughput benchmark. Detailed contracts, commands, exclusions and limitations:
+`RETFOUND_CACHE.md`. Aggregate evidence: `results/metrics/retfound_cache_*.json`.
+
+Task 2.6A was committed and pushed as
+`b408f4b015b819af6c79bc0be22ac0ec99ff5c91`, with matching remote verification.
+Task 2.6B remains uncommitted. No full extraction, training, fine-tuning, fusion,
+classification, calibration, dependency installation or dataset upload occurred.
+**Stop for user review.** Finalization/commit and any further implementation
+require explicit approval. Earlier status and approval boundaries below are history.
+
 ## Finalization verification — 2026-12-04
 
 The user approved finalizing, committing and pushing the completed Task 2.6A.

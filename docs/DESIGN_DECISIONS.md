@@ -1,5 +1,34 @@
 # Design decisions
 
+## 2026-12-04 — Approved bounded immutable NPY loading
+
+The user approved correcting shape validation occurring after numerical loading.
+Use one capped immutable byte buffer for checksum, structural validation and
+pickle-disabled loading. Inspect only the NPY magic/version/length prefix directly;
+use NumPy's established public v1/v2 header readers after bounding header length.
+Require (1024,), simple little-endian float32 and exactly 4096 payload bytes.
+This preserves the existing embedding contract and avoids file-change races
+between separate hash and load operations. The whole-script source fingerprint
+changes conservatively; historical provenance is preserved, not silently migrated.
+Tests, evidence and limits are in `RETFOUND_CACHE_CORRECTION.md`.
+
+## 2026-12-04 — Task 2.6B, computationally versioned local development cache
+
+The user approved a bounded cache with strict development-only access. The
+implementation reuses the approved encoder and transform unchanged. Cache identity
+hashes canonical computational provenance, including source digests, checkpoint,
+split and numerical environment; full Git commit metadata is separate so unrelated
+documentation commits do not invalidate embeddings. Safe NumPy arrays and JSON
+were chosen over pickle/checkpoint serialization for cached numerical features.
+OS locks and immutable per-entry directory publication provide process-level
+resumption. Corrupt evidence is quarantined; valid entries are never overwritten.
+
+The CLI requires one to three explicit permitted eyes; no bulk mode is included.
+Synthetic tests inject a deterministic fake encoder, while the real smoke uses one
+actual encoder and exactly three development eyes. This is storage and extraction
+infrastructure, not model fitting or a change to the approved scientific pipeline.
+See `RETFOUND_CACHE.md` for schema, independent arithmetic, alternatives/limits and
+actual results. Larger extraction, commit and push remain separately authorized.
 ## 2026-12-02 — Task 2.6A Part 2, frozen checkpoint-compatible CLS extraction
 
 The approved task required inspecting actual weights before selecting pooling.

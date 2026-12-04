@@ -1,5 +1,12 @@
 # Datasets
 
+Task 2.6B, 2026-12-04: exactly three explicitly selected existing PAPILA
+classifier-development eyes were read for local caching and direct comparison.
+The frozen assignment digest and patient/fold consistency were validated before
+image access. No held-out, segmentation-only or auxiliary image was opened, no
+dataset was downloaded, and no split was modified. Cached vectors, image-level
+fingerprints and patient records stay Git-ignored. See `RETFOUND_CACHE.md`.
+
 Task 2.6A Part 2 check, 2026-12-02: exactly three existing PAPILA
 classifier-development eyes (first three by image ID in the frozen split file)
 were used for frozen-encoder inference. No dataset was downloaded or modified;
