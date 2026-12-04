@@ -1,0 +1,121 @@
+{
+  "date": "2026-12-04",
+  "experiment_id": "retfound_spatial_synthetic_20261204",
+  "base_commit": "0147e63c479c5eadb46e85b1ab035b19ba6900cf",
+  "threads": 4,
+  "device": "cpu",
+  "precision": "float32",
+  "excluded": [
+    "test_chaksu.RealChaksuSampleTests.test_index_matches_the_published_counts",
+    "test_chaksu.RealChaksuSampleTests.test_sample_images_and_masks_decode",
+    "test_chaksu.RealChaksuSampleTests.test_saved_full_validation_matches_the_index",
+    "test_gating.GateTests.test_backward_updates_parameters_and_checkpoint_reloads",
+    "test_manifest.RealManifestTests.test_no_records_are_dropped_and_labels_stay_separate",
+    "test_mask_utils.RealPapilaMaskTests.test_all_eyes_produce_four_full_resolution_masks",
+    "test_mask_utils.RealPapilaMaskTests.test_wrapper_matches_a_direct_polygon_call_for_one_contour",
+    "test_papila.RealPapilaTests.test_experts_are_not_the_same_array",
+    "test_papila.RealPapilaTests.test_fundus_file_count_matches_without_using_the_loader_index",
+    "test_papila.RealPapilaTests.test_labels_match_an_independent_read_of_both_workbooks",
+    "test_papila.RealPapilaTests.test_one_contour_matches_a_direct_loadtxt",
+    "test_papila.RealPapilaTests.test_published_counts",
+    "test_preprocess.RealDevelopmentImageTests.test_one_papila_and_one_chaksu_development_image",
+    "test_segmentation_dataset.RealSmokeShapeTests.test_two_development_images_keep_separate_targets",
+    "test_unet.UNetTests.test_checkpoint_restores_rng_history_and_early_stopping",
+    "test_unet.UNetTests.test_one_backward_step_changes_a_parameter",
+    "test_unet.UNetTests.test_resume_payload_keeps_the_best_weights"
+  ],
+  "dependencies": {
+    "torch": "2.15.0+cpu",
+    "timm": "1.0.31",
+    "numpy": "2.4.6"
+  },
+  "real_medical_image_access": false,
+  "actual_checkpoint_inference": false,
+  "new_decoder_implementation": false,
+  "optimizer_updates": 0,
+  "installed_timm_contract_source_sha256": {
+    "VisionTransformer.forward_features": "00c84be8897149e5156e6f73968b0b25b0aa590042ce94cc213f2fbbd0f52d73",
+    "VisionTransformer._pos_embed": "7a2e167abcde16268379b263a0b9616f8a2821ae676cd6fa35a3cd7d5171e06a",
+    "PatchEmbed.forward": "a6ecc93628b128247abe3fcb6c85a8c66bec338ca209482d257f8cbefbaf605d"
+  },
+  "spatial": {
+    "run": 26,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 1.108424299993203,
+    "rss_bytes_after": 487931904,
+    "process_peak_rss_bytes": 487931904
+  },
+  "regression": {
+    "run": 93,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 3.282859600003576,
+    "rss_bytes_after": 505409536,
+    "process_peak_rss_bytes": 513368064
+  },
+  "encoder": {
+    "run": 17,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.18786849999742117,
+    "rss_bytes_after": 511680512,
+    "process_peak_rss_bytes": 513368064
+  },
+  "cache": {
+    "run": 57,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 28.233540999994148,
+    "rss_bytes_after": 514433024,
+    "process_peak_rss_bytes": 521891840
+  },
+  "source_sha256": {
+    "src/models/retfound_spatial.py": "e4c34130f06b0ee3cb87eeaf05a3a430a07974b382932f90b59420744e4673ee",
+    "tests/test_retfound_spatial.py": "005794ca0074fba4e6778a339dae4eb4987246c6087d6760ad8b2c4de28bd5d3",
+    "src/models/retfound.py": "d5f77ce6d9ac1262cc567f20e1d919e06af04695e9ba1609bce7f346796c6229",
+    "src/data/retfound_preprocess.py": "089ee7fcfcbca081e53f3b12cc62bb59c98e21147b4c020a4b1119ec3d9c6be5",
+    "scripts/cache_retfound_embeddings.py": "df1db815b6ea26c92fc6b3a65172c1e3d54b8414a618e548ee3935eba43cecbd"
+  },
+  "initial_spatial_run": {
+    "run": 26,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "unittest_seconds": 0.436,
+    "discovery_and_test_seconds": 5.055474900000263,
+    "peak_rss_bytes": 358637568
+  },
+  "final_audit": {
+    "tracked_source_tests_dependencies_unchanged": true,
+    "new_spatial_source_and_tests_match_verified_hashes": true,
+    "existing_cache_files_unchanged": 485,
+    "split_unchanged": true,
+    "ignored_private_artifacts_checked": 488,
+    "staged_files": 0,
+    "public_changed_files_reviewed": 12,
+    "sensitive_public_findings": 0,
+    "diff_check_passed": true,
+    "task27a_committed": false
+  },
+  "visual_verification": {
+    "path": "outputs/retfound_spatial_review/patch_grid.png",
+    "synthetic_only": true,
+    "visually_inspected": true,
+    "corners": [
+      0,
+      13,
+      182,
+      195
+    ],
+    "bytes": 155838
+  },
+  "storage_bytes": {
+    "src/models/retfound_spatial.py": 6687,
+    "tests/test_retfound_spatial.py": 14473
+  }
+}

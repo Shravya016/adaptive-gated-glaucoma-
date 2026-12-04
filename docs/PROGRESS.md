@@ -1,5 +1,34 @@
 # Progress
 
+## 2026-12-04 — Extraction evidence finalized; Task 2.7A synthetic verification
+
+Evidence commit `0147e63c479c5eadb46e85b1ab035b19ba6900cf` was pushed and matched
+the exact origin/main hash; the tree was clean before the bounded adapter task.
+A read-only cache audit again passed all 230 eyes/115 patients and expected folds,
+with zero missing, duplicate, corrupt, unexpected or forbidden entries. No actual
+inference or image access was repeated for evidence finalization.
+
+Added `src/models/retfound_spatial.py` and 26 synthetic tests. The adapter shares
+the approved encoder, selects its final normalized spatial tokens after CLS,
+and maps the 196 raster patches to [B,1024,14,14]. Fixed 224 input, explicit
+special-token/normalization checks, detached float32 output and persistent
+eval/frozen behavior preserve the global encoder and cache implementation.
+
+Actual repeat: 26 spatial in 1.108 s, 93 regression in 3.283 s, 17 encoder in
+0.188 s, 57 cache in 28.233 s, all OK; zero failures/errors/skips; same 17 named
+regression exclusions. Independent raster/normalization arithmetic passed, global
+mock CLS remained 2/6, and the tiny consumer received gradients without input or
+backbone gradients and without optimizer updates. A synthetic plot showed the
+expected 0–195 raster order and was visually inspected. Initial spatial-only peak
+working set 342 MiB; combined selected suites 498 MiB. No full allocated ViT-Large
+or actual checkpoint inference was used by the new tests.
+
+Documentation/aggregate evidence: `RETFOUND_SPATIAL.md`,
+`results/metrics/retfound_spatial_synthetic.json`. No medical images, decoder
+implementation, training, fine-tuning, cloud upload, dependency or split change.
+Task 2.7A remains uncommitted for review; Task 2.7B checkpoint verification and
+minimal decoder integration are proposals with separate GPU/training permissions.
+
 ## 2026-12-04 — Task 2.6C finalized; full development extraction verified
 
 Committed and pushed `57fc5ae7c967ebf9c4fb2b2574b2b6146f9d8173`; remote hash and

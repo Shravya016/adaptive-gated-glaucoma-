@@ -1,5 +1,53 @@
 # Project status and Codex handoff
 
+## Task 2.7A finalization approved ? 2026-12-04
+
+The user accepted the synthetic results and authorized finalization, commit and
+push. Focused review preserved the accepted adapter/tests and their source hashes;
+193 accepted test passes and 17 named exclusions remain recorded below. No source
+changed during finalization, so those suites were not rerun. Protected global
+encoder, preprocessing, cache implementation and splits are unchanged. All 485
+existing cache files match the prior byte inventory; 488 private artifacts remain
+Git-ignored. Aggregate evidence contains no patient records or medical data.
+
+This commit finalizes Task 2.7A. Exact remote/clean-tree verification is required
+before the separately approved Task 2.7B: synthetic-only actual-checkpoint spatial
+verification and a minimal segmentation decoder. No medical images, training,
+cloud transfer, higher-resolution encoder or global-pipeline modification. Task
+2.7B must remain uncommitted for review. Earlier stopping points are historical.
+
+## Current status — 2026-12-04, Task 2.7A synthetically verified
+
+Full-extraction evidence finalized at **0147e63c479c5eadb46e85b1ab035b19ba6900cf**,
+pushed to origin/main; exact remote hash and clean tree verified before Task 2.7A.
+Read-only finalization audit reconfirmed 230 eyes/115 patients, all folds and zero
+missing/duplicate/corrupted/unexpected/forbidden entries without image access or
+inference. Original caches and provenance were preserved.
+
+The newly approved `FrozenRETFoundSpatialAdapter` wraps an existing global encoder
+by reference. At 224 RGB input it extracts final-block, pretrained-normalized
+patch tokens [B,196,1024], drops the single CLS token, and maps raster positions to
+[B,1024,14,14]. It rejects unsupported tokens/resolutions and enforces eval,
+frozen parameters, no-grad and float32 behavior. No duplicate pretrained model,
+positional interpolation, decoder or change to existing global/cache code.
+
+Actual synthetic tests: **26 spatial + 93 regression + 17 encoder + 57 cache = 193
+passed**, zero failures/errors/skips; same 17 named regression exclusions. Installed
+timm's token contract was inspected and tested with a lightweight depth-zero
+fixture plus a controlled synthetic block. Hand-calculated ordering/LayerNorm
+values, unchanged global CLS and decoder-facing gradient isolation passed.
+No actual checkpoint, medical image or full allocated ViT-Large was used by the
+new tests. Existing encoder architecture testing uses meta tensors only.
+Initial spatial-only peak working set: 358,637,568 bytes; combined suite peak:
+521,891,840 bytes. Synthetic patch-grid visualization was generated and inspected.
+
+Evidence: `RETFOUND_SPATIAL.md` and `results/metrics/retfound_spatial_synthetic.json`.
+Actual pretrained spatial usefulness, segmentation quality and GPU behavior remain
+unverified. No training, fine-tuning, split changes, dependency installs or uploads.
+**Task 2.7A changes are unstaged/uncommitted and await review.** Proposed next Task
+2.7B is actual-checkpoint spatial verification and minimal decoder integration;
+GPU benchmarking and training require separate authorization. Stop here.
+
 ## Extraction-evidence finalization authorization — 2026-12-04
 
 The user accepted the full-development extraction and independent verification,

@@ -1,5 +1,29 @@
 # Design decisions
 
+## 2026-12-04 — Task 2.7A frozen native-resolution spatial features
+
+The user approved only a 224-by-224 spatial adapter with synthetic verification.
+Reuse an existing `FrozenRETFoundEncoder` by reference rather than duplicating its
+checkpoint loader, weights or construction path. Return its final transformer
+sequence after pretrained per-token LayerNorm, exclude exactly the leading CLS
+token and reshape patches using F[b,c,r,s]=P[b,14*r+s,c]. The installed timm
+forward_features/patch-flattening contract was inspected directly and verified
+with lightweight synthetic fixtures. No pooling, projection or additional norm.
+
+Reject extra/missing prefix tokens, dynamic sizing/padding and non-224 inputs;
+positional interpolation is not approved in this task. Enforce frozen/eval/no-grad
+even under parent training or child toggles. Ordinary detached no-grad tensors
+are used so a future trainable decoder can compute its own gradients. Device
+moves affect the explicitly shared encoder. Existing global code and caches stay
+unchanged. The test-only 1x1 gradient probe is not a decoder implementation or
+optimizer training. Actual pretrained spatial inference remains unverified.
+
+Final-token features are the simplest approved starting interface. Intermediate
+features, multiple scales, decoder design, resolution changes and fine-tuning
+remain evidence-driven proposals, not implemented architecture changes. See
+`RETFOUND_SPATIAL.md` for independent arithmetic, tests and the updated Task 2.7B
+proposal with separate checkpoint/GPU/training approval gates.
+
 ## 2026-12-04 — Task 2.6C bounded scalable extraction
 
 After accepting Task 2.6B and its loader correction, the user approved scalable

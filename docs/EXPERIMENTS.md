@@ -1,5 +1,23 @@
 # Experiments
 
+## 2026-12-04 — retfound_spatial_synthetic_20261204 (Task 2.7A)
+
+Base commit `0147e63c479c5eadb46e85b1ab035b19ba6900cf` plus uncommitted source
+digests in `results/metrics/retfound_spatial_synthetic.json`. CPU float32, four
+threads; synthetic tensors/mock backbones and a lightweight actual-timm patch/norm
+fixture only. No medical image or real-checkpoint access/inference. Final-normalized
+196 spatial tokens and 14x14 map ordering matched independent arithmetic. Global
+mock CLS values 2/6 were unchanged; parent training, direct child toggles and
+gradient attempts did not activate backbone training. No optimizer updates.
+
+Initial 26 tests: 0.436 s, peak process working set 358,637,568 bytes. Repeat:
+26 spatial 1.108 s, 93 regression 3.283 s, 17 encoder 0.188 s, 57 cache 28.233 s;
+193 passed, zero failures/errors/skips, 17 explicit unchanged regression exclusions.
+Combined peak 521,891,840 bytes. Local synthetic visual: patch indices 0–195,
+corners 0/13/182/195; inspected, no medical data. See `RETFOUND_SPATIAL.md` for
+formulae, exact reproduction, resource interpretation and unexecuted checks.
+These results do not establish pretrained spatial/segmentation performance.
+
 ## 2026-12-04 — retfound_full_development_cpu_20261204
 
 Explicitly authorized execution after Task 2.6C commit/push/remote verification

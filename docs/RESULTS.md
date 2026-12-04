@@ -1,5 +1,23 @@
 # Results
 
+## Task 2.7A synthetic spatial adapter — 2026-12-04
+
+26 new spatial, 93 regression, 17 encoder and 57 cache tests passed: 193 total,
+zero failures/errors/skips; 17 named regression exclusions retained. Shared
+encoder storage, CLS exclusion, final-token normalization, exact raster ordering,
+batch behavior, validation, frozen/eval/no-grad behavior and a test-only consumer
+gradient interface passed. Global synthetic CLS remained unchanged. Synthetic
+grid corners were 0/13/182/195 with correct row/column order.
+
+Initial dedicated-test process peak 358,637,568 bytes; combined selected-suite
+peak 521,891,840 bytes. These are lightweight synthetic-test measurements, not
+pretrained spatial inference estimates. No actual checkpoint inference, medical
+image access, decoder implementation or training. Existing full-cache evidence
+is finalized at `0147e63c479c5eadb46e85b1ab035b19ba6900cf`; new Task 2.7A evidence
+remains uncommitted. See `RETFOUND_SPATIAL.md` and
+`results/metrics/retfound_spatial_synthetic.json`. Clinical and segmentation
+performance remain unverified.
+
 ## Full development cache — 2026-12-04
 
 230 unique PAPILA classifier-development embeddings from 115 patients verified;

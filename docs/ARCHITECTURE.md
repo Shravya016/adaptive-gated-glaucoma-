@@ -14,6 +14,12 @@ All performance claims are hypotheses until tested; this file describes the desi
    actual verification and the development-only pooling ablation plan.
 3. **Branch 2 - segmentation**: RETFound-based optic disc and cup segmenter (primary);
    lightweight U-Net (comparative baseline only). Output: disc and cup probability maps.
+   Task 2.7A adds only a frozen native-224 spatial adapter: final pretrained token
+   LayerNorm output, CLS excluded, 196 raster patches mapped to [B,1024,14,14].
+   It shares the existing backbone without extra weights. Synthetic verification
+   is complete; actual-checkpoint spatial inference remains unverified and a
+   segmentation decoder is not implemented. No positional interpolation or
+   higher-resolution input is supported. See `RETFOUND_SPATIAL.md`.
 4. **Biomarkers** from the masks: vertical cup-to-disc ratio, rim thickness in the inferior,
    superior, nasal, temporal quadrants, ISNT-rule features (eye laterality required).
 5. **Segmentation uncertainty**: one score per image from the probability maps.

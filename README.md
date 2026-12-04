@@ -10,6 +10,15 @@ is `docs/PROGRESS.md`. Dataset facts measured from files are `docs/DATASETS.md`.
 
 ## Current state
 
+Task 2.7A, 4 December 2026: a frozen spatial adapter shares the existing RETFound
+encoder and returns final-normalized 196 patch tokens or [B,1024,14,14] maps at
+224 input. Synthetic verification passed 26 spatial, 93 regression, 17 encoder
+and 57 cache tests; no failures/errors/skips, with the same 17 regression exclusions.
+No medical images or actual-checkpoint inference for this adapter, no decoder or
+training. [Contract, scientific review and evidence](docs/RETFOUND_SPATIAL.md).
+Task 2.7A is accepted for finalization. Full-extraction evidence was
+committed/pushed at `0147e63c479c5eadb46e85b1ab035b19ba6900cf`.
+
 Full development extraction, 4 December 2026: Task 2.6C is committed and remotely
 verified at `57fc5ae7c967ebf9c4fb2b2574b2b6146f9d8173`. The authorized CPU run
 completed 230 eligible eyes from 115 patients (225 new, five reused), with all
