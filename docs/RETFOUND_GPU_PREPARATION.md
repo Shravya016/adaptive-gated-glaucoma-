@@ -1,5 +1,21 @@
 # Task 2.7C — reproducible GPU experiment preparation
 
+## Update 2026-12-04 - Task 2.7D candidate environment
+
+The historical preparation below is preserved. The user reports basic CUDA
+FP32/FP16 and imports passed on Kaggle; project-specific tests have not yet passed.
+Select `--environment-profile kaggle-gpu-candidate` for the exact reported tuple:
+Python 3.13.16, torch 2.11.0+cu130, torchvision 0.26.0+cu130, timm 1.0.30,
+NumPy 2.1.3, Pillow 13.0.0, CUDA runtime 13.0. The strict local base-version
+profile remains the default. No install/upgrade or global version bypass.
+[Updated ordered cells](KAGGLE_SYNTHETIC_GPU.md) fetch directly from GitHub
+at the finalized compatibility commit supplied in the
+finalization report; no code patch upload is needed. Two T4s are reported;
+use only device 0. Candidate acceptance is not pretrained-model GPU verification.
+85 local synthetic tests passed; actual GPU memory/runtime/AMP remain pending.
+
+## Historical Task 2.7C preparation
+
 Prepared 2026-12-04. No GPU session, cloud transfer, optimizer update or training
 was executed. Task 2.7B is pinned at
 `531ad06ed8e54423fbf011c06fdbe66810a076b6`; this task's new script remains

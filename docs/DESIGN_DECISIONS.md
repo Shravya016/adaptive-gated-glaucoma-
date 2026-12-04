@@ -1,5 +1,16 @@
 # Design decisions
 
+## 2026-12-04 - Explicit candidate GPU environment, unchanged model design
+
+User approved compatibility with the reported Kaggle tuple without installation.
+Keep the original local CPU base-version profile as default. Require explicit
+candidate selection, exact CUDA wheel versions, Python 3.13.16 and CUDA 13.0;
+reject mismatches instead of loosening checks globally. Version acceptance is
+distinct from successful project-specific GPU execution; retain candidate status
+until benchmark evidence is reviewed. Record source hashes and dirty-tree status
+for a reviewed code overlay atop the exact approved commit. No architecture,
+preprocessing, precision contract or dataset changes are authorized here.
+
 ## 2026-12-04 — Task 2.7C exact full-frame expert-mask registration
 
 User approved geometry integration and six development-eye visual checks, plus

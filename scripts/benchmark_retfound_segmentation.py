@@ -32,6 +32,26 @@ from verify_retfound_segmentation import EXPECTED_SHA256
 
 REQUIRED_VERSIONS={'torch':'2.15.0','torchvision':'0.29.2','timm':'1.0.31',
                    'numpy':'2.4.6','Pillow':'13.0.0'}
+KAGGLE_VERSIONS={'torch':'2.11.0+cu130','torchvision':'0.26.0+cu130','timm':'1.0.30',
+                 'numpy':'2.1.3','Pillow':'13.0.0'}
+ENVIRONMENT_PROFILES=('local-cpu','kaggle-gpu-candidate')
+
+
+def validate_environment_profile(profile, versions, python_version, cuda_runtime):
+    """Version acceptance is not evidence that project CUDA kernels passed."""
+    if profile not in ENVIRONMENT_PROFILES:
+        raise ValueError('Unknown environment profile')
+    required=REQUIRED_VERSIONS if profile=='local-cpu' else KAGGLE_VERSIONS
+    mismatches=[]
+    for package,expected in required.items():
+        actual=versions.get(package)
+        # Preserve the original local profile's base-version comparison.
+        compared=actual.split('+')[0] if profile=='local-cpu' and isinstance(actual,str) else actual
+        if compared!=expected:mismatches.append(package)
+    if profile=='kaggle-gpu-candidate':
+        if python_version!='3.13.16':mismatches.append('python')
+        if cuda_runtime!='13.0':mismatches.append('cuda_runtime')
+    return mismatches
 
 
 def validate_config(model, device, precision, batch_size, iterations, warmup, max_memory_gib):
@@ -46,12 +66,18 @@ def validate_config(model, device, precision, batch_size, iterations, warmup, ma
         raise ValueError('Memory ceiling must be 1 through 12 GiB')
 
 
-def environment_report():
-    versions={p:importlib.metadata.version(p) for p in REQUIRED_VERSIONS}
-    compatible=all(versions[p].split('+')[0]==v for p,v in REQUIRED_VERSIONS.items())
+def environment_report(profile='local-cpu'):
+    versions={}
+    for package in REQUIRED_VERSIONS:
+        try:versions[package]=importlib.metadata.version(package)
+        except importlib.metadata.PackageNotFoundError:versions[package]=None
+    mismatches=validate_environment_profile(profile,versions,sys.version.split()[0],torch.version.cuda)
     available=torch.cuda.is_available()
     result={'versions':versions,'required_base_versions':REQUIRED_VERSIONS,
-            'version_match':compatible,'cuda_available':available,'cuda_runtime':torch.version.cuda,
+            'environment_profile':profile,'profile_status':'candidate' if profile=='kaggle-gpu-candidate' else 'local_cpu_verified',
+            'required_versions':REQUIRED_VERSIONS if profile=='local-cpu' else KAGGLE_VERSIONS,
+            'version_mismatches':mismatches,
+            'version_match':not mismatches,'cuda_available':available,'cuda_runtime':torch.version.cuda,
             'python':sys.version.split()[0],'host_available_ram_bytes':psutil.virtual_memory().available}
     if available:
         props=torch.cuda.get_device_properties(0)
@@ -80,6 +106,7 @@ def backward_probe(model,images,targets,weights,*,amp=False):
     model.eval();model.zero_grad(set_to_none=True)
     with torch.autocast(device_type=images.device.type,enabled=amp,dtype=torch.float16):
         logits=model(images)
+    if not torch.isfinite(logits).all().item(): raise ValueError('Nonfinite synthetic logits')
     with torch.autocast(device_type=images.device.type,enabled=False):
         loss=segmentation_loss(logits.float(),targets.float(),weights.float())
     if not torch.isfinite(loss).item(): raise ValueError('Nonfinite synthetic loss')
@@ -90,6 +117,7 @@ def backward_probe(model,images,targets,weights,*,amp=False):
     if any(p.grad is not None for p in model.parameters() if not p.requires_grad):
         raise ValueError('Frozen parameter received a gradient')
     return {'loss':loss.item(),'logit_dtype':str(logits.dtype),'logit_shape':list(logits.shape),
+            'finite_outputs':True,'finite_loss':True,
             'finite_gradients':True,'nonzero_gradient_tensors':sum(bool(p.grad.abs().max().item()) for p in trainable)}
 
 
@@ -98,6 +126,7 @@ def main():
     parser.add_argument('--run-synthetic',action='store_true')
     parser.add_argument('--model',choices=('retfound','unet'),default='retfound')
     parser.add_argument('--device',choices=('cpu','cuda'),default='cuda')
+    parser.add_argument('--environment-profile',choices=ENVIRONMENT_PROFILES,default='local-cpu')
     parser.add_argument('--precision',choices=('fp32','amp-probe'),default='fp32')
     parser.add_argument('--batch-size',type=int,default=1)
     parser.add_argument('--iterations',type=int,default=10)
@@ -107,6 +136,8 @@ def main():
     parser.add_argument('--expected-commit',required=True)
     parser.add_argument('--output',type=Path,required=True)
     args=parser.parse_args()
+    if args.environment_profile=='kaggle-gpu-candidate' and args.device!='cuda':
+        parser.error('The Kaggle candidate profile requires CUDA execution')
     validate_config(args.model,args.device,args.precision,args.batch_size,args.iterations,args.warmup,args.max_memory_gib)
     commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
     if len(args.expected_commit)!=40 or commit!=args.expected_commit:
@@ -114,13 +145,14 @@ def main():
     # Permit reviewed source overlay, but record it rather than claiming clean Git.
     status=subprocess.check_output(['git','status','--porcelain'],cwd=ROOT,text=True)
     if args.output.exists(): parser.error('Evidence exists; choose a new output path')
-    env=environment_report()
+    env=environment_report(args.environment_profile)
     report={'base_commit':commit,'working_tree_dirty':bool(status),'environment':env,
-        'config':{k:getattr(args,k) for k in ('model','device','precision','batch_size','iterations','warmup','max_memory_gib')},
+        'config':{k:getattr(args,k) for k in ('environment_profile','model','device','precision','batch_size','iterations','warmup','max_memory_gib')},
         'seed':20261204,'optimizer_updates':0,'medical_images_accessed':0,'benchmark_executed':False,
         'source_sha256':{str(p.relative_to(ROOT)).replace('\\','/'):hashlib.sha256(p.read_bytes().replace(b'\r\n',b'\n')).hexdigest()
           for p in [Path(__file__).resolve(),ROOT/'src/models/retfound.py',ROOT/'src/models/retfound_spatial.py',
-                    ROOT/'src/models/retfound_segmentation.py',ROOT/'src/models/unet.py',ROOT/'src/training/losses.py']}}
+                    ROOT/'src/models/retfound_segmentation.py',ROOT/'src/models/unet.py',ROOT/'src/training/losses.py',
+                    ROOT/'src/data/retfound_preprocess.py',ROOT/'src/training/loop.py']}}
     success=env['version_match'] and (args.device!='cuda' or env['cuda_available'])
     try:
         if not success: raise ValueError('Environment does not meet the requested version/CUDA contract')

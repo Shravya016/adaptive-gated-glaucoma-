@@ -1,5 +1,39 @@
 # Progress
 
+## 2026-12-04 - Compatibility finalization
+
+Accepted 85-test milestone reviewed for authorized commit/push. Preserve exact
+candidate versions and default strict local profile. Notebook execution now uses
+the finalized Git revision directly, without patch upload, and requires a Python
+restart after prior imports. Protected source, split and 485 cache hashes remain
+unchanged. Revised seven cells syntax-check; project GPU results remain pending.
+
+## 2026-12-04 - Task 2.7D explicit Kaggle candidate profile
+
+Added the user-approved exact Kaggle dependency/Python/CUDA tuple as an explicit
+candidate profile; preserved the original default local-version gate. Tests
+cover exact matches, each package mismatch, wrong CUDA wheel suffix, Python and
+runtime mismatch, missing packages, unknown profiles and CPU rejection before
+model creation. 85 synthetic tests passed, zero failures/errors/skips; eight new
+tests. Seven notebook cells syntax-checked and code-only patch roundtrip verified.
+Source hashes and user-reported hardware/basic CUDA success are recorded in
+retfound_gpu_profile_tests.json; actual project GPU timings/memory remain null.
+The notebook records finite outputs/loss/gradients, source hashes, environment,
+GPU allocated/reserved peaks and timing without optimizer updates. Official
+checkpoint execution remains disabled. No dependencies or model/data code changed.
+
+## 2026-12-04 - Task 2.7C finalized; Task 2.7D Part 1 notebook cells
+
+Committed/pushed `6a5e233a5190c3c453369f0b422449262f24f530`; verified exact
+remote commit and clean tree before preparing [ordered Kaggle cells](KAGGLE_SYNTHETIC_GPU.md).
+Final review preserved accepted source/evidence, protected implementations,
+frozen split and all 485 cache files. No repeated checkpoint inference.
+The cells inspect versions, gate CUDA compatibility, benchmark synthetic U-Net
+and mock-backbone RETFound interfaces without optimizer updates, and save only
+aggregates. Official-checkpoint execution is disabled pending permission.
+Actual GPU execution, AMP behavior and GPU resource measurements are unverified.
+The subsequent real-training checklist does not authorize uploads or training.
+
 ## 2026-12-04 — Task 2.7B finalized; Task 2.7C geometry and GPU preparation
 
 Task 2.7B committed/pushed at `531ad06ed8e54423fbf011c06fdbe66810a076b6`, exact

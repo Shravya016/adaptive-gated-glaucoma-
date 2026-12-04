@@ -1,5 +1,56 @@
 # Project status and Codex handoff
 
+## Current status - 2026-12-04, compatibility finalization approved
+
+The user accepted the 85 passing synthetic tests and authorized commit/push.
+Final review preserves strict local validation and explicit Kaggle candidate
+status. The notebook now fetches/checks out the exact finalized Git revision
+directly, with no manual patch upload. Restart Python before importing changed
+modules; the finalization report supplies the exact commit. The previous patch
+verification evidence remains historical. Actual project-specific GPU execution
+is still pending; official-checkpoint verification stays disabled. No installs,
+model/preprocessing/split changes, medical access or optimizer updates.
+
+Accepted source/test hashes and protected tracked files were checked; all 485
+cache file hashes and the frozen split hash remain unchanged. Local protected
+artifacts remain ignored. Seven revised notebook cells pass syntax checking;
+unchanged accepted tests were not rerun. Await Kaggle aggregate results next.
+
+## Current status - 2026-12-04, Task 2.7D environment compatibility
+
+User reported Python 3.13.16 / torch 2.11.0+cu130 / torchvision 0.26.0+cu130 /
+timm 1.0.30 / NumPy 2.1.3 / Pillow 13.0.0 / CUDA 13.0 on two T4 GPUs,
+with basic FP32/FP16 arithmetic and imports passing. The original local-version
+gate correctly rejected that distinct environment. Approved bounded correction
+adds explicit `--environment-profile kaggle-gpu-candidate`; the default local
+profile retains its exact original base-version checks. Candidate package/wheel,
+Python and CUDA versions must match exactly, and execution requires CUDA.
+
+85 local synthetic tests passed (15 GPU preparation, 26 spatial, 20 decoder,
+24 geometry), zero failures/errors/skips; eight new profile tests. Seven ordered
+Kaggle cells parse; the code-only overlay applies exactly to the pinned commit.
+Evidence: `results/metrics/retfound_gpu_profile_tests.json`. Other regression,
+cache and encoder selections were not rerun; their implementations are unchanged.
+Actual project GPU tests remain pending; the candidate is not fully verified.
+No installations, medical/checkpoint access, optimizer updates, commits or pushes.
+See KAGGLE_SYNTHETIC_GPU.md for executable cells and reviewed overlay procedure.
+Earlier entries below remain historical; changes await approval.
+
+## Current status - 2026-12-04, Task 2.7D Part 1 prepared
+
+Task 2.7C finalized and pushed at
+`6a5e233a5190c3c453369f0b422449262f24f530`; exact origin/main commit and clean
+working tree verified before Part 1 preparation. Accepted source/evidence and
+244-test results were reviewed without repeating unchanged tests or inference.
+
+[Ordered Kaggle cells](KAGGLE_SYNTHETIC_GPU.md) pin that commit and separate
+weight-free synthetic CUDA checks from disabled official-checkpoint benchmarks.
+CUDA execution remains unperformed. Dependency compatibility must pass before
+execution; no installation, optimizer updates, medical uploads or checkpoint
+transfers occurred. The six-eye training checklist is preparation only and
+requires separate permissions and execution approval. These new preparation
+documents remain uncommitted for review; earlier status entries are historical.
+
 ## Task 2.7C finalization accepted - 2026-12-04
 
 The user accepted numerical verification and authorized finalization. Source and

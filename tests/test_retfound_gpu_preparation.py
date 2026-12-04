@@ -15,6 +15,49 @@ from test_retfound_spatial import synthetic_encoder
 
 
 class GPUPreparationTests(unittest.TestCase):
+    def test_local_profile_preserves_base_versions(self):
+        versions=dict(benchmark.REQUIRED_VERSIONS,torch='2.15.0+cpu')
+        self.assertEqual(benchmark.validate_environment_profile('local-cpu',versions,'any',None),[])
+        self.assertTrue(benchmark.validate_environment_profile('local-cpu',benchmark.KAGGLE_VERSIONS,'3.13.16','13.0'))
+
+    def test_exact_kaggle_candidate_versions(self):
+        self.assertEqual(benchmark.validate_environment_profile('kaggle-gpu-candidate',benchmark.KAGGLE_VERSIONS,'3.13.16','13.0'),[])
+
+    def test_each_kaggle_package_mismatch_rejected(self):
+        for package in benchmark.KAGGLE_VERSIONS:
+            with self.subTest(package=package):
+                versions=dict(benchmark.KAGGLE_VERSIONS);versions[package]='0.0'
+                self.assertEqual(benchmark.validate_environment_profile('kaggle-gpu-candidate',versions,'3.13.16','13.0'),[package])
+
+    def test_kaggle_wheel_suffix_python_and_cuda_exact(self):
+        for torch_version in ('2.11.0','2.11.0+cpu','2.11.0+cu128'):
+            versions=dict(benchmark.KAGGLE_VERSIONS,torch=torch_version)
+            self.assertIn('torch',benchmark.validate_environment_profile('kaggle-gpu-candidate',versions,'3.13.16','13.0'))
+        self.assertEqual(benchmark.validate_environment_profile('kaggle-gpu-candidate',benchmark.KAGGLE_VERSIONS,'3.13.15',None),['python','cuda_runtime'])
+
+    def test_unknown_profile_rejected(self):
+        with self.assertRaises(ValueError):benchmark.validate_environment_profile('automatic',{},'3.13.16','13.0')
+
+    def test_missing_package_rejected(self):
+        with patch.object(benchmark.importlib.metadata,'version',side_effect=benchmark.importlib.metadata.PackageNotFoundError),patch.object(torch.cuda,'is_available',return_value=False):
+            report=benchmark.environment_report()
+        self.assertFalse(report['version_match'])
+        self.assertEqual(set(report['version_mismatches']),set(benchmark.REQUIRED_VERSIONS))
+
+    def test_explicit_candidate_report_not_promoted_to_verified(self):
+        with patch.object(benchmark.importlib.metadata,'version',side_effect=benchmark.KAGGLE_VERSIONS.__getitem__),patch.object(benchmark.sys,'version','3.13.16 synthetic'),patch.object(torch.version,'cuda','13.0'),patch.object(torch.cuda,'is_available',return_value=False):
+            report=benchmark.environment_report('kaggle-gpu-candidate')
+        self.assertTrue(report['version_match'])
+        self.assertFalse(report['cuda_available'])
+        self.assertEqual(report['profile_status'],'candidate')
+
+    def test_candidate_cpu_cli_rejected_before_model_creation(self):
+        argv=['benchmark','--environment-profile','kaggle-gpu-candidate','--device','cpu',
+              '--expected-commit','0'*40,'--output','unused.json']
+        with patch.object(sys,'argv',argv),patch.object(benchmark,'FrozenRETFoundEncoder') as encoder:
+            with self.assertRaises(SystemExit) as error:benchmark.main()
+        self.assertEqual(error.exception.code,2);encoder.assert_not_called()
+
     def test_defaults_and_bounded_configuration(self):
         benchmark.validate_config('retfound','cuda','fp32',1,10,3,12)
         for field,value in ((0,'other'),(1,'mps'),(2,'fp16'),(3,0),(3,3),(3,True),

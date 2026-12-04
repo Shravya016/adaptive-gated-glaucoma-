@@ -18,7 +18,12 @@ small-cup boundary detail remains limited at 224. [Geometry report](docs/RETFOUN
 A [GPU entry point and pinned-commit Kaggle instructions](docs/RETFOUND_GPU_PREPARATION.md)
 are prepared; CUDA is unavailable locally and no GPU or training ran. Task 2.7B
 is pushed/verified at `531ad06ed8e54423fbf011c06fdbe66810a076b6`; Task 2.7C
-remains uncommitted for review. No medical data or weights were uploaded.
+is now pushed/verified at `6a5e233a5190c3c453369f0b422449262f24f530`.
+[Ordered Kaggle cells](docs/KAGGLE_SYNTHETIC_GPU.md) are prepared for Task 2.7D
+Part 1. Basic CUDA arithmetic/import success is user-reported; an explicit exact
+Kaggle candidate profile now has 85 passing local synthetic tests. Project GPU
+verification is still pending. No medical data or weights
+were uploaded; official-checkpoint GPU execution remains disabled.
 
 Task 2.7B, 4 December 2026: actual-checkpoint spatial equivalence passed on one
 generated RGB input, with one shared frozen encoder. A minimal disc/cup decoder
