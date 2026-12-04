@@ -1,5 +1,24 @@
 # Experiments
 
+## 2026-12-04 — retfound_segmentation_synthetic_checkpoint_20261204 / synthetic tests
+
+Base `0fe88f3616332035ef0d8087e18a99974640c2f3` plus recorded Task 2.7B source
+digests; CPU float32, four threads, seed 20261204. One generated RGB ramp/checkerboard
+through unchanged approved preprocessing, one checkpoint hash/model construction.
+Checkpoint identity/complete coverage passed. Normalized reference sequence versus
+adapter tokens and every grid coordinate: max errors zero, atol=1e-6/rtol=1e-5.
+Repeated maps/global CLS unchanged; frozen/eval/detached and storage checks passed.
+Integrated random decoder output finite [1,2,224,224]; 126,978 trainable parameters.
+
+Seven forwards, one integrated; total 14.092683 s, integrated 0.733228 s, peak
+1,652,346,880 bytes, minimum available RAM 1,281,380,352 bytes. No guard trip.
+Independent 20 decoder + 26 spatial + 93 regression + 17 encoder + 57 cache tests
+passed; zero failures/errors/skips, 17 named exclusions; combined test peak
+564,178,944 bytes. Gradient checks were synthetic only with no optimizer updates.
+No medical images/labels, GPU or trained performance. Reports, exact exclusions,
+geometry limitations and reproduction: RETFOUND_SEGMENTATION.md and the two
+`results/metrics/retfound_segmentation_*.json` files. Both remain uncommitted.
+
 ## 2026-12-04 — retfound_spatial_synthetic_20261204 (Task 2.7A)
 
 Base commit `0147e63c479c5eadb46e85b1ab035b19ba6900cf` plus uncommitted source

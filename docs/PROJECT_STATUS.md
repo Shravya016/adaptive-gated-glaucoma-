@@ -1,5 +1,58 @@
 # Project status and Codex handoff
 
+## Task 2.7B finalization approved - 2026-12-04
+
+The user accepted Task 2.7B and authorized commit/push. Focused review preserved
+all accepted implementation/test digests, 213 test passes and 17 named exclusions,
+and the successful synthetic-input actual-checkpoint evidence. No implementation
+changed during finalization; no expensive inference or unchanged tests repeated.
+Protected preprocessing, encoders, U-Net, losses, splits and all 485 cache files
+remain unchanged; 489 private artifacts are Git-ignored. This commit finalizes
+Task 2.7B. Verify the exact remote and clean tree before the separately approved
+Task 2.7C geometry integration and GPU preparation. That task allows exactly six
+validated classifier-development eyes for local visual geometry checks after
+synthetic verification; no training, optimizer updates, uploads or held-out access.
+Task 2.7C must remain uncommitted. Earlier stopping states below are historical.
+
+## Current status — 2026-12-04, Task 2.7B verified, awaiting review
+
+Task 2.7A finalized at **0fe88f3616332035ef0d8087e18a99974640c2f3** and pushed to
+origin/main; exact remote hash, zero divergence and clean tree verified before
+the separately authorized Task 2.7B. Finalization preserved protected source,
+split and all 485 cache files; 488 private artifacts remained ignored.
+
+Task 2.7B adds a minimal decoder and an explicit shared adapter/decoder composition.
+1024->64 projection plus 28/56/112/224 convolutional upsampling yields independent
+disc/cup logits. Trainable parameters: **126,978**; backbone stays frozen/eval.
+Default 224 output; optional 512 resizes logits only. No higher-resolution encoder.
+Inspected existing expert-loss/segmentation contracts before implementation.
+Target registration is still pending: full-frame RETFound and cropped baseline
+geometry are different. No real-data loader was wired to mismatched masks.
+
+Actual CPU checkpoint verification used one generated RGB input, one model, one
+checkpoint hash and seven forwards (one integrated). All 294 tensors/303,301,632
+parameters loaded; zero missing/unexpected keys. Patch/grid reference errors and
+global CLS change were all **0**; repeated output bitwise identical. Finite
+float32, CLS removal/raster order, final normalization, shared storage, frozen/eval
+and detached outputs passed. Total 14.092683 s; integrated 0.733228 s; peak working
+set 1,652,346,880 bytes; minimum available RAM 1,281,380,352 bytes; no guard trip.
+
+**20 decoder + 26 spatial + 93 regression + 17 encoder + 57 cache = 213 passed**,
+zero failures/errors/skips, same 17 named regression exclusions. The 12 bounded
+NumPy correction tests remain intact. Synthetic backward checks made no optimizer
+updates. New controlled channel visualization generated and inspected locally.
+Protected global/preprocessing/cache/split behavior remains unchanged. No medical
+image access, training, GPU, cloud transfer, new dependency or extraction.
+
+Evidence: `RETFOUND_SEGMENTATION.md`,
+`results/metrics/retfound_segmentation_synthetic.json`, and
+`results/metrics/retfound_segmentation_checkpoint.json`. GPU behavior, medical
+segmentation quality and clinical validity remain unverified. Task 2.7B is
+**unstaged/uncommitted for user review**. `TASK_2_7_GPU_PROPOSAL.md` separates a
+bounded synthetic GPU benchmark from later geometry integration and explicitly
+approved development-only training. Stop; await approval. Earlier entries are
+historical, including their former uncommitted/approval states.
+
 ## Task 2.7A finalization approved ? 2026-12-04
 
 The user accepted the synthetic results and authorized finalization, commit and

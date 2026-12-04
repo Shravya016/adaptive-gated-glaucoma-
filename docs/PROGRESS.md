@@ -1,5 +1,29 @@
 # Progress
 
+## 2026-12-04 — Task 2.7A finalized; Task 2.7B verified
+
+Committed/pushed Task 2.7A at `0fe88f3616332035ef0d8087e18a99974640c2f3`, exact
+remote hash and clean tree verified. Existing global encoder, preprocessing,
+split and 485 cache files remained unchanged; privacy/staged-content audit passed.
+
+Task 2.7B implements a 126,978-parameter trainable decoder with a shared frozen
+adapter. Default [B,2,224,224] disc/cup logits; optional 512 logit resize. No
+encoder resizing, new preprocessing or data-loader wiring. Existing crop/full-frame
+target geometry mismatch is explicitly documented for the next integration task.
+
+One actual checkpoint, one generated RGB input: all 294 tensors/303,301,632
+parameters loaded; patch/grid/global maximum errors zero; exact repeated maps,
+frozen/eval/detached features and finite integrated logits verified. Seven backbone
+calls, one integrated forward. Total 14.092683 s; integrated 0.733228 s; peak
+working set 1,652,346,880 bytes; minimum available RAM 1,281,380,352 bytes.
+
+20 decoder/26 spatial/93 regression/17 encoder/57 cache tests passed (213), zero
+failures/errors/skips, 17 unchanged regression exclusions. Synthetic gradient
+checks did not update weights. Local controlled-head visualization inspected.
+No medical images, optimizer training, GPU, uploads, dependency/split changes.
+See RETFOUND_SEGMENTATION.md and two retfound_segmentation metrics JSON files.
+Task 2.7B remains uncommitted for review; next bounded GPU proposal is separate.
+
 ## 2026-12-04 — Extraction evidence finalized; Task 2.7A synthetic verification
 
 Evidence commit `0147e63c479c5eadb46e85b1ab035b19ba6900cf` was pushed and matched

@@ -1,5 +1,24 @@
 # Results
 
+## Task 2.7B actual-checkpoint equivalence and decoder — 2026-12-04
+
+213 selected tests passed (20 decoder, 26 spatial, 93 regression, 17 encoder,
+57 cache); zero failures/errors/skips, 17 explicit regression exclusions.
+The decoder has 126,978 trainable parameters, independent disc/cup logits and
+synthetically verified loss/gradient/serialization contracts. Backbone frozen.
+
+One actual-checkpoint CPU synthetic-image verification loaded 294/294 tensors
+and 303,301,632/303,301,632 parameters. Patch/grid reference errors and global
+CLS change: zero; repeated output bitwise identical. Integrated forward finite
+float32 [1,2,224,224], 0.733228 s. Total check 14.092683 s, peak working set
+1,652,346,880 bytes; no resource guard trip. No model update or medical image.
+
+This establishes implementation equivalence, not anatomical localization,
+segmentation accuracy or clinical validity. Geometry registration, GPU/AMP and
+real-image evaluation are unexecuted. See RETFOUND_SEGMENTATION.md and aggregate
+JSON evidence. Task 2.7A was finalized at
+`0fe88f3616332035ef0d8087e18a99974640c2f3`; Task 2.7B awaits review uncommitted.
+
 ## Task 2.7A synthetic spatial adapter — 2026-12-04
 
 26 new spatial, 93 regression, 17 encoder and 57 cache tests passed: 193 total,

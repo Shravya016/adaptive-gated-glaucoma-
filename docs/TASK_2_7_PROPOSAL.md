@@ -1,5 +1,13 @@
 # Proposal: Task 2.7 — primary RETFound-based disc and cup segmentation
 
+Latest update, 2026-12-04: Task 2.7A finalized at
+`0fe88f3616332035ef0d8087e18a99974640c2f3`; subsequently authorized Task 2.7B
+actual-checkpoint synthetic verification and minimal decoder are verified but
+uncommitted. See `RETFOUND_SEGMENTATION.md`. The next bounded proposal is
+`TASK_2_7_GPU_PROPOSAL.md`; no GPU, medical-image access, training or higher-input-
+resolution adaptation has been performed or newly authorized by that proposal.
+The broader roadmap below remains historical planning.
+
 Update, 2026-12-04: the user subsequently approved Task 2.7A at native 224 only,
 with synthetic verification and no positional interpolation or actual-checkpoint
 inference. That bounded implementation and results are in `RETFOUND_SPATIAL.md`.

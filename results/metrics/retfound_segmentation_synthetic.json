@@ -1,0 +1,130 @@
+{
+  "date": "2026-12-04",
+  "experiment_id": "retfound_segmentation_synthetic_20261204",
+  "base_commit": "0fe88f3616332035ef0d8087e18a99974640c2f3",
+  "seed": 20261204,
+  "threads": 4,
+  "device": "cpu",
+  "precision": "float32",
+  "excluded": [
+    "test_chaksu.RealChaksuSampleTests.test_index_matches_the_published_counts",
+    "test_chaksu.RealChaksuSampleTests.test_sample_images_and_masks_decode",
+    "test_chaksu.RealChaksuSampleTests.test_saved_full_validation_matches_the_index",
+    "test_gating.GateTests.test_backward_updates_parameters_and_checkpoint_reloads",
+    "test_manifest.RealManifestTests.test_no_records_are_dropped_and_labels_stay_separate",
+    "test_mask_utils.RealPapilaMaskTests.test_all_eyes_produce_four_full_resolution_masks",
+    "test_mask_utils.RealPapilaMaskTests.test_wrapper_matches_a_direct_polygon_call_for_one_contour",
+    "test_papila.RealPapilaTests.test_experts_are_not_the_same_array",
+    "test_papila.RealPapilaTests.test_fundus_file_count_matches_without_using_the_loader_index",
+    "test_papila.RealPapilaTests.test_labels_match_an_independent_read_of_both_workbooks",
+    "test_papila.RealPapilaTests.test_one_contour_matches_a_direct_loadtxt",
+    "test_papila.RealPapilaTests.test_published_counts",
+    "test_preprocess.RealDevelopmentImageTests.test_one_papila_and_one_chaksu_development_image",
+    "test_segmentation_dataset.RealSmokeShapeTests.test_two_development_images_keep_separate_targets",
+    "test_unet.UNetTests.test_checkpoint_restores_rng_history_and_early_stopping",
+    "test_unet.UNetTests.test_one_backward_step_changes_a_parameter",
+    "test_unet.UNetTests.test_resume_payload_keeps_the_best_weights"
+  ],
+  "dependencies": {
+    "torch": "2.15.0+cpu",
+    "timm": "1.0.31",
+    "numpy": "2.4.6"
+  },
+  "real_medical_image_access": false,
+  "actual_checkpoint_inference": false,
+  "new_decoder_implementation": true,
+  "optimizer_updates": 0,
+  "installed_timm_contract_source_sha256": {
+    "VisionTransformer.forward_features": "00c84be8897149e5156e6f73968b0b25b0aa590042ce94cc213f2fbbd0f52d73",
+    "VisionTransformer._pos_embed": "7a2e167abcde16268379b263a0b9616f8a2821ae676cd6fa35a3cd7d5171e06a",
+    "PatchEmbed.forward": "a6ecc93628b128247abe3fcb6c85a8c66bec338ca209482d257f8cbefbaf605d"
+  },
+  "decoder": {
+    "run": 20,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.6594774999975925,
+    "rss_bytes_after": 507060224,
+    "process_peak_rss_bytes": 510214144
+  },
+  "spatial": {
+    "run": 26,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.20159479998983443,
+    "rss_bytes_after": 530726912,
+    "process_peak_rss_bytes": 530726912
+  },
+  "regression": {
+    "run": 93,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 2.0355838000104995,
+    "rss_bytes_after": 553283584,
+    "process_peak_rss_bytes": 554160128
+  },
+  "encoder": {
+    "run": 17,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.16939739999361336,
+    "rss_bytes_after": 552833024,
+    "process_peak_rss_bytes": 554160128
+  },
+  "cache": {
+    "run": 57,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 15.102734100000816,
+    "rss_bytes_after": 556802048,
+    "process_peak_rss_bytes": 564178944
+  },
+  "source_sha256": {
+    "src/models/retfound_segmentation.py": "a9d40afd6ad15263da65cbd64126b4eb247efe52d4687fc544dd97d5aa5a02e4",
+    "tests/test_retfound_segmentation.py": "2355ea3adbfc9563ca5317a1a44faa4badd134f4b6cb66453c52617387b94604",
+    "scripts/verify_retfound_segmentation.py": "a3ba3cab9580adce1e25464232a3b041d7d628a258765cd18e519628180b8917",
+    "src/models/retfound_spatial.py": "e4c34130f06b0ee3cb87eeaf05a3a430a07974b382932f90b59420744e4673ee",
+    "tests/test_retfound_spatial.py": "005794ca0074fba4e6778a339dae4eb4987246c6087d6760ad8b2c4de28bd5d3",
+    "src/models/retfound.py": "d5f77ce6d9ac1262cc567f20e1d919e06af04695e9ba1609bce7f346796c6229",
+    "src/data/retfound_preprocess.py": "089ee7fcfcbca081e53f3b12cc62bb59c98e21147b4c020a4b1119ec3d9c6be5",
+    "scripts/cache_retfound_embeddings.py": "df1db815b6ea26c92fc6b3a65172c1e3d54b8414a618e548ee3935eba43cecbd"
+  },
+  "visual_verification": {
+    "synthetic_only": true,
+    "visually_inspected": true,
+    "path": "outputs/retfound_segmentation_review/channel_contract.png",
+    "disc_probability": 0.11920291930437088,
+    "cup_probability": 0.9525741338729858,
+    "cup_outside_disc_fraction": 1.0,
+    "bytes": 41829
+  },
+  "final_audit": {
+    "protected_tracked_code_tests_dependencies_unchanged": true,
+    "source_digests_match_executed_versions": true,
+    "split_unchanged": true,
+    "cache_files_unchanged": 485,
+    "private_artifacts_ignored": 489,
+    "staged_files": 0,
+    "changed_tracked_docs": 9,
+    "new_public_files": 7,
+    "sensitive_public_findings": 0,
+    "diff_check_passed": true,
+    "medical_images_accessed": 0,
+    "optimizer_updates": 0,
+    "task27b_committed": false
+  },
+  "storage_bytes": {
+    "src/models/retfound_segmentation.py": 4691,
+    "tests/test_retfound_segmentation.py": 9829,
+    "scripts/verify_retfound_segmentation.py": 11254,
+    "docs/RETFOUND_SEGMENTATION.md": 13019,
+    "docs/TASK_2_7_GPU_PROPOSAL.md": 12352,
+    "results/metrics/retfound_segmentation_checkpoint.json": 3196,
+    "synthetic_visual": 41829
+  }
+}

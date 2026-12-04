@@ -1,5 +1,30 @@
 # Design decisions
 
+## 2026-12-04 — Task 2.7B shared frozen encoder and minimal decoder
+
+After Task 2.7A finalization, the user approved actual-checkpoint verification
+using synthetic RGB and a minimal decoder, with no medical images or training.
+Inspect existing logits, experts and preprocessing contracts first. Choose
+1024->64 projection, four bilinear/3x3-convolution/GroupNorm/ReLU stages with
+64/32/16/8 channels and a two-logit head. GroupNorm avoids small-batch running
+statistics; fixed widths keep the first decoder modest (126,978 parameters).
+Compose existing shared adapter by reference; preserve its frozen/eval/no-grad
+boundary and leave decoder gradients enabled. No new checkpoint loader or copy.
+
+Explicitly validate output_size as integer 224 or 512 only; 512 is a two-logit
+resize, not a 512-input model or positional interpolation. Output coordinates
+follow the RETFound padded full frame. The existing retinal-field-crop targets
+cannot be used merely because tensor sizes match. Keep their preprocessing and
+U-Net unchanged and defer real-data geometry registration to a separate task.
+The inspected loss remains independent disc/cup BCE plus soft Dice averaged
+across expert targets, with no merged masks or artificial containment repair.
+
+One actual-checkpoint CPU synthetic run verified reference equivalence and global
+CLS preservation. Decoder synthetic backward/state tests perform no optimizer
+updates. This is an own RETFound-based adapter/decoder, not an official
+FunduSegmenter reproduction. Details and exact evidence: RETFOUND_SEGMENTATION.md.
+GPU/AMP, geometry integration and real training remain separate proposals.
+
 ## 2026-12-04 — Task 2.7A frozen native-resolution spatial features
 
 The user approved only a 224-by-224 spatial adapter with synthetic verification.

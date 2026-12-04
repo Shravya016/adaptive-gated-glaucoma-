@@ -10,6 +10,16 @@ is `docs/PROGRESS.md`. Dataset facts measured from files are `docs/DATASETS.md`.
 
 ## Current state
 
+Task 2.7B, 4 December 2026: actual-checkpoint spatial equivalence passed on one
+generated RGB input, with one shared frozen encoder. A minimal disc/cup decoder
+has 126,978 trainable parameters; **213 selected tests passed**, zero failures,
+errors or skips, with 17 explicit regression exclusions. No medical images,
+optimizer updates, GPU or uploads. [Results and commands](docs/RETFOUND_SEGMENTATION.md).
+Task 2.7A was pushed and remotely verified at
+`0fe88f3616332035ef0d8087e18a99974640c2f3`; Task 2.7B is uncommitted for review.
+Real segmentation training requires target-geometry integration and separate
+approval. [GPU and subsequent experiment proposal](docs/TASK_2_7_GPU_PROPOSAL.md).
+
 Task 2.7A, 4 December 2026: a frozen spatial adapter shares the existing RETFound
 encoder and returns final-normalized 196 patch tokens or [B,1024,14,14] maps at
 224 input. Synthetic verification passed 26 spatial, 93 regression, 17 encoder

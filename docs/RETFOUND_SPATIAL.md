@@ -1,5 +1,12 @@
 # Task 2.7A — frozen native-resolution spatial feature adapter
 
+Subsequent status, 2026-12-04: Task 2.7A finalized/pushed at
+`0fe88f3616332035ef0d8087e18a99974640c2f3`, remote/clean tree verified.
+The unchanged adapter then passed actual-checkpoint synthetic verification in
+Task 2.7B; see `RETFOUND_SEGMENTATION.md`. Earlier statements below about
+unverified actual-checkpoint behavior and proposed decoder work describe the
+Task 2.7A evidence boundary, retained as historical context.
+
 Implemented and synthetically verified on 2026-12-04; accepted for finalization.
 Extraction evidence was finalized separately at
 `0147e63c479c5eadb46e85b1ab035b19ba6900cf`, pushed to origin/main and verified
