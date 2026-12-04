@@ -1,7 +1,23 @@
 # Datasets
 
-This file records only what has been checked. PAPILA is the first dataset.
-No train, validation, calibration, or test split has been created.
+Task 2.6A Part 2 check, 2026-12-02: exactly three existing PAPILA
+classifier-development eyes (first three by image ID in the frozen split file)
+were used for frozen-encoder inference. No dataset was downloaded or modified;
+no calibration, threshold-selection or final-test data were read. No raw images
+or embeddings were saved by this check. Aggregate results and the split digest
+are documented in `RETFOUND_ENCODER.md`; this is not a diagnostic evaluation.
+
+Update, 2026-12-02: the existing PAPILAv1.1 root was supplied by the user for
+Task 2.6A Part 1. Its three expected directories were verified, and six
+development-only RGB photographs were read for RETFound preprocessing previews.
+No dataset was downloaded, extracted or changed. Comparisons are local and
+gitignored under `outputs/retfound_preprocessing_check/`; all six were accepted
+by the user on 2026-12-02. See `RETFOUND_PREPROCESSING.md`. Later split records below supersede
+the initial no-split statement retained in this historical exploration record.
+
+This file records only what has been checked. PAPILA was the first dataset.
+At initial exploration no splits existed; Task 1.8 subsequently froze the
+patient partitions described below. Those partitions remain unchanged.
 
 ## PAPILA
 

@@ -1,6 +1,25 @@
 # Results
 
-Observed measurements only. No model has been trained, and no claim is
+Finalization repeat, 2026-12-04: 93 regression tests passed in 5.014 s and
+17 dedicated encoder tests passed in 0.651 s; no failures/errors/skips.
+The regression's 17 exclusions and unchanged-source/checkpoint checks are in
+`RETFOUND_FINALIZATION.md`. These repeat implementation verification only.
+
+## Task 2.6A Part 2 implementation verification — 2026-12-02
+
+Actual-checkpoint loading covered all 294 backbone tensors / 303,301,632
+parameters, with zero trainable parameters. Synthetic and three development-only
+PAPILA eyes produced finite [B,1024] embeddings. Repeated single-image outputs
+matched exactly; batch-versus-single max absolute difference 5.722046e-6 passed
+rtol=1e-5/atol=1e-6. Dedicated tests: 17 passed; regression: 93 passed, 17 excluded.
+These are implementation checks, not glaucoma discrimination or clinical results.
+See `RETFOUND_ENCODER.md` and `results/metrics/retfound_encoder_smoke.json` for
+actual measurements, source hashes, official-checksum limitation and commands.
+
+## Earlier observations
+
+Observed measurements only. No clinical-performance training run exists; earlier
+optimizer smoke steps and synthetic benchmarks are recorded separately. No claim is
 made that a method is better than another. Dice values below are
 disagreement between the two PAPILA annotators after rasterization. They
 are not segmentation accuracy and not a model result. Six sample mask
@@ -345,7 +364,8 @@ rim-thickness error, or anatomical failures on trained predictions. They
 do not show that adaptive gating works. A later check, restricted to
 development patients, would compare those quantities. Calibration,
 threshold selection, and the final test stay out of that comparison. The
-gate itself is not implemented.
+gate itself was not implemented at Task 2.4; Task 2.5 subsequently added an
+untrained standalone gate, without evidence of clinical benefit.
 
 To repeat the synthetic check:
 

@@ -1,0 +1,262 @@
+{
+  "seed": 20261202,
+  "threads": 4,
+  "device": "cpu",
+  "batch_size_initial": 1,
+  "torch": "2.15.0+cpu",
+  "torchvision": "0.29.2+cpu",
+  "timm": "1.0.31",
+  "python": "3.11.5",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "cpu": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+  "logical_cpus": 8,
+  "checkpoint_sha256": "e1e4f66a1b792eeb6e2efaf158f33be35c8255f36b3d17ed67cd5129da246485",
+  "checkpoint_bytes": 3952489221,
+  "split_sha256": "8e7e82e08975a12b5a96dc2616ba350aedac699a0626105f03fbb1dd580d53f0",
+  "selection": "first three image_id-sorted PAPILA classifier_development rows",
+  "preprocessing": "approved full frame square black pad; bicubic224; ImageNet normalization",
+  "memory_before": {
+    "rss_bytes": 374755328,
+    "peak_rss_bytes": 374755328,
+    "available_ram_bytes": 606322688,
+    "total_ram_bytes": 16952647680
+  },
+  "tolerance": {
+    "rtol": 1e-05,
+    "atol": 1e-06
+  },
+  "load_seconds": 5.649476499995217,
+  "coverage": {
+    "required_tensors": 294,
+    "loaded_tensors": 294,
+    "required_parameters": 303301632,
+    "loaded_parameters": 303301632,
+    "unused_keys": [
+      "decoder_blocks.0.attn.proj.bias",
+      "decoder_blocks.0.attn.proj.weight",
+      "decoder_blocks.0.attn.qkv.bias",
+      "decoder_blocks.0.attn.qkv.weight",
+      "decoder_blocks.0.mlp.fc1.bias",
+      "decoder_blocks.0.mlp.fc1.weight",
+      "decoder_blocks.0.mlp.fc2.bias",
+      "decoder_blocks.0.mlp.fc2.weight",
+      "decoder_blocks.0.norm1.bias",
+      "decoder_blocks.0.norm1.weight",
+      "decoder_blocks.0.norm2.bias",
+      "decoder_blocks.0.norm2.weight",
+      "decoder_blocks.1.attn.proj.bias",
+      "decoder_blocks.1.attn.proj.weight",
+      "decoder_blocks.1.attn.qkv.bias",
+      "decoder_blocks.1.attn.qkv.weight",
+      "decoder_blocks.1.mlp.fc1.bias",
+      "decoder_blocks.1.mlp.fc1.weight",
+      "decoder_blocks.1.mlp.fc2.bias",
+      "decoder_blocks.1.mlp.fc2.weight",
+      "decoder_blocks.1.norm1.bias",
+      "decoder_blocks.1.norm1.weight",
+      "decoder_blocks.1.norm2.bias",
+      "decoder_blocks.1.norm2.weight",
+      "decoder_blocks.2.attn.proj.bias",
+      "decoder_blocks.2.attn.proj.weight",
+      "decoder_blocks.2.attn.qkv.bias",
+      "decoder_blocks.2.attn.qkv.weight",
+      "decoder_blocks.2.mlp.fc1.bias",
+      "decoder_blocks.2.mlp.fc1.weight",
+      "decoder_blocks.2.mlp.fc2.bias",
+      "decoder_blocks.2.mlp.fc2.weight",
+      "decoder_blocks.2.norm1.bias",
+      "decoder_blocks.2.norm1.weight",
+      "decoder_blocks.2.norm2.bias",
+      "decoder_blocks.2.norm2.weight",
+      "decoder_blocks.3.attn.proj.bias",
+      "decoder_blocks.3.attn.proj.weight",
+      "decoder_blocks.3.attn.qkv.bias",
+      "decoder_blocks.3.attn.qkv.weight",
+      "decoder_blocks.3.mlp.fc1.bias",
+      "decoder_blocks.3.mlp.fc1.weight",
+      "decoder_blocks.3.mlp.fc2.bias",
+      "decoder_blocks.3.mlp.fc2.weight",
+      "decoder_blocks.3.norm1.bias",
+      "decoder_blocks.3.norm1.weight",
+      "decoder_blocks.3.norm2.bias",
+      "decoder_blocks.3.norm2.weight",
+      "decoder_blocks.4.attn.proj.bias",
+      "decoder_blocks.4.attn.proj.weight",
+      "decoder_blocks.4.attn.qkv.bias",
+      "decoder_blocks.4.attn.qkv.weight",
+      "decoder_blocks.4.mlp.fc1.bias",
+      "decoder_blocks.4.mlp.fc1.weight",
+      "decoder_blocks.4.mlp.fc2.bias",
+      "decoder_blocks.4.mlp.fc2.weight",
+      "decoder_blocks.4.norm1.bias",
+      "decoder_blocks.4.norm1.weight",
+      "decoder_blocks.4.norm2.bias",
+      "decoder_blocks.4.norm2.weight",
+      "decoder_blocks.5.attn.proj.bias",
+      "decoder_blocks.5.attn.proj.weight",
+      "decoder_blocks.5.attn.qkv.bias",
+      "decoder_blocks.5.attn.qkv.weight",
+      "decoder_blocks.5.mlp.fc1.bias",
+      "decoder_blocks.5.mlp.fc1.weight",
+      "decoder_blocks.5.mlp.fc2.bias",
+      "decoder_blocks.5.mlp.fc2.weight",
+      "decoder_blocks.5.norm1.bias",
+      "decoder_blocks.5.norm1.weight",
+      "decoder_blocks.5.norm2.bias",
+      "decoder_blocks.5.norm2.weight",
+      "decoder_blocks.6.attn.proj.bias",
+      "decoder_blocks.6.attn.proj.weight",
+      "decoder_blocks.6.attn.qkv.bias",
+      "decoder_blocks.6.attn.qkv.weight",
+      "decoder_blocks.6.mlp.fc1.bias",
+      "decoder_blocks.6.mlp.fc1.weight",
+      "decoder_blocks.6.mlp.fc2.bias",
+      "decoder_blocks.6.mlp.fc2.weight",
+      "decoder_blocks.6.norm1.bias",
+      "decoder_blocks.6.norm1.weight",
+      "decoder_blocks.6.norm2.bias",
+      "decoder_blocks.6.norm2.weight",
+      "decoder_blocks.7.attn.proj.bias",
+      "decoder_blocks.7.attn.proj.weight",
+      "decoder_blocks.7.attn.qkv.bias",
+      "decoder_blocks.7.attn.qkv.weight",
+      "decoder_blocks.7.mlp.fc1.bias",
+      "decoder_blocks.7.mlp.fc1.weight",
+      "decoder_blocks.7.mlp.fc2.bias",
+      "decoder_blocks.7.mlp.fc2.weight",
+      "decoder_blocks.7.norm1.bias",
+      "decoder_blocks.7.norm1.weight",
+      "decoder_blocks.7.norm2.bias",
+      "decoder_blocks.7.norm2.weight",
+      "decoder_embed.bias",
+      "decoder_embed.weight",
+      "decoder_norm.bias",
+      "decoder_norm.weight",
+      "decoder_pos_embed",
+      "decoder_pred.bias",
+      "decoder_pred.weight",
+      "mask_token"
+    ],
+    "missing_keys": [],
+    "unexpected_keys": []
+  },
+  "total_parameters": 303301632,
+  "trainable_parameters": 0,
+  "memory_after_load": {
+    "rss_bytes": 1463300096,
+    "peak_rss_bytes": 1463300096,
+    "available_ram_bytes": 34988032,
+    "total_ram_bytes": 16952647680
+  },
+  "synthetic": {
+    "zero": {
+      "shape": [
+        1,
+        1024
+      ],
+      "finite": true,
+      "norms": [
+        20.55922508239746
+      ],
+      "mean": 0.032076504081487656,
+      "std_population": 0.6416745185852051,
+      "min": -5.87080717086792,
+      "max": 7.367320537567139
+    },
+    "one": {
+      "shape": [
+        1,
+        1024
+      ],
+      "finite": true,
+      "norms": [
+        23.105052947998047
+      ],
+      "mean": 0.03552771359682083,
+      "std_population": 0.7211582660675049,
+      "min": -6.344499111175537,
+      "max": 10.646821975708008
+    },
+    "repeat_max_abs": 0.0
+  },
+  "development": {
+    "summary": {
+      "shape": [
+        3,
+        1024
+      ],
+      "finite": true,
+      "mean": 0.018537888303399086,
+      "std_population": 1.0376039743423462,
+      "min": -12.519525527954102,
+      "max": 12.694840431213379
+    },
+    "repeat_max_abs": 0.0,
+    "batch_vs_single_max_abs": 5.7220458984375e-06,
+    "pairwise_max_abs_range": [
+      1.145014762878418,
+      2.6874380111694336
+    ]
+  },
+  "timings": [
+    {
+      "label": "synthetic_zero",
+      "batch": 1,
+      "seconds": 2.4362833999912255
+    },
+    {
+      "label": "synthetic_zero_repeat_after_parent_train",
+      "batch": 1,
+      "seconds": 2.021320100000594
+    },
+    {
+      "label": "synthetic_one",
+      "batch": 1,
+      "seconds": 1.3479875999910291
+    }
+  ],
+  "memory_after_inference": {
+    "rss_bytes": 1550499840,
+    "peak_rss_bytes": 1591885824,
+    "available_ram_bytes": 529129472,
+    "total_ram_bytes": 16952647680
+  },
+  "status": "passed",
+  "experiment_id": "retfound_cpu_smoke_20261202",
+  "date": "2026-12-02",
+  "base_commit": "a60810fcaa6af2ca73674dd1649aa952cf102dfb",
+  "working_tree": "uncommitted Task 2.6A implementation",
+  "checkpoint_provenance": "user browser download from official YukunZhou/RETFound_mae_natureCFP",
+  "official_size_match": true,
+  "official_checksum_verified": false,
+  "official_checksum_limitation": "official API masks LFS and Xet hashes",
+  "zip_crc_check": "passed, 1192 entries, no bad entry",
+  "dedicated_tests": {
+    "passed": 17,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "excluded": 0,
+    "seconds": 0.415
+  },
+  "regression_tests": {
+    "passed": 93,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "excluded": 17,
+    "seconds": 4.975
+  },
+  "source_sha256": {
+    "src/models/retfound.py": "d5f77ce6d9ac1262cc567f20e1d919e06af04695e9ba1609bce7f346796c6229",
+    "src/data/retfound_preprocess.py": "6e696c4b15f475a266740806fe455602f2592461ea4657dd7911fbd5da1f7ee4",
+    "scripts/verify_retfound_encoder.py": "b2bbb1f4a7bfc338ed77195b6acddf7e37c6eb5cc4c8a1475d3b8870e08dd6b6",
+    "tests/test_retfound.py": "e1423c364d2bf919955a5c11ccf135e714cf9c68a969ea7f36f44cfda45d3d87"
+  },
+  "development_single_forward_seconds_range": [
+    1.2482894000131637,
+    2.144638199999463
+  ],
+  "development_batch2_forward_seconds": 3.088059700006852,
+  "publication_note": "Per-sample development norms, pairwise records and timings retained only in ignored local evidence; public measurements aggregate the sample."
+}

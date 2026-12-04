@@ -1,7 +1,9 @@
 # Progress
 
-Only completed checks are listed. Phase 1 is dataset acquisition and
-exploration. No training run exists.
+Only completed checks are listed. Implementation reaches Task 2.6A, completed
+2026-12-02 and reverified for finalization on 2026-12-04. Phase 1 acquisition is
+historical and closed. Earlier optimizer smoke steps and the synthetic GPU
+benchmark are preserved below; no trained clinical-performance result exists.
 
 ## 2026-11-29 — Environment
 
@@ -306,8 +308,95 @@ seconds. On one synthetic row, raising \(U\) from 0.1 to 0.8 lowered
 every raw gate. No clinical classifier was trained, and no gain in
 screening performance has been measured.
 
-## Not started
+## Not started as of Task 2.5 (historical)
 
-RETFound, gating, and calibration. No additional dataset will be added.
+Frozen RETFound encoder, fusion classifier, and calibration. The standalone
+gate is implemented but untrained. No additional dataset will be added.
 Full five-fold training has not started. Consensus masks are not being
 created.
+
+## 2026-12-02 — Task 2.6A Part 1, RETFound preprocessing
+
+User-approved full-frame RGB padding and bicubic resize to 224, followed by
+ImageNet normalization and float32 CHW tensor conversion, finalized the existing
+untracked draft. Explicit NumPy RGB/BGR and uint8 validation prevent ambiguous
+channel order and double normalization. No segmentation preprocessing changed.
+
+Dedicated tests: `Ran 16 tests in 0.517s`, `OK`. Existing audit-safe regressions:
+`Ran 77 tests in 3.767s`, `OK`. Both had zero failures, errors or skips; regressions
+excluded 13 real-data and four training/checkpoint tests. All 32 existing tracked
+source/test files retained their hashes. Six development-only PAPILA comparisons
+were generated and inspected by the assistant, with no additional clipping
+apparent. The user accepted all six previews on 2026-12-02. Outputs are ignored
+under `outputs/retfound_preprocessing_check/`. Full reproduction commands,
+scientific limitations and official preprocessing comparison are in
+`RETFOUND_PREPROCESSING.md`. Part 1 is complete, including user visual acceptance.
+Part 2 was subsequently approved; its prerequisite inspection is recorded in
+`RETFOUND_ENCODER.md`. No weights, encoder, training or new dependencies were
+used for Part 1.
+
+## 2026-12-02 — Task 2.6A Part 2 prerequisite authorization and checks
+
+User authorized the official Nature CFP download and compatible timm/torchvision
+installation, preserving CPU PyTorch. Checkpoint target directory created;
+Git exclusion verified, including addition of `*.bin`. Free space was 29.89 GiB.
+No matching existing checkpoint was found in the checked locations. No existing
+Hugging Face token/login was found, triggering the user's explicit stop condition.
+No weights were downloaded or dependencies installed, and no encoder was added.
+
+CPU-index torchvision and joint torchvision/timm dry runs succeeded, proposing
+torchvision 0.29.2+cpu and timm 1.0.31 with no replacement of torch 2.15.0+cpu,
+no CUDA packages and no dependency conflicts. Existing-environment `pip check`
+was clean. Runtime imports of the proposed packages remain unverified.
+Details and the authentication-dependent next action are in `RETFOUND_ENCODER.md`.
+
+Audit-safe regression including preprocessing: 93 passed, 0 failures/errors/skips,
+17 excluded (13 real-data and four training/checkpoint tests), 4.885 s. All 32
+baseline source/test hashes matched. PyTorch before and after checks remained
+2.15.0+cpu. No dedicated encoder tests or actual-checkpoint inference ran.
+
+## 2026-12-02 — Task 2.6A Part 2 completed with actual checkpoint inference
+
+The user manually obtained the official Nature CFP archive. Its 3,952,489,221
+bytes match official metadata; ZIP CRC and safe deserialization passed. Local
+SHA-256 is recorded in `RETFOUND_ENCODER.md`; the official hash is masked, so
+independent checksum confirmation is unavailable. No checkpoint was downloaded
+again. The file is ignored and no model weights are tracked/staged.
+
+Installed approved torchvision 0.29.2+cpu from the CPU index and timm 1.0.31;
+dry runs, imports and pip check passed. PyTorch remained 2.15.0+cpu.
+`src/models/retfound.py` loads 294/294 tensors and 303,301,632/303,301,632
+parameters, explicitly discards 104 MAE decoder tensors and returns pretrained
+normalized CLS features. Zero missing/unexpected keys or trainable parameters.
+
+Actual output: `Ran 17 tests in 0.415s`, `OK`; regression `Ran 93 tests in
+4.975s`, `OK`. Both had zero failures/errors/skips. Regression excluded 17
+real-data or training/checkpoint tests; dedicated excluded zero. All 32 original
+file hashes and approved preprocessing stayed unchanged.
+
+One full model passed synthetic inputs, three PAPILA classifier-development
+eyes, repeated inference and batch-size-2 equivalence. Outputs were finite
+[B,1024]; repeated single-image differences were exactly zero. Single-image
+forward times were 1.25–2.44 seconds; peak process working set about 1.48 GiB.
+System available RAM was low, so these are smoke timings, not a throughput study.
+See `scripts/verify_retfound_encoder.py` and `RETFOUND_ENCODER.md` for commands,
+full statistics, visual plot, limitations and future ablations. No training,
+fine-tuning, full-dataset extraction, fusion, commit or push. Awaiting milestone
+review; later embedding-cache work requires separate approval.
+
+## 2026-12-04 — Task 2.6A finalization verification
+
+User authorized finalization, commit and push. Repeated restricted regression:
+`Ran 93 tests in 5.014s`, `OK`; dedicated encoder: `Ran 17 tests in 0.651s`,
+`OK`. Zero failures/errors/skips. Regression excludes 13 real-data and four
+optimizer/checkpoint tests; all names and reproduction are in
+`RETFOUND_FINALIZATION.md`. Existing interpreter required sandbox escalation,
+not environment repair. `pip check` passed. All 32 original source/test files
+and all four recorded smoke-source hashes are unchanged.
+
+Checkpoint size 3,952,489,221 bytes and local SHA-256 match the earlier record;
+all 1,192 archive entries pass CRC. Official checksum comparison remains
+unavailable. No new actual-model inference or medical-image scan was run.
+Stale documentation was reconciled; historical evidence is retained, with
+per-sample smoke details preserved locally and only aggregates published.
+Task 2.6B remains a proposal. No training, fine-tuning, full extraction or fusion.

@@ -16,3 +16,6 @@ scikit-image==0.26.0
 # Local Parquet reader for the Chákṣu mirror. Dry run showed no other
 # package changes. pip check passed with pyarrow 26.0.1.
 pyarrow==26.0.1
+# Frozen RETFound. Install local CPU torch/torchvision via requirements-cpu.txt
+# first; Kaggle must retain its separately compatible CUDA environment.
+timm==1.0.31

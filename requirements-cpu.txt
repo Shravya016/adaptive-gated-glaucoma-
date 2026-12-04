@@ -7,6 +7,8 @@
 # moved from 65.5.0 to 78.1.0. pip check was clean. CUDA was not installed.
 --index-url https://download.pytorch.org/whl/cpu
 torch==2.15.0
+# Frozen RETFound local CPU dependency; install from this CPU index first.
+torchvision==0.29.2+cpu
 filelock==4.2.4
 fsspec==2026.9.0
 mpmath==1.3.0

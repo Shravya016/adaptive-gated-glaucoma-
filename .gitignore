@@ -237,6 +237,7 @@ checkpoints/
 pretrained_weights/
 *.pth
 *.pt
+*.bin
 *.ckpt
 *.safetensors
 *.onnx

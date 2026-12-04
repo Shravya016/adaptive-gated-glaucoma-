@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-04",
+  "excluded": [
+    "test_chaksu.RealChaksuSampleTests.test_index_matches_the_published_counts",
+    "test_chaksu.RealChaksuSampleTests.test_sample_images_and_masks_decode",
+    "test_chaksu.RealChaksuSampleTests.test_saved_full_validation_matches_the_index",
+    "test_gating.GateTests.test_backward_updates_parameters_and_checkpoint_reloads",
+    "test_manifest.RealManifestTests.test_no_records_are_dropped_and_labels_stay_separate",
+    "test_mask_utils.RealPapilaMaskTests.test_all_eyes_produce_four_full_resolution_masks",
+    "test_mask_utils.RealPapilaMaskTests.test_wrapper_matches_a_direct_polygon_call_for_one_contour",
+    "test_papila.RealPapilaTests.test_experts_are_not_the_same_array",
+    "test_papila.RealPapilaTests.test_fundus_file_count_matches_without_using_the_loader_index",
+    "test_papila.RealPapilaTests.test_labels_match_an_independent_read_of_both_workbooks",
+    "test_papila.RealPapilaTests.test_one_contour_matches_a_direct_loadtxt",
+    "test_papila.RealPapilaTests.test_published_counts",
+    "test_preprocess.RealDevelopmentImageTests.test_one_papila_and_one_chaksu_development_image",
+    "test_segmentation_dataset.RealSmokeShapeTests.test_two_development_images_keep_separate_targets",
+    "test_unet.UNetTests.test_checkpoint_restores_rng_history_and_early_stopping",
+    "test_unet.UNetTests.test_one_backward_step_changes_a_parameter",
+    "test_unet.UNetTests.test_resume_payload_keeps_the_best_weights"
+  ],
+  "protected_original_files": 32,
+  "changed_original_files": [],
+  "source_sha256": {
+    "src/models/retfound.py": "d5f77ce6d9ac1262cc567f20e1d919e06af04695e9ba1609bce7f346796c6229",
+    "src/data/retfound_preprocess.py": "6e696c4b15f475a266740806fe455602f2592461ea4657dd7911fbd5da1f7ee4",
+    "scripts/verify_retfound_encoder.py": "b2bbb1f4a7bfc338ed77195b6acddf7e37c6eb5cc4c8a1475d3b8870e08dd6b6",
+    "tests/test_retfound.py": "e1423c364d2bf919955a5c11ccf135e714cf9c68a969ea7f36f44cfda45d3d87"
+  },
+  "regression": {
+    "run": 93,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 5.014
+  },
+  "dedicated_encoder": {
+    "run": 17,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.651
+  },
+  "checkpoint_bytes": 3952489221,
+  "checkpoint_sha256": "e1e4f66a1b792eeb6e2efaf158f33be35c8255f36b3d17ed67cd5129da246485",
+  "checkpoint_zip_entries": 1192,
+  "checkpoint_crc": "passed",
+  "official_checksum_verified": false,
+  "pip_check": "No broken requirements found.",
+  "timing_note": "unittest terminal timing; outer wrapper measured regression 5.015 seconds",
+  "git_index_source_sha256": {
+    "src/models/retfound.py": "d5f77ce6d9ac1262cc567f20e1d919e06af04695e9ba1609bce7f346796c6229",
+    "src/data/retfound_preprocess.py": "089ee7fcfcbca081e53f3b12cc62bb59c98e21147b4c020a4b1119ec3d9c6be5",
+    "scripts/verify_retfound_encoder.py": "b2bbb1f4a7bfc338ed77195b6acddf7e37c6eb5cc4c8a1475d3b8870e08dd6b6",
+    "tests/test_retfound.py": "e1423c364d2bf919955a5c11ccf135e714cf9c68a969ea7f36f44cfda45d3d87"
+  },
+  "source_hash_note": "source_sha256 records original working-tree bytes; git_index_source_sha256 records Git LF-normalized bytes. Staged code equals verified working code after CRLF-to-LF normalization only."
+}

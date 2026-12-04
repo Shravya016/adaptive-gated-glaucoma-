@@ -1,5 +1,21 @@
 # Experiments
 
+Finalization on 2026-12-04 repeated only the approved regression and dedicated
+unit-test selections, plus checkpoint hash/CRC checks. No new inference or
+training experiment was run. `RETFOUND_FINALIZATION.md` records these checks.
+The complete original smoke report stays locally ignored; the public report
+retains aggregates and provenance without ordered per-eye measurements.
+
+## 2026-12-02 — retfound_cpu_smoke_20261202 (implementation check)
+
+The official Nature CFP frozen encoder passed synthetic and three development-only
+PAPILA image checks. This is a functional verification run, not a classification
+experiment. Base commit a60810fcaa6af2ca73674dd1649aa952cf102dfb, with uncommitted
+Task 2.6A code; tested source hashes, seed, split/checkpoint digests, dependency
+versions, CPU/memory measurements and numerical results are recorded in
+`results/metrics/retfound_encoder_smoke.json`. Reproduction and limitations:
+`RETFOUND_ENCODER.md`. No training or model-performance experiment was run.
+
 No segmentation model has been trained for a result. The notes below are
 the procedure for a later run, not a completed experiment.
 

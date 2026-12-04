@@ -1,0 +1,449 @@
+# Project status and Codex handoff
+
+## Finalization verification — 2026-12-04
+
+The user approved finalizing, committing and pushing the completed Task 2.6A.
+The 2026-12-02 completion below remains the authoritative implementation record.
+Repeated selections: **93 regression tests passed; 17 encoder tests passed**,
+zero failures/errors/skips. Regression excluded exactly 13 real-data and four
+optimizer/checkpoint tests; dedicated excluded none. The checkpoint remains
+ignored, its size and SHA-256 match the earlier record, and all 1,192 ZIP entries
+pass CRC. All protected implementation hashes match. No dependency changed.
+See `RETFOUND_FINALIZATION.md` for commands, every exclusion, publication review
+and limitations. Commit/push authorization applies only to Task 2.6A; the session
+handoff records the actual Git outcome. Task 2.6B remains unimplemented and needs
+explicit approval. Earlier migration boundaries do not revoke this authorization.
+
+## Current status — 2026-12-02, Task 2.6A Part 2 complete
+
+The user manually downloaded the official Nature CFP checkpoint and approved
+resuming integration. **Frozen RETFound encoder implementation and actual-checkpoint
+inference are complete.** No CLI login was required for the existing local file.
+Size 3,952,489,221 bytes matches official metadata; archive CRC and safe loading
+passed. Local SHA-256 is recorded in `RETFOUND_ENCODER.md`; the official checksum
+is masked, so independent checksum comparison remains unavailable.
+
+`src/models/retfound.py` implements ViT-L/16, 224 input, pretrained-normalized CLS,
+and finite float32 [B,1024] output. All 294 required tensors / 303,301,632
+parameters loaded (100%); 104 explicitly allowed decoder tensors unused; zero
+missing/unexpected keys, zero trainable parameters. Parent training mode cannot
+enable stochastic encoder behavior. No classifier or fusion was introduced.
+
+Torch remains **2.15.0+cpu**. Approved torchvision **0.29.2+cpu** and timm
+**1.0.31** installed after compatible dry runs; imports and pip check passed.
+Dedicated tests: **17 passed** in 0.415 s; existing regressions including Part 1:
+**93 passed** in 4.975 s. Both had zero failures/errors/skips. Regression excluded
+17 (13 real-data and four training/checkpoint tests); dedicated excluded zero.
+All 32 original source/test hashes and approved preprocessing are unchanged.
+
+One actual model passed synthetic and three classifier-development PAPILA eye
+checks: finite/distinct embeddings, exact repeated single-image output, and batch
+agreement at rtol=1e-5/atol=1e-6. Measured single-image forward times 1.25–2.44 s;
+batch 2 took 3.09 s. Peak process working set through inference about 1.48 GiB;
+system free RAM was low. No clinical performance or GPU result is established.
+Reproduction: `scripts/verify_retfound_encoder.py`; details and numeric evidence:
+`RETFOUND_ENCODER.md` and `results/metrics/retfound_encoder_smoke.json`.
+
+**Stopping point on 2026-12-02:** completed, verified, documented, uncommitted Part 2.
+No training, fine-tuning, full-dataset caching, fusion, commit or push occurred.
+Review and resolve commit status next. **Recommended next implementation task,
+requiring new approval:** a versioned development-only embedding-cache interface
+with checkpoint/preprocessing/split identity and leakage guards. Do not start it
+or proceed to adaptive fusion automatically. Earlier statuses below are historical.
+
+## Earlier prerequisite status — authentication blocker (resolved)
+
+The user has now approved the official Nature CFP checkpoint download and
+compatible torchvision/timm installation while preserving PyTorch. The checks
+found **no existing Hugging Face token/login**, so the explicit authentication
+stop condition applies. No checkpoint was downloaded or dependency installed;
+no encoder implementation began. Free space: 29.89 GiB; no matching checkpoint
+in the searched repository, official model cache, or supplied local project
+directory. The requested target directory exists and is verified Git-ignored;
+`*.bin` was added to existing weight exclusions.
+
+Successful dry runs propose torchvision 0.29.2+cpu from the official CPU index
+and timm 1.0.31, without replacing torch 2.15.0+cpu or adding CUDA packages.
+No dependency conflicts were reported. `pip check` is clean. Runtime compatibility
+and checkpoint evidence remain pending. See `RETFOUND_ENCODER.md` for dependency
+details and limits. **Exact next action:** establish local Hugging Face
+authentication with official repository access, then resume the already-approved
+download/verification and dependency installation before implementing the encoder.
+
+Current unchanged-environment regression: **93 passed**, 0 failed/errors/skipped,
+17 excluded (13 real-data and four training/checkpoint tests), 4.885 s. All 32
+baseline source/test hashes match; approved preprocessing is unchanged. PyTorch
+before and after checks: **2.15.0+cpu**. No encoder tests or checkpoint inference
+ran. Part 2 remains incomplete.
+
+## Earlier Part 2 inspection (before prerequisite authorization)
+
+**RETFound preprocessing (Part 1) is complete, including user acceptance of all
+six previews. Part 2 is approved but incomplete.** The supplied checkpoint
+directory was not found, including outside the sandbox; installed PyTorch is
+2.15.0+cpu, with no timm or torchvision. Correct checkpoint location and approval
+for a compatible dependency plan have been requested. No encoder implementation
+or checkpoint loading has begun. See `RETFOUND_ENCODER.md`. The migration
+draft/approval statements below are historical.
+
+The pre-existing draft was finalized in `src/data/retfound_preprocess.py`.
+Full RGB frame -> symmetric black square padding (odd extra right/bottom) ->
+Pillow bicubic 224 x 224 -> float32 /255 -> ImageNet normalization -> contiguous
+CPU tensor [3,224,224]. NumPy requires explicit RGB/BGR and uint8 HWC; paths/PIL
+must be RGB. No cropping, segmentation-helper dependency or augmentation remains.
+Optional metadata preserves inverse geometry and unchanged laterality.
+
+New tests: `tests/test_retfound_preprocess.py`. New reproducible preview script:
+`scripts/verify_retfound_preprocessing.py`. Full method, official-source comparison,
+limitations, API migration, hand checks and planned sensitivity experiment:
+`docs/RETFOUND_PREPROCESSING.md`. README, PROGRESS, DESIGN_DECISIONS and DATASETS
+were updated with actual Part 1 progress. Original draft backed up under ignored
+`outputs/retfound_preprocessing_check/original_draft.py.txt` before editing.
+
+Actual results: dedicated tests **16 passed**, 0 failures/errors/skips/exclusions,
+0.517 s. Existing regression tests **77 passed**, 0 failures/errors/skips, 3.767 s;
+**17 excluded** (13 real-data tests and four training/checkpoint tests), exactly
+the previous audit-safe selection. New tests were counted separately. Hash
+comparison of all 32 pre-existing tracked source/test files found **0 changes**,
+covering the protected U-Net preprocessing, loaders, rasterization, biomarkers,
+uncertainty and gating. Existing model checkpoints were not used or overwritten.
+
+The user supplied the local PAPILAv1.1 root; PAPILA_ROOT was set for the preview
+process and all three required directories verified. Six development-only
+comparisons exist at `outputs/retfound_preprocessing_check/preview_01.png` through
+`preview_06.png`, with `visual_report.json`. All are excluded by `.gitignore:274`
+(`outputs/`); `git ls-files outputs` returned no tracked files. Assistant inspection
+of all six found no additional retinal/disc cropping apparent; original frame
+boundaries remain, with expected reduced fine detail. The user accepted all six
+previews on 2026-12-02; the local report now records that acceptance.
+
+No dependency install, encoder, weight loading, download, training, architecture
+change, commit or push. Last committed milestone remains `a60810f` (Task 2.5).
+**Next action within approved Part 2:** resolve the existing checkpoint location,
+inspect it safely and finalize the dependency and pooling plan before implementing
+the wrapper. Full Part 2 completion requires verified complete backbone coverage
+and successful official-checkpoint inference. Commits and pushes remain unauthorized.
+
+## Historical migration audit (before Part 1 approval)
+
+Audited: 2026-12-02 (Asia/Calcutta). Scope: repository context recovery,
+read-only verification, and migration documentation. No implementation was
+changed, dependency installed, dataset or weight downloaded, training started,
+commit made, or push performed.
+
+## Exact stopping point
+
+The last committed milestone is **Task 2.5: adaptive gate**, commit
+`a60810fcaa6af2ca73674dd1649aa952cf102dfb` (2026-11-30). It is an untrained,
+standalone gate, not a completed fusion classifier.
+
+**Task 2.6A: Frozen RETFound Encoder Integration is incomplete.** The only
+RETFound implementation artifact found is the pre-existing, untracked
+`src/data/retfound_preprocess.py`. There is no encoder implementation, checkpoint
+loader, RETFound test, feature extraction script, or embedding cache in the
+audited repository. No Task 2.6A completion or approval record was found in the
+existing documentation or reachable Git history. The task name comes from the
+user's migration request; its original Cursor conversation is not in the repo.
+The draft is evidence of partial work, not evidence of approved or verified work.
+
+At audit start, `git status --short` showed only:
+
+```text
+?? src/data/retfound_preprocess.py
+```
+
+Branch: `main`. Local `HEAD...origin/main` comparison returned `0 0`.
+This compares the cached remote-tracking ref; GitHub was not fetched or queried,
+so current remote state and historical push success are not independently verified.
+There were no staged or unstaged changes to tracked files.
+
+The draft was preserved byte-for-byte. Its SHA-256 is:
+
+```text
+0330711DC63A1EA318029ECDF8591951572AB66FC73741D049A48B60B0E29AE1
+```
+
+## Architecture and implementation map
+
+The approved design remains `docs/ARCHITECTURE.md`. This is an M.Tech research
+screening prototype, not a clinically validated diagnostic system.
+
+```text
+Original RGB photograph
+  -> model-specific preprocessing with recorded inverse geometry
+  -> frozen RETFound encoder ------------------------> image embedding
+  -> disc/cup segmenter -> probability maps -> masks -> anatomical biomarkers
+                                  |                         |
+                                  +-> uncertainty ----------+-> adaptive gate
+  -> projected/normalized hybrid features -> classifier logit
+  -> temperature scaling -> confidence/uncertainty screening policy
+  -> report, overlays, biomarkers, and decision through a CLI
+```
+
+The primary segmenter is planned to be RETFound-based. The implemented U-Net
+is a comparative baseline only. The frozen image encoder is a separate branch
+from that segmenter. A failed uncertainty check permits one same-eye retake on
+attempt 1; the policy allows at most two attempts and otherwise refers an
+inconclusive case, including low confidence or no replacement photograph.
+
+| Component | Existing implementation and contract | State |
+|---|---|---|
+| Dataset adapters | `src/data/papila.py`: per-eye diagnosis and separate expert contours. `chaksu.py`: scalar Parquet index and on-demand byte decoding; screening votes kept separate from clinical labels. | Implemented |
+| Rasterization | `src/data/mask_utils.py`: original-resolution `skimage.draw.polygon(y, x)`, separate experts, reported containment/self-intersection issues. | Implemented |
+| Manifest and splits | `src/data/manifest.py`, `splits.py`; CLI writers `scripts/build_manifest.py`, `make_splits.py`. Local image-level CSVs; committed aggregate JSON. | Implemented; local CSVs present |
+| Segmentation input | `src/data/preprocess.py`: image-derived field crop, aspect-preserving resize/padding, default 512 square, nearest-neighbour masks, reversible coordinate mapping, explicit clinical/augmented laterality. | Implemented |
+| Segmentation batches | `src/data/segmentation_dataset.py`: image `[B,3,H,W]`, targets `[B,E,2,H,W]`, weights `[B,E]`; rejects locked partitions before reading images. | Implemented |
+| Baseline segmentation | `src/models/unet.py`: padded, batch-normalized U-Net, widths 32/64/128/256, two logit channels, 1,948,322 parameters. | Implementation exists; no trained performance result |
+| Training foundation | `src/training/losses.py`, `metrics.py`, `loop.py`: BCE-with-logits plus soft Dice, global weighted Dice/IoU, early stopping and checkpoint/RNG handling. `scripts/train_unet.py` is a two-image CPU smoke entry point, not a full experimental driver. | Historical smoke/benchmark only |
+| Biomarkers | `src/biomarkers/{schema,geometry,validation,extraction}.py`: ten ordered features, NaN/reason/availability for undefined values, anatomical flags. | Implemented; synthetic and historical expert-mask sample checks |
+| Uncertainty | `src/uncertainty/{estimation,aggregation}.py`: normalized binary entropy, foreground/boundary summaries, provisional mean of disc/cup boundary entropy; optional stochastic decomposition/MC dropout. | Implemented; real-error validity unproven |
+| Gate | `src/models/gating.py`: ungated, deterministic `1-U`, context, and monotonic uncertainty-aware variants. | Implemented, untrained, not integrated |
+| Frozen encoder input | `src/data/retfound_preprocess.py`: default 224 square, ImageNet constants, shared field geometry and optional horizontal flip. | Untracked draft; no dedicated tests |
+| Encoder, primary segmenter, fusion/classifier, calibration, policy, reporting CLI | No corresponding implementation found. | Pending |
+
+The ten biomarker features are vCDR, superior/inferior/nasal/temporal normalized
+rim thickness, ISNT compliance, IST compliance, ISNT violation count,
+inferior/superior ratio, and inferior/temporal ratio, in `FEATURE_NAMES` order.
+vCDR uses inclusive vertical extents. Rim normalization is the mean sampled
+radial diameter, not the bounding-box diameter. Unknown laterality blocks the
+nasal/temporal and dependent features.
+
+The gate computes `sigmoid(a(context) - softplus(w) * U)` with 332 parameters.
+Context excludes uncertainty; effective contributions also apply feature and
+uncertainty availability masks. Missing combined uncertainty closes the gate.
+These are mathematical behavior checks, not evidence of clinical benefit.
+
+Scripts also provide contour/mask/preprocessing previews, aggregate mask exports,
+full Chaksu validation, and development-only biomarker verification. Tests use
+`unittest` and prepend `src` to the import path. There is no tracked notebook,
+configuration directory, packaging manifest, or end-to-end screening entry point.
+
+## Completed milestones and evidence
+
+The historical results below are recorded in `PROGRESS.md`, `RESULTS.md`,
+`EXPERIMENTS.md`, and the committed aggregate JSON files. They were read during
+this audit; real images, historical visual acceptance, and GPU timings were not
+re-measured. Today's checks are listed separately below.
+
+| Task / milestone | Evidence and limits |
+|---|---|
+| Environment, 1.2 inspection, 1.3 PAPILA loader, 1.4 masks | Commits `34368dc`, `dd26381`; 488 eyes / 244 patients; 333 healthy, 87 glaucoma, 68 suspect; 1,952 masks. Historical full checks and six accepted mask previews. |
+| 1.6 Chaksu loader | `d607fde`; 1,345 images; 1,157 normal / 188 glaucoma-suspect screening votes; full decode recorded at 734 seconds; six accepted previews. |
+| 1.7 unified manifest | `c3e2664`; 1,833 indexed rows, 1,826 candidate unique contents before quality/leakage filtering; 420 PAPILA eyes satisfy the binary clinical rule. Eligibility is not training inclusion. |
+| 1.8 patient partitions | `f4e9ff4`; seed 20261129; 50 final-test, 115 development, 26 calibration, 26 threshold-selection, 27 segmentation-only PAPILA patients; five development folds. |
+| 1.9 preprocessing | `b30879c`; historical 12 tests and six accepted development previews covering 33 masks. Lossy resize can remove a small cup; geometry inversion does not restore intensities. |
+| 2.1 U-Net foundation | `d52260a`; historical 12 tests; one CPU optimizer step, loss 1.692266, 1.851 s loading and 8.009 s compute. No full real epoch. |
+| Synthetic Kaggle benchmark | `724beee`; source at `d52260a`, PyTorch 2.11.0+cu130, one Tesla T4, AMP batch 4, 0.163 s/step and 2.11 GiB peak allocated memory. Synthetic throughput only. No explicit Task 2.2 heading was found; do not infer an unrecorded completion. |
+| 2.3 biomarkers | `e90e2db`; historical eight synthetic tests and six development eyes from five patients, both experts. Visual acceptance covered alignment/laterality, not every rim value. |
+| 2.4 uncertainty | `40d1c3f`; historical nine synthetic tests, including entropy/variance/MI hand checks and MC-dropout state restoration. Current U-Net has no dropout. |
+| 2.5 gate | `a60810f`; historical six synthetic tests, including parameter updates and serialization. No classifier or clinical experiment. |
+
+PAPILA inter-expert mean Dice in the saved JSON is 0.9351024368 for disc and
+0.8230568844 for cup. These measure annotator disagreement, not model accuracy.
+Four self-intersecting contours and two cup-outside-disc expert masks were
+reported without repairing annotations.
+
+All 14 rows in seven Chaksu duplicate groups remain indexed and are excluded
+from training; 1,331 auxiliary segmentation images remain. Chaksu patient
+independence is not assumed and laterality is unknown. Screening votes must
+never become PAPILA clinical labels. Both eyes of a PAPILA patient stay together.
+Calibration, threshold-selection and final-test patients stay out of training
+and model selection. Development classifier features require segmentation
+predictions from models not trained on the held-out fold's patients.
+
+## Verification performed during migration
+
+Read all five Cursor rule files, README, all six pre-existing documentation
+files, 22 source Python files (including the draft), 11 test files, ten scripts,
+requirements/ignore configuration, aggregate JSON records, and reachable Git
+history (15 commits; detailed recent milestone file changes). No private
+dissertation document or credential was needed.
+
+Actual successful terminal output from the existing virtual environment:
+
+```text
+Python: 3.11.5
+AST parse: 43 files OK
+numpy: 2.4.6
+pandas: 3.1.1
+torch: 2.15.0+cpu
+opencv-python: 5.1.0.95
+scikit-image: 0.26.0
+pyarrow: 26.0.1
+timm: not installed
+torchvision: not installed
+Audit selection: 77 selected; 17 excluded (real-data or training/checkpoint tests)
+Ran 77 tests in 2.709s
+OK
+```
+
+The suite contains 94 test methods. The 17 exclusions are 13 real-data tests
+and four tests that update model parameters or write checkpoints. They were
+excluded deliberately, not reported as passing or skipped by the runner.
+The 77 selected tests include synthetic loader fixtures, mask geometry,
+preprocessing, local-manifest split invariants, biomarkers, uncertainty, gate
+forward behavior, and U-Net shape/loss/metric checks. Synthetic fixtures use
+temporary directories; no original medical images were decoded by this selection.
+All 43 Python files passed syntax parsing, but this does not validate the draft's
+preprocessing mathematics or compatibility with authentic RETFound weights.
+
+Initial sandboxed `.venv` execution failed with `No Python at ...Python311...`;
+a subsequent path probe returned access denied. After approved execution outside
+the sandbox, the original environment worked and the checks above passed.
+**Do not recreate the environment based on that sandbox error.** A standard-library
+audit attempt through `py -3.14` also failed because that registered executable
+could not be found; it ran no checks. No environment was repaired or changed.
+
+Read-only PowerShell CSV checks also printed:
+
+```text
+Manifest rows: 1833
+Split rows: 1833
+PAPILA patients: 244
+Patients crossing partition/fold: 0
+```
+
+The usual checkpoint/pretrained-weight/cache/embedding/feature directories do
+not exist in this checkout. Local `gate_unit/gate.pt`, `unet_unit/tiny.pt`, and
+`unet_unit/resume.pt` exist under ignored `results/local/`; their associated
+tests identify them as synthetic test artifacts. They were not loaded or
+overwritten. Weights elsewhere on the machine were not searched for, so their
+absence cannot be asserted.
+
+To reproduce the same restricted test selection from the repository root:
+
+```powershell
+@'
+import unittest
+suite = unittest.defaultTestLoader.discover('tests')
+def flatten(s):
+    for t in s:
+        if isinstance(t, unittest.TestSuite): yield from flatten(t)
+        else: yield t
+excluded = {
+    'test_one_backward_step_changes_a_parameter',
+    'test_checkpoint_restores_rng_history_and_early_stopping',
+    'test_resume_payload_keeps_the_best_weights',
+    'test_backward_updates_parameters_and_checkpoint_reloads',
+}
+chosen = [t for t in flatten(suite)
+          if 'Real' not in type(t).__name__ and t._testMethodName not in excluded]
+result = unittest.TextTestRunner(verbosity=2).run(unittest.TestSuite(chosen))
+raise SystemExit(not result.wasSuccessful())
+'@ | .\.venv\Scripts\python.exe -B -
+```
+
+The unrestricted README discovery command includes optimizer/checkpoint tests;
+it was not used for this migration. Permission to run audit checks does not
+authorize training or implementation.
+
+## Task 2.6A assessment and exact next task
+
+The draft defines `RetFoundPreprocessConfig`, `RetFoundPreprocessResult`,
+`preprocess_retfound`, and `to_nchw_tensor`. It reuses private helpers from the
+segmentation preprocessor and returns an HWC float32 array plus mapping; the
+conversion helper returns a CHW NumPy array, not a batched PyTorch tensor.
+Although its name/docstring refer to NCHW and 224, the helper only checks HWC
+channel shape and the configuration permits other sizes.
+
+The draft explicitly says it differs from the official resize/center-crop
+pipeline, using a retinal-field crop and aspect-preserving padding instead.
+That statement is from the draft, not a source verification performed here.
+No approved decision for this deviation was found. Inverse mapping alone does
+not settle compatibility with the encoder's pretraining distribution.
+
+Missing integration evidence:
+
+- Verified official fundus checkpoint identity, access terms, local path and hash.
+- Chosen architecture/code revision, compatible dependency versions, and exact
+  embedding extraction/pooling contract; embedding dimension must be read from
+  the actual model rather than assumed.
+- Loader report for missing/unexpected keys, tensor shapes, and parameter
+  coverage, including explicit justification for excluded decoder/head keys.
+- Frozen parameters, persistent evaluation behavior and no-gradient forward
+  execution; no silent fallback to random weights.
+- Independent preprocessing checks, loading failure tests, deterministic
+  inference, reference embedding comparisons, and development-only visual review.
+
+**Next implementation task: finalize and independently verify the existing
+RETFound preprocessing module as the first bounded subtask of Task 2.6A.**
+Before editing it, present the official-source comparison and the decision on
+reference preprocessing versus the draft's documented deviation for approval.
+This is a proposed resumption boundary, not a recovered Cursor approval.
+
+Proposed scope after approval: modify `src/data/retfound_preprocess.py`, add
+`tests/test_retfound_preprocess.py`, and update the relevant research docs.
+Input: RGB image and approved preprocessing settings. Output: the agreed
+model input shape/dtype/normalization and exact geometric mapping. Verification:
+hand-computed `(pixel/255 - mean)/std` values, crop/pad/inverse coordinates,
+shape/range/invalid-input checks, and a permitted development-image visual check.
+Likely limitations: interpolation is lossy, padding/field cropping can change
+embedding behavior, and mapping correctness does not establish checkpoint
+compatibility. No encoder, dependency install, download, or training is included
+in that first subtask unless separately authorized.
+
+Then propose the separately approved frozen-encoder wrapper/loading subtask
+(candidate files `src/models/retfound_encoder.py` and
+`tests/test_retfound_encoder.py`; these files do not yet exist). Task 2.6A is
+complete only after authentic weights, coverage, freezing, output contract and
+independent inference checks are verified. Different embeddings for different
+images alone do not prove that pretrained weights loaded correctly.
+
+## Pending work and unresolved discrepancies
+
+- RETFound frozen encoder integration and versioned embedding caching; primary
+  RETFound-based segmentation; a small complete data-flow milestone; real fold-0
+  timing/training followed by approved out-of-fold experiments.
+- Validate segmentation uncertainty against actual disc/cup errors, biomarker
+  errors, expert disagreement and degradation, rather than only synthetic maps.
+- Fusion projections, feature scaling, classifier and full ablations; temperature
+  scaling, development-selected thresholds, referral/retake policy and CLI report.
+- Clean/degraded evaluation, confidence intervals, multiple seeds where feasible,
+  external evaluation and manuscript evidence. Dataset acquisition is closed in
+  later docs, so the external-evaluation requirement needs a future explicit
+  scope decision; it does not authorize more downloads.
+- The core phase rule and `PROGRESS.md` opening still say Phase 1. The latter's
+  final “Not started” paragraph includes gating despite its Task 2.5 entry.
+  README and RESULTS uncertainty sections also say the gate is not implemented.
+  `DATASETS.md` initially says no splits exist, despite its later split section;
+  the early environment design entry says no deep-learning framework exists.
+  These statements are stale historical text, not the current implementation state.
+- The fusion rule requires projection/normalization before gating. Current
+  `gating.py` directly weights the ten raw features, as described in the later
+  design decision. No projection or normalization layer exists. Resolve this
+  integration conflict explicitly before constructing fusion; do not silently
+  label the standalone gate as a compliant end-to-end architecture.
+- `FixedUncertaintyGate` implements deterministic `1-U`; it is not the separate
+  constant-weight ablation required by the fusion rule. That ablation is pending.
+- Static review shows incomplete validation in the gate: uncertainty ranges,
+  binary uncertainty-availability masks and cross-input batch compatibility are
+  not comprehensively checked. The preprocessor's RGB check validates integer
+  dtype/shape but not the declared 0–255 range. These are review findings, not
+  fixes or newly executed invalid-input reproductions.
+- Exact/decoded duplicate checks are recorded; comprehensive near-duplicate
+  screening across sources is not demonstrated. Historical dataset licences,
+  download provenance and medical-data processing permissions were not reverified
+  externally during this repository audit. Existing docs leave private Kaggle
+  medical-image upload permission unresolved.
+
+## Migration deliverables and approval boundary
+
+`AGENTS.md` preserves every rule body from all five Cursor files, removes only
+Cursor frontmatter, records their scopes, and explicitly annotates stale phase
+markers. The original `.cursor` files, implementation, tests, requirements,
+historical documentation and existing local artifacts remain unchanged.
+Only `AGENTS.md` and this file were added by the migration.
+
+Final verification found all five original rule bodies intact in `AGENTS.md`,
+the draft's SHA-256 unchanged, and empty tracked/staged Git diffs. Final status:
+
+```text
+?? AGENTS.md
+?? docs/PROJECT_STATUS.md
+?? src/data/retfound_preprocess.py
+```
+
+Future sessions should read this handoff first, preserve the untracked draft,
+and follow the one-task approval protocol. The next action is user review of
+this audit and the proposed Task 2.6A resumption boundary. No implementation,
+commit or push is authorized by completion of this migration.

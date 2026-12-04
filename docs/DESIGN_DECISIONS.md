@@ -1,5 +1,50 @@
 # Design decisions
 
+## 2026-12-02 — Task 2.6A Part 2, frozen checkpoint-compatible CLS extraction
+
+The approved task required inspecting actual weights before selecting pooling.
+The user-downloaded official Nature CFP MAE archive has pretrained `norm` but
+no `fc_norm` or classifier head. We select the official non-global-pooling path:
+normalize the complete token sequence with pretrained LayerNorm, then select CLS.
+This adds no untrained frozen normalization parameters. It is a reproducible
+baseline, not a claim that CLS is optimal. Mean normalized patch tokens and
+post-pooling normalization are different candidate development-only ablations;
+fresh random fc_norm is not accepted as pretrained extraction.
+
+The independent frozen branch uses 294/294 required tensors and all 303,301,632
+parameters. Only 104 specifically named MAE decoder tensors are unused. Strict
+backbone loading follows exact key/shape/dtype/finiteness checks. Safe loading
+allows only `argparse.Namespace` beyond default globals because the official
+archive includes training arguments; unsafe pickle loading is never enabled.
+Meta construction and memory-mapped loading reduce memory duplication.
+
+User-approved dependencies installed without changing torch 2.15.0+cpu:
+torchvision 0.29.2+cpu and timm 1.0.31. Real-checkpoint CPU inference, 17
+dedicated tests and 93 regressions passed. Official size matches, but official
+checksum metadata is masked. Methods, source links, counts, limitations and
+actual results are in `RETFOUND_ENCODER.md`. No existing module or preprocessing
+changed and no clinical performance inference follows from these checks.
+
+## 2026-12-02 — Approved full-frame input for frozen RETFound preprocessing
+
+Task 2.6A Part 1 approval specifies black square padding of the complete RGB
+photograph before Pillow bicubic resize to 224, then /255 and ImageNet mean/std.
+Odd padding places the extra pixel on the right/bottom. The separate U-Net
+preprocessor remains unchanged. No field detector, crop or augmentation is used
+for this frozen input. Float NumPy inputs are rejected; uint8 arrays require
+explicit RGB/BGR. Paths/PIL must decode as RGB, without silent grayscale or alpha
+conversion. The default output is a contiguous float32 CHW PyTorch tensor;
+optional geometry metadata retains an exact pixel-center inverse.
+
+This replaces the draft's image-derived field crop, area/bilinear interpolation,
+optional flip and NumPy output. The approved aim is to retain source coverage;
+it is not a claim of better classification. Official RETFound evaluation uses
+resize plus center crop; this deliberate deviation may reduce effective retinal
+resolution and introduce black-border distribution shift. A paired development-only
+sensitivity experiment is planned, not run. See `RETFOUND_PREPROCESSING.md` for
+source references, formulation, verification and limitations. No encoder or
+checkpoint choice is approved by this preprocessing decision.
+
 Decisions recorded here were approved for the work already done. Later
 pipeline choices in `docs/ARCHITECTURE.md` are still open.
 
@@ -8,7 +53,8 @@ pipeline choices in `docs/ARCHITECTURE.md` are still open.
 Python 3.11.5 is the project interpreter. Python 3.12 and 3.14 are
 installed on the machine but are not used. The reason is compatibility
 with current medical-imaging and deep-learning packages. No deep-learning
-framework is installed yet.
+framework was installed at that initial environment step; later Task 2.1 and
+Task 2.6A entries record the subsequent approved installations.
 
 ## 2026-11-29 — PAPILA labels stay per eye, and suspect stays suspect
 

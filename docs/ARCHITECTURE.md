@@ -7,7 +7,11 @@ All performance claims are hypotheses until tested; this file describes the desi
 ## Pipeline
 1. **Preprocessing**: keep the original image; resize and normalise for the models; store
    the exact inverse mapping so contours can be drawn on the original photo.
-2. **Branch 1 - frozen RETFound encoder**: deep image embedding.
+2. **Branch 1 - frozen RETFound encoder**: deep image embedding. Task 2.6A Part 2
+   implements the official Nature CFP MAE ViT-L/16 backbone with its pretrained
+   token normalization followed by CLS selection, yielding 1024 features. All
+   backbone parameters are loaded and frozen; see `RETFOUND_ENCODER.md` for
+   actual verification and the development-only pooling ablation plan.
 3. **Branch 2 - segmentation**: RETFound-based optic disc and cup segmenter (primary);
    lightweight U-Net (comparative baseline only). Output: disc and cup probability maps.
 4. **Biomarkers** from the masks: vertical cup-to-disc ratio, rim thickness in the inferior,

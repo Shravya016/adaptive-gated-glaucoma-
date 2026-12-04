@@ -10,6 +10,26 @@ is `docs/PROGRESS.md`. Dataset facts measured from files are `docs/DATASETS.md`.
 
 ## Current state
 
+Finalization, 4 December 2026: the approved regression selection passed 93 tests
+and the dedicated encoder selection passed 17, with no failures/errors/skips.
+All 17 regression exclusions, commands, artifact checks and remaining limitations
+are recorded in `docs/RETFOUND_FINALIZATION.md`. Task 2.6B remains a proposal
+requiring separate approval; no embedding cache has been implemented.
+
+Update, 2 December 2026: Task 2.6A Part 1 preprocessing is implemented and
+automatically verified (16 dedicated tests; 77 audit-safe regression tests).
+It keeps the full RGB frame, pads to square, resizes bicubically to 224, and
+returns an ImageNet-normalized float32 tensor. Six local development previews
+were inspected by the assistant and accepted by the user on 2 December 2026.
+Task 2.6A Part 2 is also complete: the frozen ViT-L/16 loads all 303,301,632
+backbone parameters and returns pretrained-normalized CLS embeddings [B,1024].
+Actual official-checkpoint CPU inference passed on synthetic inputs and three
+development PAPILA eyes; 17 encoder tests and 93 existing/preprocessing checks
+passed. No training or clinical performance evaluation occurred. Official file
+size matches; the independently unavailable official checksum remains a provenance
+limitation. See `docs/RETFOUND_ENCODER.md`, `docs/RETFOUND_PREPROCESSING.md`
+and `docs/PROJECT_STATUS.md` for evidence, reproduction and test exclusions.
+
 Dataset acquisition is closed for PAPILA and Chákṣu. No further dataset
 is planned. Patient splits exist. No segmentation model has been trained
 to a result. The U-Net numbers below are from tests and one untrained
@@ -85,7 +105,8 @@ Verified so far, on 29 November 2026:
   score. Monte Carlo dropout is available for a future model and is
   reported as unsupported on the current U-Net, which has no dropout.
   Nine synthetic tests passed in 0.066 seconds. They do not show that
-  the score tracks real segmentation error, and the gate is not built.
+  the score tracks real segmentation error. At Task 2.4 the gate was not built;
+  Task 2.5 subsequently implemented the untrained standalone gate below.
 - Adaptive gate for the 10 biomarker features, 332 parameters. The
   uncertainty-aware form is sigmoid of a context term minus a positive
   weight times combined uncertainty. Missing uncertainty closes the gate.
@@ -100,6 +121,10 @@ PAPILA images, clinical sheets, and contour files are not part of this
 repository. Pass the extracted dataset directory at runtime.
 
 ## Checks
+
+For the restricted Task 2.6A verification without real-image scans or optimizer
+steps, use the exact selection in `docs/RETFOUND_FINALIZATION.md`. The general
+discovery command below also includes training/checkpoint fixture tests.
 
 From the repository root, with the virtual environment:
 
