@@ -1,0 +1,149 @@
+{
+  "date": "2026-12-04",
+  "experiment_id": "retfound_geometry_synthetic_20261204",
+  "base_commit": "531ad06ed8e54423fbf011c06fdbe66810a076b6",
+  "seed": 20261204,
+  "threads": 4,
+  "device": "cpu",
+  "precision": "float32",
+  "excluded": [
+    "test_chaksu.RealChaksuSampleTests.test_index_matches_the_published_counts",
+    "test_chaksu.RealChaksuSampleTests.test_sample_images_and_masks_decode",
+    "test_chaksu.RealChaksuSampleTests.test_saved_full_validation_matches_the_index",
+    "test_gating.GateTests.test_backward_updates_parameters_and_checkpoint_reloads",
+    "test_manifest.RealManifestTests.test_no_records_are_dropped_and_labels_stay_separate",
+    "test_mask_utils.RealPapilaMaskTests.test_all_eyes_produce_four_full_resolution_masks",
+    "test_mask_utils.RealPapilaMaskTests.test_wrapper_matches_a_direct_polygon_call_for_one_contour",
+    "test_papila.RealPapilaTests.test_experts_are_not_the_same_array",
+    "test_papila.RealPapilaTests.test_fundus_file_count_matches_without_using_the_loader_index",
+    "test_papila.RealPapilaTests.test_labels_match_an_independent_read_of_both_workbooks",
+    "test_papila.RealPapilaTests.test_one_contour_matches_a_direct_loadtxt",
+    "test_papila.RealPapilaTests.test_published_counts",
+    "test_preprocess.RealDevelopmentImageTests.test_one_papila_and_one_chaksu_development_image",
+    "test_segmentation_dataset.RealSmokeShapeTests.test_two_development_images_keep_separate_targets",
+    "test_unet.UNetTests.test_checkpoint_restores_rng_history_and_early_stopping",
+    "test_unet.UNetTests.test_one_backward_step_changes_a_parameter",
+    "test_unet.UNetTests.test_resume_payload_keeps_the_best_weights"
+  ],
+  "dependencies": {
+    "torch": "2.15.0+cpu",
+    "timm": "1.0.31",
+    "numpy": "2.4.6"
+  },
+  "real_medical_image_access": false,
+  "actual_checkpoint_inference": false,
+  "new_decoder_implementation": false,
+  "optimizer_updates": 0,
+  "installed_timm_contract_source_sha256": {
+    "VisionTransformer.forward_features": "00c84be8897149e5156e6f73968b0b25b0aa590042ce94cc213f2fbbd0f52d73",
+    "VisionTransformer._pos_embed": "7a2e167abcde16268379b263a0b9616f8a2821ae676cd6fa35a3cd7d5171e06a",
+    "PatchEmbed.forward": "a6ecc93628b128247abe3fcb6c85a8c66bec338ca209482d257f8cbefbaf605d"
+  },
+  "geometry": {
+    "run": 24,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.5476813999994192,
+    "rss_bytes_after": 442368000,
+    "process_peak_rss_bytes": 444510208
+  },
+  "gpu_preparation": {
+    "run": 7,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.16203789999417495,
+    "rss_bytes_after": 483979264,
+    "process_peak_rss_bytes": 483979264
+  },
+  "decoder": {
+    "run": 20,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.8520270000008168,
+    "rss_bytes_after": 517505024,
+    "process_peak_rss_bytes": 520704000
+  },
+  "spatial": {
+    "run": 26,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.20449160000134725,
+    "rss_bytes_after": 541773824,
+    "process_peak_rss_bytes": 541773824
+  },
+  "regression": {
+    "run": 93,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 2.2690116000012495,
+    "rss_bytes_after": 564559872,
+    "process_peak_rss_bytes": 565907456
+  },
+  "encoder": {
+    "run": 17,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.6253426999901421,
+    "rss_bytes_after": 562319360,
+    "process_peak_rss_bytes": 565919744
+  },
+  "cache": {
+    "run": 57,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 26.86129569998593,
+    "rss_bytes_after": 569573376,
+    "process_peak_rss_bytes": 573796352
+  },
+  "source_sha256": {
+    "src/data/retfound_segmentation.py": "29eeabb62b5fc2191ca204bfb3d369a5fa60d798c0b7efa6393ea560687926f2",
+    "scripts/verify_retfound_geometry.py": "664e6eeda7b819bc95b05aecfacc8047e471e2560f61f8d53b4651bdb42ea861",
+    "scripts/benchmark_retfound_segmentation.py": "717eb0e6a03e991e171db56c4263009722fdf777788b7ea9ce97acde27588afe",
+    "tests/test_retfound_geometry.py": "39dbd16b7aa9f316196fdca49d3cc50f6c2d248102495e7c78aefccdb999bae3",
+    "tests/test_retfound_gpu_preparation.py": "31a837b37a73c3ce159fcfa261c47ba6d5e9c631bf42feb23d3f05e11acae722",
+    "src/models/retfound_segmentation.py": "a9d40afd6ad15263da65cbd64126b4eb247efe52d4687fc544dd97d5aa5a02e4",
+    "tests/test_retfound_segmentation.py": "2355ea3adbfc9563ca5317a1a44faa4badd134f4b6cb66453c52617387b94604",
+    "scripts/verify_retfound_segmentation.py": "a3ba3cab9580adce1e25464232a3b041d7d628a258765cd18e519628180b8917",
+    "src/models/retfound_spatial.py": "e4c34130f06b0ee3cb87eeaf05a3a430a07974b382932f90b59420744e4673ee",
+    "tests/test_retfound_spatial.py": "005794ca0074fba4e6778a339dae4eb4987246c6087d6760ad8b2c4de28bd5d3",
+    "src/models/retfound.py": "d5f77ce6d9ac1262cc567f20e1d919e06af04695e9ba1609bce7f346796c6229",
+    "src/data/retfound_preprocess.py": "089ee7fcfcbca081e53f3b12cc62bb59c98e21147b4c020a4b1119ec3d9c6be5",
+    "scripts/cache_retfound_embeddings.py": "df1db815b6ea26c92fc6b3a65172c1e3d54b8414a618e548ee3935eba43cecbd"
+  },
+  "new_geometry_implementation": true,
+  "new_gpu_entry_point": true,
+  "final_audit": {
+    "protected_tracked_source_tests_dependencies_unchanged": true,
+    "source_hashes_match_tested_versions": true,
+    "split_unchanged": true,
+    "cache_files_unchanged": 485,
+    "private_artifacts_checked_ignored": 520,
+    "public_changed_files_reviewed": 22,
+    "sensitive_public_findings": 0,
+    "staged_files": 0,
+    "diff_check_passed": true,
+    "task27c_committed": false,
+    "dependencies_installed": 0,
+    "optimizer_updates": 0,
+    "cloud_uploads": 0
+  },
+  "artifact_bytes": {
+    "docs/RETFOUND_GEOMETRY.md": 13639,
+    "docs/RETFOUND_GPU_PREPARATION.md": 12968,
+    "results/metrics/retfound_geometry_six_eye.json": 2727,
+    "results/metrics/retfound_gpu_entrypoint_cpu.json": 2143,
+    "results/metrics/retfound_gpu_environment.json": 1632,
+    "scripts/benchmark_retfound_segmentation.py": 11215,
+    "scripts/verify_retfound_geometry.py": 10450,
+    "src/data/retfound_segmentation.py": 7640,
+    "tests/test_retfound_geometry.py": 12448,
+    "tests/test_retfound_gpu_preparation.py": 3631
+  }
+}

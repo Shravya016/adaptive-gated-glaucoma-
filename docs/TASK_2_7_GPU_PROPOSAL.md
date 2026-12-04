@@ -1,5 +1,11 @@
 # Proposal after Task 2.7B — GPU benchmark and controlled segmentation experiments
 
+Latest scope update: the user approved Task 2.7C as **geometry integration and GPU
+preparation**, not execution of the GPU benchmark proposed below. That work is
+verified in RETFOUND_GEOMETRY.md and RETFOUND_GPU_PREPARATION.md. The next proposed
+execution/training milestone is Task 2.7D, with separate explicit approval and
+permissions. The broader earlier staging below remains historical planning.
+
 Proposed 2026-12-04, not implemented or executed. First review/finalize Task 2.7B.
 These stages need separate approvals; this document does not authorize cloud
 provisioning, weight/data transfer, optimizer updates or medical-image access.

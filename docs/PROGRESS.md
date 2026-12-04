@@ -1,5 +1,28 @@
 # Progress
 
+## 2026-12-04 — Task 2.7B finalized; Task 2.7C geometry and GPU preparation
+
+Task 2.7B committed/pushed at `531ad06ed8e54423fbf011c06fdbe66810a076b6`, exact
+remote hash and clean tree verified. New geometry interface reuses approved
+full-frame image mapping for four nearest-neighbor expert masks, preserves
+laterality/issues, returns existing loss targets/weights and inverse mappings.
+
+244 tests passed (24 geometry, 7 GPU preparation, 20 decoder, 26 spatial, 93
+regression, 17 encoder, 57 cache), zero failures/errors/skips, 17 unchanged named
+exclusions. Six development eyes/three paired patients/24 masks passed independent
+sampling and visual review with zero mismatch or vanished structures. Lost/added
+original-coordinate pixels 40,058/38,562; minimum resampling Dice 0.939966.
+The same six eyes were rerun after plotting-memory reduction: initial 4.10 GiB
+peak versus 754,679,808 bytes and 56.876636 s, identical geometry metrics. Both
+runs retained; no additional selected eyes. All visual/identifier artifacts ignored.
+
+Prepared a bounded no-optimizer GPU entry point and pinned-commit Kaggle procedure.
+Seven CPU preparation tests and one full-default U-Net CPU backward probe passed,
+without parameter/BatchNorm updates. CUDA preflight exits 1 as expected because
+the local environment is CPU-only; no GPU benchmark or new checkpoint inference.
+No training, held-out images, uploads, split/dependency changes. See
+RETFOUND_GEOMETRY.md and RETFOUND_GPU_PREPARATION.md. Task 2.7C is uncommitted.
+
 ## 2026-12-04 — Task 2.7A finalized; Task 2.7B verified
 
 Committed/pushed Task 2.7A at `0fe88f3616332035ef0d8087e18a99974640c2f3`, exact

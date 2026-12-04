@@ -1,5 +1,17 @@
 # Datasets
 
+## 2026-12-04 — bounded RETFound registration verification
+
+Task 2.7C accessed exactly six explicitly selected PAPILA classifier-development
+eyes from three paired patients after frozen split/role/fold validation. Four
+expert masks per eye stayed separate. Independent nearest-neighbor registration
+and local visual review passed; no vanished masks or held-out image access.
+The same selection was decoded twice to verify a plotting-memory improvement,
+not expanded. All identifiers, annotations and figures remain local/Git-ignored.
+Aggregate resampling evidence is in RETFOUND_GEOMETRY.md. No model training,
+new acquisition, split change or cloud transfer; licensing/processing permissions
+for any future cloud experiment remain unresolved.
+
 Full development extraction, 2026-12-04: after explicit user approval, all 230
 PAPILA classifier-development eyes from 115 patients were read locally using
 the unchanged frozen split. Five compatible entries were reused and 225 created.

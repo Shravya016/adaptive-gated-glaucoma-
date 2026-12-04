@@ -1,5 +1,12 @@
 # Proposal: Task 2.7 — primary RETFound-based disc and cup segmentation
 
+Task 2.7C update: Task 2.7B is finalized at
+`531ad06ed8e54423fbf011c06fdbe66810a076b6`; approved expert-mask registration,
+six-eye visual verification and GPU preparation are documented in
+RETFOUND_GEOMETRY.md and RETFOUND_GPU_PREPARATION.md, uncommitted for review.
+No training or GPU execution occurred. Next execution proposal is Task 2.7D;
+earlier staging below is historical, not blanket authorization.
+
 Latest update, 2026-12-04: Task 2.7A finalized at
 `0fe88f3616332035ef0d8087e18a99974640c2f3`; subsequently authorized Task 2.7B
 actual-checkpoint synthetic verification and minimal decoder are verified but

@@ -1,0 +1,74 @@
+{
+  "base_commit": "531ad06ed8e54423fbf011c06fdbe66810a076b6",
+  "split_sha256": "8e7e82e08975a12b5a96dc2616ba350aedac699a0626105f03fbb1dd580d53f0",
+  "eyes_checked": 6,
+  "patients_selected": 3,
+  "permitted_eyes": 6,
+  "selected_fold_counts": {
+    "1": 2,
+    "2": 2,
+    "0": 2
+  },
+  "masks_checked": 24,
+  "reference_mismatched_pixels": 0,
+  "vanished_structures": 0,
+  "review_triggers": 0,
+  "original_foreground_pixels": 2798892,
+  "roundtrip_lost_foreground_pixels": 40058,
+  "roundtrip_added_foreground_pixels": 38562,
+  "minimum_roundtrip_dice": 0.9399658720719789,
+  "annotation_issue_count": 0,
+  "original_cup_outside_disc_pixels": 0,
+  "target_cup_outside_disc_pixels": 0,
+  "seconds": 56.876636200002395,
+  "peak_rss_bytes": 754679808,
+  "medical_data_uploaded": false,
+  "model_inference_calls": 0,
+  "optimizer_updates": 0,
+  "visual_review_completed": true,
+  "source_sha256": {
+    "src/data/retfound_segmentation.py": "29eeabb62b5fc2191ca204bfb3d369a5fa60d798c0b7efa6393ea560687926f2",
+    "scripts/verify_retfound_geometry.py": "664e6eeda7b819bc95b05aecfacc8047e471e2560f61f8d53b4651bdb42ea861"
+  },
+  "local_artifact_bytes_before_summary": 9348788,
+  "visual_review": "All six original/transformed/inverse comparisons inspected; no material shift, lost structure or unexplained loss. Quantized boundaries and small-cup detail limits retained.",
+  "unique_eyes_accessed": 6,
+  "passes_on_same_six_eyes": 2,
+  "image_decodes_total": 12,
+  "initial_plotting_run": {
+    "seconds": 62.55411449998792,
+    "peak_rss_bytes": 4401266688,
+    "eyes_checked": 6,
+    "reference_mismatched_pixels": 0,
+    "vanished_structures": 0,
+    "review_triggers": 0,
+    "source_sha256": {
+      "src/data/retfound_segmentation.py": "29eeabb62b5fc2191ca204bfb3d369a5fa60d798c0b7efa6393ea560687926f2",
+      "scripts/verify_retfound_geometry.py": "408ba749d80700f84fbd68cd5aad5d38497351a9292f1e9ba1ac4112050bccdc"
+    }
+  },
+  "identical_per_eye_geometry_after_plotting_change": true,
+  "local_final_directory_bytes": 9349997,
+  "local_both_runs_bytes": 18710048,
+  "roundtrip_lost_fraction": 0.014312092070719413,
+  "disc_aggregate": {
+    "masks": 12,
+    "original_pixels": 2120315,
+    "target_pixels": 16018,
+    "roundtrip_lost": 26431,
+    "roundtrip_added": 24566,
+    "minimum_roundtrip_dice": 0.985908638893003,
+    "target_area_min": 1026,
+    "target_area_max": 1682
+  },
+  "cup_aggregate": {
+    "masks": 12,
+    "original_pixels": 678577,
+    "target_pixels": 5133,
+    "roundtrip_lost": 13627,
+    "roundtrip_added": 13996,
+    "minimum_roundtrip_dice": 0.9399658720719789,
+    "target_area_min": 70,
+    "target_area_max": 949
+  }
+}

@@ -1,5 +1,11 @@
 # Task 2.7B — frozen spatial verification and minimal decoder
 
+Subsequent status: finalized/pushed at `531ad06ed8e54423fbf011c06fdbe66810a076b6`.
+Task 2.7C subsequently implements and verifies the expert-mask geometry interface
+described in RETFOUND_GEOMETRY.md. Earlier references below to pending registration
+and uncommitted Task 2.7B describe that milestone's historical evidence boundary.
+Training data-loader integration and all actual training remain pending.
+
 ## Approved scope and architecture decision (before implementation)
 
 Task 2.7A was finalized at `0fe88f3616332035ef0d8087e18a99974640c2f3`, pushed

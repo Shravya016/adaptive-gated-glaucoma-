@@ -10,6 +10,16 @@ is `docs/PROGRESS.md`. Dataset facts measured from files are `docs/DATASETS.md`.
 
 ## Current state
 
+Task 2.7C, 4 December 2026: separate expert masks now use the exact approved
+RETFound full-frame geometry, with inverse mapping and explicit resampling-loss
+reports. **244 selected tests passed**; six permitted development eyes/24 masks
+passed independent sampling and local visual checks. No vanished structures;
+small-cup boundary detail remains limited at 224. [Geometry report](docs/RETFOUND_GEOMETRY.md).
+A [GPU entry point and pinned-commit Kaggle instructions](docs/RETFOUND_GPU_PREPARATION.md)
+are prepared; CUDA is unavailable locally and no GPU or training ran. Task 2.7B
+is pushed/verified at `531ad06ed8e54423fbf011c06fdbe66810a076b6`; Task 2.7C
+remains uncommitted for review. No medical data or weights were uploaded.
+
 Task 2.7B, 4 December 2026: actual-checkpoint spatial equivalence passed on one
 generated RGB input, with one shared frozen encoder. A minimal disc/cup decoder
 has 126,978 trainable parameters; **213 selected tests passed**, zero failures,

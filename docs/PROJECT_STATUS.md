@@ -1,5 +1,60 @@
 # Project status and Codex handoff
 
+## Task 2.7C finalization accepted - 2026-12-04
+
+The user accepted numerical verification and authorized finalization. Source and
+aggregate evidence digests match the accepted 244 passes and 17 exclusions.
+Separate experts/laterality, exact image-mask geometry and inverse-coordinate
+semantics remain intact. Reported Dice is resampling agreement, not model
+performance. Protected tracked implementations, frozen split and all 485 cache
+files remain unchanged; private artifacts remain ignored. No inference repeated.
+This commit finalizes Task 2.7C. Verify exact remote/clean tree before preparing
+Task 2.7D Part 1 synthetic GPU notebook cells. No real training or checkpoint/data
+transfer is authorized; the subsequent six-eye training experiment needs approval.
+
+## Current status — 2026-12-04, Task 2.7C verified, awaiting review
+
+Task 2.7B finalized at **531ad06ed8e54423fbf011c06fdbe66810a076b6**, pushed to
+origin/main; exact remote commit, clean tree and zero divergence verified before
+Task 2.7C. Accepted source/evidence preserved; no expensive checkpoint rerun.
+
+Task 2.7C implements a pure expert-mask registration interface reusing the
+unchanged RETFound full-frame image mapping. Four separate binary masks receive
+identical padding and nearest-neighbor 224 resize, retain disc/cup/expert order,
+laterality and original flags, and expose inverse binary/probability mapping.
+Round-trip original-coordinate lost/added pixels and vanished masks are explicit.
+No containment repair, higher-resolution encoder or U-Net preprocessing change.
+
+**24 geometry + 7 GPU preparation + 20 decoder + 26 spatial + 93 regression +
+17 encoder + 57 cache = 244 passed**, zero failures/errors/skips; same 17 named
+regression exclusions. All 12 bounded-loader correction tests remain included.
+The GPU script reuses existing seed/loss utilities, performs environment checking
+by default and contains no optimizer/update path. A CPU synthetic U-Net CLI probe
+passed; CUDA preflight correctly rejected the CPU-only environment. GPU behavior
+and AMP effectiveness remain unverified; no actual RETFound checkpoint loaded.
+
+Exactly six selected classifier-development eyes from three paired patients,
+two each from folds 0/1/2, were validated before pixels. Six local visual comparisons
+and 24 expert masks passed: zero independent sampling mismatches, vanished
+structures, containment issues or review triggers. Round-trip lost/added pixels
+40,058/38,562; minimum Dice 0.939966 (resampling only, not model performance).
+The smallest cup retained 70 target pixels. No material alignment error observed.
+
+Initial plotting peak 4,401,266,688 bytes exposed avoidable contour-memory overhead.
+The original run is preserved. Replacing retained grids with polylines and clearing
+figure cycles reduced the same-six-eye repeat to **754,679,808 bytes**, 56.876636 s;
+all per-eye geometry results identical. Two passes/12 decodes of six unique eyes;
+no extra eye selection. Final local artifacts 9,349,997 bytes; both runs 18,710,048.
+
+Evidence: RETFOUND_GEOMETRY.md, RETFOUND_GPU_PREPARATION.md and aggregate
+retfound_geometry/retfound_gpu metrics JSON. No held-out images, split changes,
+training, optimizer updates, cloud transfers or dependency installs. Existing
+preprocessing, models, losses and embedding caches are preserved. Task 2.7C is
+**unstaged/uncommitted**. Proposed Task 2.7D: separately approved GPU synthetic
+checks, then permission-cleared six-eye decoder smoke capped at 20 steps/five
+minutes with patient isolation and resume verification. Stop and await approval.
+Earlier statuses and broader roadmap proposals below are historical.
+
 ## Task 2.7B finalization approved - 2026-12-04
 
 The user accepted Task 2.7B and authorized commit/push. Focused review preserved

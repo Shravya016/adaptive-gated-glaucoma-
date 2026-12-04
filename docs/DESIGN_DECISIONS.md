@@ -1,5 +1,35 @@
 # Design decisions
 
+## 2026-12-04 — Task 2.7C exact full-frame expert-mask registration
+
+User approved geometry integration and six development-eye visual checks, plus
+GPU preparation without training. Reuse metadata from the approved RETFound
+preprocessor; no duplicate image geometry, crop or alteration to the global
+pipeline. Pad each separate expert binary mask identically and resize with
+nearest-neighbor. Preserve original annotation flags and disagreements; report
+containment before/after without correction. Return [expert,disc/cup,H,W] targets
+and [.5,.5] weights matching the existing loss. Clinical laterality is unchanged.
+
+Report loss by nearest-neighbor round-trip comparison in original pixel units;
+subtracting target area from original area would conflate scale with information
+loss. Inverse probability mapping is bilinear, binary mapping nearest-neighbor;
+both unpad the same original coordinates. Neither reconstructs lost detail.
+512 decoder display size is not new encoder resolution. Existing cropped U-Net
+preprocessing stays unchanged; fair future comparison needs matched geometry.
+
+The six-eye verifier validates the frozen split and all selected roles before
+image/annotation access, keeps identifiers/figures local, and stops for mismatch,
+vanishing or a predeclared .90 round-trip Dice review trigger. This engineering
+gate is not a validated clinical threshold. Initial high plotting memory was
+reduced without changing registration; both runs/evidence remain preserved.
+
+Inspect historical Kaggle benchmark and training utilities before adding the
+GPU entry point. Reuse seed/loss code, but keep the no-update probe separate from
+run_epoch's optimizer path and legacy trusted-pickle resume loader. Eval-mode
+backward avoids U-Net BatchNorm state updates. RETFound remains FP32 under AMP;
+record effective precision explicitly. Only prepare safe future resume and
+patient-isolated training; no optimizer or cloud transfer in this task.
+
 ## 2026-12-04 — Task 2.7B shared frozen encoder and minimal decoder
 
 After Task 2.7A finalization, the user approved actual-checkpoint verification

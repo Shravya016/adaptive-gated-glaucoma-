@@ -1,5 +1,24 @@
 # Results
 
+## Task 2.7C registered geometry and GPU preparation — 2026-12-04
+
+244 selected tests passed, zero failures/errors/skips, 17 unchanged regression
+exclusions. Expert targets follow the existing RETFound image mapping exactly;
+independent source-index reference mismatches across six eyes/24 masks: zero.
+No vanished masks, anatomical repair or material visual registration error.
+Round-trip original-coordinate lost/added pixels: 40,058/38,562. Minimum Dice
+0.939966 measures resampling, not a segmentation model. Smallest cup: 70 target
+pixels; 224 detail limitations remain. Both expert annotations stay separate.
+
+Final six-eye verification 56.876636 s, peak 754,679,808 bytes, local artifacts
+9,349,997 bytes. Initial high-memory plotting run and identical same-eye repeat
+are both retained. Exactly six unique development eyes accessed; no held-out data.
+GPU preparation checks passed on CPU; actual CUDA preflight was rejected because
+CUDA is absent. No GPU/AMP performance, optimizer update, training or clinical
+evaluation. See RETFOUND_GEOMETRY.md and RETFOUND_GPU_PREPARATION.md.
+Task 2.7B is pushed at `531ad06ed8e54423fbf011c06fdbe66810a076b6`; 2.7C awaits
+review uncommitted. All medical artifacts remain local and ignored.
+
 ## Task 2.7B actual-checkpoint equivalence and decoder — 2026-12-04
 
 213 selected tests passed (20 decoder, 26 spatial, 93 regression, 17 encoder,

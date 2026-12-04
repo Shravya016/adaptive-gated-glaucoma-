@@ -1,5 +1,30 @@
 # Experiments
 
+## 2026-12-04 — retfound_geometry_synthetic_20261204 and six-eye visual check
+
+Base commit `531ad06ed8e54423fbf011c06fdbe66810a076b6` plus recorded source digests.
+244 selected CPU tests passed, no failures/errors/skips; same 17 exclusions.
+24 geometry/selection tests independently verify padding, sampling, inverse
+coordinates, small-structure loss and expert-loss compatibility. Seven new GPU
+preparation tests use CPU small/mocked models and no optimizer updates.
+
+Six explicitly selected development eyes from three paired patients, folds 0/1/2,
+24 expert masks: zero independently indexed sampling mismatches or vanished
+structures; all six figures reviewed locally. Original-coordinate round-trip
+lost/added foreground 40,058/38,562, minimum Dice 0.939966. No model prediction.
+Initial plot run 62.554114 s/4,401,266,688-byte peak retained. Same-eye repeat
+after plotting-only memory change: 56.876636 s/754,679,808-byte peak; every local
+per-eye geometry report identical. Exactly six unique eyes, two passes, 12 decodes.
+Final local artifacts 9,349,997 bytes. See RETFOUND_GEOMETRY.md and aggregate JSON.
+
+GPU environment inspection correctly failed requested CUDA (exit 1, unavailable)
+without loading a model. Separate CPU U-Net CLI probe: seed 20261204, batch one,
+224 input, no warmup, one eval-mode forward/backward, no optimizer; 0.958342 s,
+loss 1.509063, 44 nonzero-gradient tensors, all parameter versions unchanged,
+peak 591,773,696 bytes. This verifies the entry point, not GPU speed or learning.
+No medical images used by the probe. RETFOUND_GPU_PREPARATION.md specifies the
+unexecuted GPU environment, AMP boundary, pinned source and future approval gates.
+
 ## 2026-12-04 — retfound_segmentation_synthetic_checkpoint_20261204 / synthetic tests
 
 Base `0fe88f3616332035ef0d8087e18a99974640c2f3` plus recorded Task 2.7B source

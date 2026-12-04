@@ -20,10 +20,12 @@ All performance claims are hypotheses until tested; this file describes the desi
    actual-checkpoint spatial equivalence on synthetic RGB and adds a trainable
    126,978-parameter projection/progressive-upsampling decoder, disc then cup
    logits. Encoder input stays 224; output is 224 or a 512 logit-only resize.
-   No positional interpolation, higher-resolution encoder or training. Actual
-   mask registration/data-loader integration remains pending: RETFound full-frame
-   padding differs from the baseline retinal-field crop. See
-   `RETFOUND_SPATIAL.md` and `RETFOUND_SEGMENTATION.md`.
+   No positional interpolation, higher-resolution encoder or training. Task 2.7C
+   registers separate expert masks through the exact approved full-frame padding
+   and nearest-neighbor resize, preserving original flags and inverse coordinates.
+   Its six-eye visual check is complete. A training loader/run remains pending;
+   the original U-Net retinal-field-crop pipeline is unchanged. See
+   `RETFOUND_SPATIAL.md`, `RETFOUND_SEGMENTATION.md` and `RETFOUND_GEOMETRY.md`.
 4. **Biomarkers** from the masks: vertical cup-to-disc ratio, rim thickness in the inferior,
    superior, nasal, temporal quadrants, ISNT-rule features (eye laterality required).
 5. **Segmentation uncertainty**: one score per image from the probability maps.

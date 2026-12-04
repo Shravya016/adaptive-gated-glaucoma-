@@ -1,0 +1,70 @@
+{
+  "base_commit": "531ad06ed8e54423fbf011c06fdbe66810a076b6",
+  "working_tree_dirty": true,
+  "environment": {
+    "versions": {
+      "torch": "2.15.0+cpu",
+      "torchvision": "0.29.2+cpu",
+      "timm": "1.0.31",
+      "numpy": "2.4.6",
+      "Pillow": "13.0.0"
+    },
+    "required_base_versions": {
+      "torch": "2.15.0",
+      "torchvision": "0.29.2",
+      "timm": "1.0.31",
+      "numpy": "2.4.6",
+      "Pillow": "13.0.0"
+    },
+    "version_match": true,
+    "cuda_available": false,
+    "cuda_runtime": null,
+    "python": "3.11.5",
+    "host_available_ram_bytes": 3088187392
+  },
+  "config": {
+    "model": "unet",
+    "device": "cpu",
+    "precision": "fp32",
+    "batch_size": 1,
+    "iterations": 1,
+    "warmup": 0,
+    "max_memory_gib": 12
+  },
+  "seed": 20261204,
+  "optimizer_updates": 0,
+  "medical_images_accessed": 0,
+  "benchmark_executed": true,
+  "source_sha256": {
+    "scripts/benchmark_retfound_segmentation.py": "717eb0e6a03e991e171db56c4263009722fdf777788b7ea9ce97acde27588afe",
+    "src/models/retfound.py": "d5f77ce6d9ac1262cc567f20e1d919e06af04695e9ba1609bce7f346796c6229",
+    "src/models/retfound_spatial.py": "e4c34130f06b0ee3cb87eeaf05a3a430a07974b382932f90b59420744e4673ee",
+    "src/models/retfound_segmentation.py": "a9d40afd6ad15263da65cbd64126b4eb247efe52d4687fc544dd97d5aa5a02e4",
+    "src/models/unet.py": "a1af8723a8659bdc5a315b810d48809a529507589e30974058822cdcb939cb93",
+    "src/training/losses.py": "4fc906f3d2863ab8148af9a33af7ccc306e58f017a71899ff6a6ef693a92241d"
+  },
+  "parameter_versions_unchanged": true,
+  "trainable_parameters": 1948322,
+  "measured_seconds": [
+    0.9583416000095895
+  ],
+  "mean_seconds": 0.9583416000095895,
+  "images_per_second": 1.0434692598025523,
+  "outcomes": [
+    {
+      "loss": 1.5090630054473877,
+      "logit_dtype": "torch.float32",
+      "logit_shape": [
+        1,
+        2,
+        224,
+        224
+      ],
+      "finite_gradients": true,
+      "nonzero_gradient_tensors": 44
+    }
+  ],
+  "total_seconds": 1.02462419999938,
+  "peak_rss_bytes": 591773696,
+  "success": true
+}
