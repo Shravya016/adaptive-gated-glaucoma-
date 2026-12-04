@@ -1,5 +1,35 @@
 # Progress
 
+## 2026-12-04 — Task 2.6C finalized; full development extraction verified
+
+Committed and pushed `57fc5ae7c967ebf9c4fb2b2574b2b6146f9d8173`; remote hash and
+clean tree verified before the separately authorized full run. Review preserved
+the accepted implementation, corrected loader and 12 correction tests, preprocessing,
+encoder and frozen split. Source/test hashes matched the accepted 57 cache,
+93 regression and 17 encoder passes; 17 regression exclusions remain explicit.
+No unit suite or expensive bounded inference was repeated for finalization.
+
+Preflight checked frozen 230-eye/115-patient/five-fold metadata, checkpoint SHA,
+computational identity, original five entries and resource headroom. Extraction
+created 225 and reused five, using one encoder and 113 forwards (one size-one,
+112 size-two). Actual cache time 288.948484 s; total script 307.327838 s;
+0.778686 new eyes/cache-operation second; peak working set 1,718,755,328 bytes.
+System available RAM briefly sampled 127.39 MiB; no sustained guard trip/failure.
+
+Independent fixed-payload audits before/after resume validated all 230 finite
+float32[1024] vectors, checksums, exact selection/file correspondence and 115
+paired patients. Eye folds: 48/48/46/44/44; patient folds: 24/24/23/22/22.
+Zero missing, duplicate, unexpected, corrupted or forbidden entries. Resume
+revalidated 230 development inputs, reused 230, constructed zero encoders and
+made zero forwards in 28.776751 s cache time (33.095773 s total). All entry bytes,
+including the original five, stayed unchanged. Final cache/report bytes 1,153,126.
+
+No held-out, auxiliary or segmentation-only images; no training, fine-tuning,
+cloud transfer or source/split change. New aggregate results and documentation
+remain uncommitted pending review. See `RETFOUND_FULL_EXTRACTION.md` and
+`results/metrics/retfound_full_development.json`. `TASK_2_7_PROPOSAL.md` is a
+staged spatial-segmentation proposal only; await approval before implementation.
+
 ## 2026-12-04 — Task 2.6B finalized; bounded Task 2.6C verified
 
 Task 2.6B commit `81b534036270811cac734ef4b1b8f40b528655f8` was pushed and

@@ -1,5 +1,54 @@
 # Project status and Codex handoff
 
+## Extraction-evidence finalization authorization — 2026-12-04
+
+The user accepted the full-development extraction and independent verification,
+and approved finalizing only its documentation and aggregate evidence. A fresh
+read-only cache audit again confirmed 230 eyes, 115 patients, expected five-fold
+coverage and zero missing/duplicate/corrupt/unexpected/forbidden entries. Original
+entry bytes and provenance remain unchanged. No extraction or inference was repeated.
+
+After commit/push and exact remote/clean-tree verification, the user authorizes
+bounded Task 2.7A: a frozen 224-by-224 spatial-token adapter with synthetic tests
+only. No medical-image access, actual-checkpoint inference, positional interpolation,
+decoder implementation, training or dependency installation is authorized. Task
+2.7A changes must remain uncommitted for review. Earlier status sections below
+are historical; the full Task 2.7 roadmap is not blanket implementation approval.
+
+## Current status — 2026-12-04, full development cache verified
+
+Task 2.6C finalized at **57fc5ae7c967ebf9c4fb2b2574b2b6146f9d8173**, pushed to
+`origin/main` and verified by exact remote hash, with a clean tree before execution.
+The user explicitly authorized all 230 PAPILA classifier-development eyes from
+115 patients, CPU batch two/four threads. Preflight confirmed split/count/folds,
+checkpoint, unchanged computational provenance, five reusable entries and resources.
+
+Full extraction passed: **225 new + 5 reused = 230**, one frozen encoder, 113
+forwards, at most two prepared images. Cache operation 288.948484 s; total script
+307.327838 s; peak working set 1,718,755,328 bytes (1.60 GiB). Available RAM
+briefly sampled at 127.39 MiB; no sustained resource guard trip or failure occurred.
+All completed entries were atomically published; no repair or corruption occurred.
+
+Independent audits confirmed 230 unique finite float32[1024] vectors, 115 paired
+patients, all five folds, every checksum/provenance record and exact index/file
+correspondence. Missing/duplicate/unexpected/corrupt/forbidden entries: **zero**.
+Full resume reused **230**, constructed **zero encoders**, invoked **zero forwards**;
+constructor prohibition enforced this. Entry bytes stayed unchanged. Cache root
+including three run reports totals 1,153,126 bytes; raw payload is 942,080 bytes.
+
+Evidence: `results/metrics/retfound_full_development.json` and
+`RETFOUND_FULL_EXTRACTION.md`. No source, preprocessing, encoder, split or dependency
+change occurred during extraction. No held-out/auxiliary/segmentation-only images,
+training, fine-tuning or medical-data upload. Accepted 57/93/17 test results and
+17 regression exclusions remain unchanged; unit suites were not rerun for this
+source-unchanged execution. Original smoke evidence is retained.
+
+**New full-extraction evidence, documentation and Task 2.7 proposal are uncommitted
+and must be reviewed before committing.** `TASK_2_7_PROPOSAL.md` proposes a spatial
+RETFound adapter, decoder, isolated fold evaluation and separately approved GPU
+checks. Global 1024-vectors are insufficient for spatial segmentation. No Task 2.7
+implementation or training has begun. Stop and await explicit approval.
+
 ## Task 2.6C finalization and full-extraction authorization — 2026-12-04
 
 The user accepted the bounded implementation and verification, and authorized

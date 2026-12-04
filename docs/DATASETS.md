@@ -1,5 +1,16 @@
 # Datasets
 
+Full development extraction, 2026-12-04: after explicit user approval, all 230
+PAPILA classifier-development eyes from 115 patients were read locally using
+the unchanged frozen split. Five compatible entries were reused and 225 created.
+Independent audit confirmed 230 distinct input-byte/pixel fingerprints and full
+fold coverage; full resume revalidated these same inputs with zero model calls.
+No calibration, threshold, final-test, segmentation-only or auxiliary image was
+accessed. Identities, image hashes and embeddings remain local and ignored;
+only aggregate counts/evidence are public. No new dataset or cloud transfer.
+See `RETFOUND_FULL_EXTRACTION.md` for the observed results and remaining
+near-duplicate/cross-partition overlap limitations.
+
 Task 2.6C, 2026-12-04: frozen metadata revalidated 230 PAPILA classifier-development
 eyes from 115 patients; patient counts by folds 0–4 were 24,24,23,22,22. Exactly
 five permitted eyes (three patients, folds 1/2/4) were selected in image-ID order

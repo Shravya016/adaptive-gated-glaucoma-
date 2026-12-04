@@ -1,5 +1,26 @@
 # Task 2.6C: scalable development embedding extraction
 
+## Full-development execution completed — 2026-12-04
+
+After user approval, Task 2.6C was committed/pushed as
+`57fc5ae7c967ebf9c4fb2b2574b2b6146f9d8173`, remotely verified, then the authorized
+230-eye/115-patient CPU run completed: 225 new entries, five reused, one encoder,
+113 forwards. Every entry passed an independent bounded-payload/checksum audit,
+with exact fold/index/file coverage and zero forbidden/missing/duplicate/corrupt
+entries. Constructor-prohibited full resume reused 230 with zero inference;
+all entry files stayed unchanged. Cache operation 288.948484 s; total script
+307.327838 s; peak working set 1.60 GiB; final cache/report storage 1,153,126 bytes.
+Transient low system RAM was observed and is documented, not hidden.
+
+Full commands, independent audit reproduction, resource measurements and limits:
+`RETFOUND_FULL_EXTRACTION.md`; aggregate evidence:
+`results/metrics/retfound_full_development.json`. Those new results remain
+uncommitted for review. The bounded-verification results and earlier authorization
+statements below are historical. GPU, segmentation and training remain unexecuted.
+Next proposal: `TASK_2_7_PROPOSAL.md`, requiring separate approval.
+
+## Historical bounded implementation and verification
+
 Finalization authorization, 2026-12-04: the user accepted the bounded results and
 approved milestone commit/push, followed by controlled full-development extraction
 only after remote verification and resource/provenance preflight. The bounded

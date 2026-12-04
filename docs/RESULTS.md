@@ -1,5 +1,22 @@
 # Results
 
+## Full development cache — 2026-12-04
+
+230 unique PAPILA classifier-development embeddings from 115 patients verified;
+225 newly extracted and five reused with unchanged provenance. Complete fold
+coverage: eyes 48/48/46/44/44, patients 24/24/23/22/22. Every bounded float32[1024]
+payload was finite and checksum-valid; exact index/file correspondence; zero
+missing, duplicate, unexpected, corrupted or forbidden-partition entries.
+
+One encoder, 113 forwards, cache operation 288.948484 s, total script 307.327838 s,
+peak working set 1.60 GiB. Resume reused 230 with zero encoder construction and
+zero inference; all entry bytes unchanged. Final root storage with reports:
+1,153,126 bytes. Transient low available RAM and other limits are documented in
+`RETFOUND_FULL_EXTRACTION.md`. Aggregate evidence:
+`results/metrics/retfound_full_development.json`. Source/splits unchanged; no
+training, held-out image access or medical upload. These uncommitted results
+await review and do not establish classification performance or clinical validity.
+
 ## Task 2.6C bounded scalable-cache verification — 2026-12-04
 
 57 cache + 93 regression + 17 encoder tests passed, zero failures/errors/skips;

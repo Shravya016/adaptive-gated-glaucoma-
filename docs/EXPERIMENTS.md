@@ -1,5 +1,26 @@
 # Experiments
 
+## 2026-12-04 — retfound_full_development_cpu_20261204
+
+Explicitly authorized execution after Task 2.6C commit/push/remote verification
+at `57fc5ae7c967ebf9c4fb2b2574b2b6146f9d8173`. Unchanged CPU float32, batch two,
+four threads, seed 20261204, checkpoint/split/source/dependency provenance.
+All 230 eligible development eyes from 115 patients processed in sorted order;
+225 extracted and five reused. One model; 113 forwards. No training or held-out
+pixel access. Cache operation 288.948484 s, load 4.693204 s, total script
+307.327838 s; peak working set 1,718,755,328 bytes. System RAM briefly sampled
+127.39 MiB available without sustained stop condition; no failures or repairs.
+
+Independent audit: 230/230 finite float32[1024] vectors and checksums, complete
+fold/patient/index/file correspondence, zero forbidden/missing/duplicate/corrupt
+or unexpected entries. Full constructor-prohibited resume reused all 230 with
+zero model construction/inference; cache time 28.776751 s, script 33.095773 s.
+All entry files stayed identical. Final local cache/report storage 1,153,126 bytes.
+Aggregate configuration, timing definitions and complete evidence:
+`results/metrics/retfound_full_development.json`; commands and interpretation:
+`RETFOUND_FULL_EXTRACTION.md`. New evidence remains uncommitted pending review.
+This is extraction correctness evidence, not classification or clinical validity.
+
 ## 2026-12-04 — retfound_cache_cpu_five_20261204 (Task 2.6C verification)
 
 Base commit `81b534036270811cac734ef4b1b8f40b528655f8` plus uncommitted source

@@ -10,6 +10,16 @@ is `docs/PROGRESS.md`. Dataset facts measured from files are `docs/DATASETS.md`.
 
 ## Current state
 
+Full development extraction, 4 December 2026: Task 2.6C is committed and remotely
+verified at `57fc5ae7c967ebf9c4fb2b2574b2b6146f9d8173`. The authorized CPU run
+completed 230 eligible eyes from 115 patients (225 new, five reused), with all
+checksums, patient/fold coverage and index/file integrity verified independently.
+Full resume constructed no encoder and made no inference calls. No held-out
+images, training or medical-data upload. New extraction evidence is uncommitted
+pending review: [full report](docs/RETFOUND_FULL_EXTRACTION.md).
+[Task 2.7](docs/TASK_2_7_PROPOSAL.md) is a proposal for spatial RETFound segmentation,
+not implemented. Earlier progress/authorization statements below are historical.
+
 Finalization authorization, 4 December 2026: the user accepted Task 2.6C and
 approved its commit/push, followed by controlled 230-eye development extraction
 after finalization and preflight checks. The bounded verification below is the

@@ -1,0 +1,337 @@
+{
+  "experiment_id": "retfound_full_development_cpu_20261204",
+  "date": "2026-12-04",
+  "finalization_commit": "57fc5ae7c967ebf9c4fb2b2574b2b6146f9d8173",
+  "remote_commit_verified_before_extraction": true,
+  "clean_tree_verified_before_extraction": true,
+  "command": ".\\.venv\\Scripts\\python.exe -B scripts/cache_retfound_embeddings.py --authorize-full-development --cache-root results/local/retfound_cache/task26c_development --threads 4 --batch-size 2",
+  "provenance": {
+    "schema": "retfound-development-cache-v2",
+    "checkpoint_sha256": "e1e4f66a1b792eeb6e2efaf158f33be35c8255f36b3d17ed67cd5129da246485",
+    "split_sha256": "8e7e82e08975a12b5a96dc2616ba350aedac699a0626105f03fbb1dd580d53f0",
+    "split_seed": 20261129,
+    "encoder": "Nature-CFP-MAE-ViT-L16-224-1024",
+    "pooling": "pretrained-token-LayerNorm-then-CLS",
+    "preprocessing": {
+      "version": "retfound_fullframe_pad224_imagenet_v1",
+      "size": 224,
+      "padding": "black-square-extra-right-bottom",
+      "resize": "Pillow-bicubic",
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ],
+      "scale": 255,
+      "exif_rotate": false
+    },
+    "source_sha256": {
+      "src/data/retfound_preprocess.py": "089ee7fcfcbca081e53f3b12cc62bb59c98e21147b4c020a4b1119ec3d9c6be5",
+      "src/models/retfound.py": "d5f77ce6d9ac1262cc567f20e1d919e06af04695e9ba1609bce7f346796c6229",
+      "scripts/cache_retfound_embeddings.py": "df1db815b6ea26c92fc6b3a65172c1e3d54b8414a618e548ee3935eba43cecbd"
+    },
+    "dependencies": {
+      "numpy": "2.4.6",
+      "Pillow": "13.0.0",
+      "torch": "2.15.0+cpu",
+      "torchvision": "0.29.2+cpu",
+      "timm": "1.0.31"
+    },
+    "python": "3.11.5",
+    "system": "Windows",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+    "device": "cpu",
+    "precision": "float32",
+    "embedding_dtype": "float32",
+    "embedding_dim": 1024,
+    "batch_size": 2,
+    "threads": 4,
+    "deterministic_algorithms": true,
+    "autocast": false,
+    "matmul_precision": "highest",
+    "seed": 20261204,
+    "degradation": "none"
+  },
+  "computational_fingerprint_sha256": "a83194f3fcea867ee8fe270fe5697c70e4b8148902e2bc3e98c62d931a336c1d",
+  "preflight": {
+    "status": "passed",
+    "dataset_available": true,
+    "checkpoint_available": true,
+    "checkpoint_bytes": 3952489221,
+    "checkpoint_hash_verified": true,
+    "provenance_matches_five_eye_smoke": true,
+    "existing_entries_validated": 5,
+    "input_bytes_match": true,
+    "coverage": {
+      "eyes": 230,
+      "patients": 115,
+      "eyes_by_fold": {
+        "0": 48,
+        "1": 48,
+        "2": 46,
+        "3": 44,
+        "4": 44
+      },
+      "patients_by_fold": {
+        "0": 24,
+        "1": 24,
+        "2": 23,
+        "3": 22,
+        "4": 22
+      }
+    },
+    "resources": {
+      "available_ram_bytes": 2271236096,
+      "free_disk_bytes": 24924495872,
+      "required_available_ram_bytes": 2147483648,
+      "required_free_disk_bytes": 104857600
+    },
+    "git_commit": "57fc5ae7c967ebf9c4fb2b2574b2b6146f9d8173"
+  },
+  "extraction": {
+    "status": "passed",
+    "model_instances": 1,
+    "model_load_seconds": 4.6932043000124395,
+    "memory_before": {
+      "rss_bytes": 333660160,
+      "peak_rss_bytes": 333660160,
+      "available_ram_bytes": 1832763392
+    },
+    "memory_after": {
+      "rss_bytes": 1388445696,
+      "peak_rss_bytes": 1718755328,
+      "available_ram_bytes": 1622437888
+    },
+    "total_seconds": 307.3278375000082,
+    "disk_free_bytes": 24926474240,
+    "first": {
+      "selected": 230,
+      "extracted": 225,
+      "reused": 5,
+      "encoder_calls": 113,
+      "repaired": 0,
+      "interrupted_artifacts_quarantined": 0,
+      "corrupt_indexes_rebuilt": 0,
+      "max_prepared_images": 2,
+      "coverage": {
+        "eyes": 230,
+        "patients": 115,
+        "eyes_by_fold": {
+          "0": 48,
+          "1": 48,
+          "2": 46,
+          "3": 44,
+          "4": 44
+        },
+        "patients_by_fold": {
+          "0": 24,
+          "1": 24,
+          "2": 23,
+          "3": 22,
+          "4": 22
+        }
+      },
+      "seconds": 288.9484836999909,
+      "storage_bytes": 1116753,
+      "embedding_payload_bytes": 942080,
+      "inference_batch_size_counts": {
+        "1": 1,
+        "2": 112
+      }
+    },
+    "storage_bytes_including_run_reports": 1135061
+  },
+  "extraction_monitor": {
+    "minimum_available_ram_bytes": 133578752,
+    "maximum_process_tree_rss_bytes": 1662132224,
+    "resource_stop": false,
+    "available_ram_floor_bytes": 134217728,
+    "floor_duration_seconds": 10,
+    "disk_floor_bytes": 33554432,
+    "exit_code": 0,
+    "wall_seconds": 318.1388536000013
+  },
+  "independent_audit_before_resume": {
+    "status": "passed",
+    "coverage": {
+      "eyes": 230,
+      "patients": 115,
+      "eyes_by_fold": {
+        "0": 48,
+        "1": 48,
+        "2": 46,
+        "3": 44,
+        "4": 44
+      },
+      "patients_by_fold": {
+        "0": 24,
+        "1": 24,
+        "2": 23,
+        "3": 22,
+        "4": 22
+      }
+    },
+    "unique_eye_entries": 230,
+    "unique_input_byte_hashes": 230,
+    "unique_decoded_pixel_hashes": 230,
+    "unique_embedding_payload_hashes": 230,
+    "forbidden_partition_entries": 0,
+    "missing_entries": 0,
+    "unexpected_entries": 0,
+    "corrupted_entries": 0,
+    "duplicate_entries": 0,
+    "shape_dtype_finite_passes": 230,
+    "checksum_passes": 230,
+    "index_file_correspondence": true,
+    "provenance_and_source_digests_valid": true,
+    "original_five_entries_unchanged": true,
+    "entry_files_unchanged_since_first_audit": null,
+    "entry_file_bytes": 1095200,
+    "version_file_bytes": 1112766,
+    "cache_root_file_bytes": 1135061,
+    "raw_embedding_payload_bytes": 942080,
+    "seconds": 0.4115134999883594,
+    "method": "independent CSV/set checks, capped NPY header checks and numpy.frombuffer fixed-payload decode; no encoder or image access"
+  },
+  "resume": {
+    "status": "passed",
+    "model_instances": 0,
+    "model_load_seconds": 0.0,
+    "memory_before": {
+      "rss_bytes": 375357440,
+      "peak_rss_bytes": 375357440,
+      "available_ram_bytes": 3263664128
+    },
+    "memory_after": {
+      "rss_bytes": 391241728,
+      "peak_rss_bytes": 463609856,
+      "available_ram_bytes": 3367739392
+    },
+    "total_seconds": 33.095773199995165,
+    "disk_free_bytes": 33210314752,
+    "first": {
+      "selected": 230,
+      "extracted": 0,
+      "reused": 230,
+      "encoder_calls": 0,
+      "repaired": 0,
+      "interrupted_artifacts_quarantined": 0,
+      "corrupt_indexes_rebuilt": 0,
+      "max_prepared_images": 2,
+      "coverage": {
+        "eyes": 230,
+        "patients": 115,
+        "eyes_by_fold": {
+          "0": 48,
+          "1": 48,
+          "2": 46,
+          "3": 44,
+          "4": 44
+        },
+        "patients_by_fold": {
+          "0": 24,
+          "1": 24,
+          "2": 23,
+          "3": 22,
+          "4": 22
+        }
+      },
+      "seconds": 28.77675069999532,
+      "storage_bytes": 1135061,
+      "embedding_payload_bytes": 942080,
+      "inference_batch_size_counts": {}
+    },
+    "storage_bytes_including_run_reports": 1153126
+  },
+  "resume_constructor_prohibited": true,
+  "resume_monitor": {
+    "minimum_available_ram_bytes": 3223539712,
+    "maximum_process_tree_rss_bytes": 466313216,
+    "resource_stop": false,
+    "available_ram_floor_bytes": 134217728,
+    "floor_duration_seconds": 10,
+    "disk_floor_bytes": 33554432,
+    "exit_code": 0,
+    "wall_seconds": 42.15394109999761
+  },
+  "independent_audit_after_resume": {
+    "status": "passed",
+    "coverage": {
+      "eyes": 230,
+      "patients": 115,
+      "eyes_by_fold": {
+        "0": 48,
+        "1": 48,
+        "2": 46,
+        "3": 44,
+        "4": 44
+      },
+      "patients_by_fold": {
+        "0": 24,
+        "1": 24,
+        "2": 23,
+        "3": 22,
+        "4": 22
+      }
+    },
+    "unique_eye_entries": 230,
+    "unique_input_byte_hashes": 230,
+    "unique_decoded_pixel_hashes": 230,
+    "unique_embedding_payload_hashes": 230,
+    "forbidden_partition_entries": 0,
+    "missing_entries": 0,
+    "unexpected_entries": 0,
+    "corrupted_entries": 0,
+    "duplicate_entries": 0,
+    "shape_dtype_finite_passes": 230,
+    "checksum_passes": 230,
+    "index_file_correspondence": true,
+    "provenance_and_source_digests_valid": true,
+    "original_five_entries_unchanged": true,
+    "entry_files_unchanged_since_first_audit": true,
+    "entry_file_bytes": 1095200,
+    "version_file_bytes": 1112766,
+    "cache_root_file_bytes": 1153126,
+    "raw_embedding_payload_bytes": 942080,
+    "seconds": 0.4406769000052009,
+    "method": "independent CSV/set checks, capped NPY header checks and numpy.frombuffer fixed-payload decode; no encoder or image access"
+  },
+  "throughput": {
+    "new_eyes_per_cache_operation_second": 0.7786855190201059,
+    "selected_eyes_per_cache_operation_second": 0.7959896416649971,
+    "new_eyes_per_total_script_second": 0.7321172134300851
+  },
+  "checkpoint_hashing": "Once in computational_provenance per CLI process; code path and accepted synthetic call-count test verified. Separate preflight hashes once in its own process.",
+  "unit_tests": "Accepted unchanged 57 cache + 93 regression + 17 encoder passes; 17 regression exclusions; no unit tests rerun for source-unchanged finalization/extraction.",
+  "held_out_images_accessed": 0,
+  "auxiliary_images_accessed": 0,
+  "segmentation_only_images_accessed": 0,
+  "training_or_finetuning_performed": false,
+  "medical_data_uploaded": false,
+  "limitations": [
+    "CPU batch two only; GPU and Linux execution untested",
+    "Transient sampled low available RAM; no sustained resource guard trip",
+    "Exact byte/pixel duplicates checked within development; near-duplicate and cross-partition clearance unresolved",
+    "Official publisher-checksum authentication remains unresolved",
+    "Cache validity does not establish classification or clinical performance"
+  ],
+  "verification_source_sha256": "933cf4c70bca8858f93b1927ddf699cbbed18b646df68fa5e23753d8781e5392",
+  "final_audit": {
+    "protected_source_and_all_tests_unchanged": true,
+    "split_digest_unchanged": true,
+    "original_task26b_cache_unchanged": true,
+    "ignored_private_files_checked": 488,
+    "tracked_private_artifacts": 0,
+    "new_public_content_sensitive_findings": 0,
+    "staged_files": 0,
+    "diff_check_passed": true,
+    "documented_independent_audit_executed": "PASS: 230 unique finite float32 embeddings, 115 paired patients, all folds, checksums and exact index/file correspondence",
+    "extraction_evidence_committed": false
+  }
+}
